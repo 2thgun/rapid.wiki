@@ -1,7 +1,11 @@
 # Get started: flash, configure and demo raPId
 
-This is the shortest path from a compatible Raspberry Pi to a working
-dashboard demo. It covers the current Pi 4 touchscreen kit and two supported
+This guide covers demos on an already configured Pi. A complete fresh-Pi
+installation is not available yet: there is no released image or browser setup
+wizard. Track that blocker in [issue #1](https://github.com/2thgun/rapid/issues/1).
+Sections 1–3 describe the planned release flow, not executable setup instructions
+for the current preview. For a prepared kit, use [Portable Setup](Portable-Setup)
+and the simulator instructions below. It covers the current Pi 4 touchscreen kit and two supported
 simulator paths: original Assetto Corsa (AC1) through Content Manager and Assetto
 Corsa Competizione (ACC).
 
@@ -130,21 +134,27 @@ telemetry.
 
 ## 5. Run the ACC demo
 
-ACC support uses the same Pi, companion, v4 key and dashboard. ACC must be
-configured to expose its supported shared-memory telemetry on the demo PC.
-Rehearse the exact ACC version, Content Manager or launcher, car, track and
-session type before travel; ACC acceptance is separate from AC1 acceptance.
+ACC support uses the same Pi, companion, v4 key and dashboard. The native
+companion automatically opens ACC's local shared-memory mappings; no separate
+telemetry setting or broadcasting API configuration is required for this path.
+Content Manager is an AC1 launcher, not part of the ACC instructions. Rehearse
+the exact ACC version, car, track and session type before travel; live ACC
+acceptance remains separate from AC1 acceptance and has not been recorded here.
 
 1. Start the companion and confirm the Pi is reachable over HTTP.
-2. Launch ACC with the tested telemetry settings and enter the driving session.
+2. Launch ACC normally under the same Windows login as the companion and enter
+   a driving session. The companion detects `AC2-Win64-Shipping.exe` or `acc.exe`.
 3. Confirm the companion identifies ACC and that the Pi counters advance while
    driving. Check pedals, steering, RPM, speed, gear and G-force.
 4. Check Graphs for changing traces, then complete a short lap.
 5. End the session normally, wait for `IDLE`, and copy the finalized recording.
 6. Inspect the recording in MoTeC only after the session has finalized.
 
-If ACC is waiting, check the actual game process and its telemetry settings. Do
-not claim an ACC demo from a menu, replay or dashboard health response.
+If ACC is waiting, check the game process, Windows login and that the game has
+entered live driving. The companion reads `Local\acpmf_physics`,
+`Local\acpmf_graphics` and `Local\acpmf_static`; a menu or replay is not a live
+telemetry acceptance test. If HTTP works but live data does not, follow the UDP
+and authentication checks below.
 
 ## Demo-day checklist
 

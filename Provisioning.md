@@ -121,8 +121,9 @@ recipe now assembles the Pi applications. See [Pi package](Pi-Package) for build
 commands, security boundaries and exact remaining gaps.
 
 No browser onboarding wizard, privileged service, AP provisioning, pairing,
-calibration or image artifact exists yet. The running Pi installation remains
-unchanged; builds/tests use an isolated directory. Next: HTTPS/AP authorization
+calibration or image artifact exists yet. The tested ARM64 application package
+is installed on the live Pi with preserved keys/data and a `.old` recovery copy.
+The image profile passes metadata validation only. Next: HTTPS/AP authorization
 and the C++ service boundary before exposing settings writes or applying them.
 
 Tests cover identity persistence/uniqueness, independent stale writers,

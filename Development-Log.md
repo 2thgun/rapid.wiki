@@ -4,14 +4,33 @@ Entries describe completed work and its verification. Historical deployment
 states are snapshots, not instructions to restore an old release.
 [Resume-Work](Resume-Work) is the current checkpoint.
 
+## 2026-09-10 - review closeout
+
+- Corrected stale deployment statements in the handoff, Resume-Work and
+  Provisioning. Distinguished the four packaged services from the retained
+  network worker. Corrected ACC instructions against the native adapter: shared
+  memory is opened automatically; Content Manager belongs to the AC1 path.
+- Marked Get Started's image/setup/pairing steps as future functionality.
+  Fresh installation remains tracked in [#1](https://github.com/2thgun/rapid/issues/1).
+- Rechecked the live Pi: all four package services and the retained network
+  worker were active; runtime used its vendor unit with zero restarts. Uptime
+  confirmed there had been no reboot since migration. Boot, physical touch and
+  live simulator acceptance are tracked in [#6](https://github.com/2thgun/rapid/issues/6).
+- Re-ran image metadata resolution and the `--build` guard on the Pi. Resolution
+  passed; build refused the package without first-boot provisioning and returned
+  the expected exit code 2. No image was built and no card was written.
+- Documentation diffs passed whitespace checks. Runtime source was unchanged;
+  earlier CTest results remain scoped to source `7b5e910`.
+
 ## 2026-09-10 - packaged Pi deployment and image profile
 
 - Installed the tested ARM64 package on the live Pi while recording was idle.
   Preserved the v4 key, existing database and telemetry recordings under a
   timestamped `/var/backups/rapid/package-*.old` rollback directory, and moved
   runtime data to `/var/lib/rapid` without deleting the old tree.
-- Packaged `rapid`, `rapid-display`, `rapid-log-status`, `rapid-setup` and
-  `rapid-network-mode` were active with zero restarts. Health, setup status,
+- Packaged `rapid`, `rapid-display`, `rapid-log-status` and `rapid-setup`
+  were active with zero restarts. The existing `rapid-network-mode` worker was
+  retained and active; it is not supplied by the package. Health, setup status,
   Home network mode and the dashboard screenshot passed checks at 480x320.
   The rollback timer was stopped after confirmation; backup remains available.
   Reboot recovery is pending because the attempted reboot was interrupted.

@@ -30,7 +30,8 @@ SHA-256:
 The ARM64 preview is now installed on the Pi through a reversible migration.
 The existing v4 key, replay database and telemetry data were preserved and
 compared after startup. The packaged runtime, Qt display, log monitor, setup
-server and network controller all became active with zero restarts; the
+server all became active with zero restarts. The existing network controller
+was retained and active; it is not included in the package. The
 dashboard rendered at 480x320. The old unit files, configuration and data remain
 in `/var/backups/rapid/package-*.old` on the Pi. The image has not been written
 to an SD card yet. A post-reboot check is pending because the first reboot
@@ -69,9 +70,10 @@ Qt QML/Xorg dependencies are declared explicitly. See the
   runtime requires `/etc/rapid/runtime.env` and a valid v4 key before activation.
   `require_v4=true` rejects startup with a missing key.
 - The package supplies sysusers/tmpfiles definitions but has no automatic
-  activation scripts. Do not install it over the current demo installation.
-  Its `/etc/systemd/system` overrides and existing services need a deliberate
-  migration. Test installation on a disposable root filesystem/spare card first.
+  activation scripts. Existing installations require deliberate migration of
+  `/etc/systemd/system` overrides, configuration and data. That migration was
+  completed on the development Pi; fresh-device installation remains unverified.
+  Test new installation procedures on a disposable root filesystem/spare card.
 
 The preview does not yet include network provisioning, display driver/overlay
 installation in the package, touchscreen calibration, Windows companion

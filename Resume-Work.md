@@ -39,8 +39,14 @@ Continue with HTTPS/AP bootstrap and the privileged C++ service boundary;
 preserve the demo installation meanwhile.
 See Development-Log for verification status.
 Source `7b5e910` passed eight Pi CTests, extracted ARM64 package integration and
-hosted Windows/Linux Debug/Release (run `34473689994`). The preview package was
-not installed on the live device; it is not yet a flashable image.
+hosted Windows/Linux Debug/Release (run `34473689994`). The ARM64 preview is
+installed on the live Pi, with data under `/var/lib/rapid` and a timestamped
+`/var/backups/rapid/package-*.old` recovery copy. All four package services and
+the retained network worker are active. Post-migration reboot acceptance remains
+pending in [#6](https://github.com/2thgun/rapid/issues/6). The image profile
+validates and its missing-firstboot build guard returns the expected exit 2,
+but it is not yet a flashable image; see
+[the fresh-install blocker](https://github.com/2thgun/rapid/issues/1).
 
 1. Run the real AC1/Content Manager demo rehearsal and inspect a finalized
    recording in MoTeC. Use the [acceptance checklist](AC1-Demo-Guide).
