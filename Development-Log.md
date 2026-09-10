@@ -13,6 +13,10 @@ states are snapshots, not instructions to restore an old release.
 - Imported sanitized historical work records and reconciled current next steps.
   Private credentials, paired demo kits and raw machine logs were not published.
 - Updated offline demo packaging to read the pinned wiki checkout.
+- Verification: wiki returned HTTP 200; internal wiki links and private-data
+  scan passed. A fresh recursive GitHub clone included HANDOFF and Resume-Work.
+  Packaging from that clone exported all nine offline guides using an inert
+  executable fixture and a public test key; local guide links resolved.
 
 ## 2026-09-09 — Qt repair, verification and source cleanup
 
