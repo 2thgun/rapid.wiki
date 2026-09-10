@@ -14,7 +14,9 @@ states are snapshots, not instructions to restore an old release.
   Disabled by default. No network/display configuration is applied.
 - Added dedicated recovery/validation tests and HTTP integration assertions.
 - Source and wiki refs were current before editing. `git diff --check` passed.
-  This Windows host has no Linux/WSL toolchain; hosted build/CTest is pending.
+  This Windows host has no Linux/WSL toolchain. Source `f55bf82` passed
+  [hosted verification](https://github.com/2thgun/rapid/actions/runs/34456072961):
+  Windows companion/MSI and Linux Debug/Release, including the new setup tests.
 - No Pi deployment, secret migration or existing configuration changes.
   Next: authenticated management and the privileged C++ service boundary.
 

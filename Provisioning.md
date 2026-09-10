@@ -123,3 +123,7 @@ Tests cover identity persistence/uniqueness, independent stale writers,
 validation, interrupted transactions, unknown schemas, corrupt state, private
 directory enforcement, public-field filtering and real HTTP route behavior.
 Consult the development log for actual build/test results.
+
+Foundation source `f55bf82` passed Windows and Linux Debug/Release
+[hosted verification](https://github.com/2thgun/rapid/actions/runs/34456072961).
+This verifies the configuration foundation, not onboarding hardware acceptance.
