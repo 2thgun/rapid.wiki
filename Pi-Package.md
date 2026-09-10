@@ -1,0 +1,92 @@
+# Single Pi application package
+
+The application now has a CPack/Debian package recipe. It assembles the native
+runtime, Qt panel, journal monitor, local setup server, web assets, configuration
+and systemd units into **one `.deb`**. This is an engineering preview, not the
+flashable image or a completed first-boot installer.
+
+The first hardware target was inspected on 2026-09-10: Raspberry Pi 4 Model B
+Rev 1.4, ARM64 Debian 13 (trixie), 480x320 GPIO framebuffer display. The observed
+boot took 23.976 seconds; runtime, display and existing network services were
+active. That measures this installed system, not a future image acceptance run.
+
+## Build and inspect
+
+On the target Debian architecture with the native, Qt and journal development
+dependencies installed:
+
+```sh
+cmake -S cpp -B build/pi-package -DCMAKE_BUILD_TYPE=Release \
+  -DRAPID_BUILD_LOG_STATUS=ON -DRAPID_BUILD_QT_DISPLAY=ON \
+  -DRAPID_BUILD_PI_PACKAGE=ON
+cmake --build build/pi-package -j2
+ctest --test-dir build/pi-package --output-on-failure
+cpack --config build/pi-package/CPackConfig.cmake -B build/packages
+cmake -DPACKAGE="$PWD/build/packages/rapid_0.1.0~preview1_arm64.deb" \
+  -P packaging/CheckPackage.cmake
+```
+
+An amd64 build creates an amd64 package, not a Pi package. Hosted Release CI
+builds and checks that package as a packaging regression test; Pi builds provide
+the ARM64 artifact. Library dependencies come from `dpkg-shlibdeps`; additional
+Qt QML/Xorg dependencies are declared explicitly. See the
+[CPack DEB reference](https://cmake.org/cmake/help/latest/cpack_gen/deb.html).
+
+## Installation layout and boundaries
+
+- Programs: `/usr/lib/rapid`; assets: `/usr/share/rapid`.
+- Configuration: `/etc/rapid/config.toml`, registered as a Debian conffile so
+  upgrades preserve local edits. No telemetry key or owner password is bundled.
+- Runtime data: `/var/lib/rapid`; setup identity/owner state:
+  `/var/lib/rapid-setup`. systemd creates private state directories.
+- Package service files use installed paths, not `/home/rapid/raPId`. The
+  runtime requires `/etc/rapid/runtime.env` and a valid v4 key before activation.
+  `require_v4=true` rejects startup with a missing key.
+- The package supplies sysusers/tmpfiles definitions but has no automatic
+  activation scripts. Do not install it over the current demo installation.
+  Its `/etc/systemd/system` overrides and existing services need a deliberate
+  migration. Test installation on a disposable root filesystem/spare card first.
+
+The preview does not yet include network provisioning, display driver/overlay
+installation, touchscreen calibration, Windows companion downloads, Samba setup,
+first-boot owner enrollment, or image generation. These remain in the
+[provisioning plan](Provisioning). Package generation/content checks do not prove
+clean installation, service activation or real simulator acceptance.
+
+## Local management development
+
+`rapid-setup-server` binds only `127.0.0.1:8002`; there is no LAN binding option.
+It serves `/setup`, owner login, session/logout and authenticated read-only
+saved settings. Settings are explicitly not applied. TLS/AP authorization and
+privileged setting application must precede remote provisioning.
+
+For an isolated development instance, create a private state directory through
+the executable, then enroll the owner once using standard input. Passwords are
+12 to 256 bytes; never put one in command-line arguments or committed files:
+
+```sh
+read -r -s -p 'New owner password: ' rapid_owner_password
+printf '\n'
+printf '%s\n' "$rapid_owner_password" | build/pi-package/rapid-setup-server \
+  --state-directory /path/to/private-state --set-owner
+unset rapid_owner_password
+build/pi-package/rapid-setup-server --state-directory /path/to/private-state \
+  --assets cpp/assets
+```
+
+The parent directory must exist. Enrollment cannot replace an existing owner.
+Schema 2 adds a separate owner table, migrating schema 1 transactionally without
+changing device identity, settings or revision. Owner enrollment does not mark
+onboarding complete. Hashing uses Argon2id (64 MiB, three iterations).
+
+For a development browser on another computer, use
+`ssh -L 8002:127.0.0.1:8002 rapid@rapid`, then open
+`http://127.0.0.1:8002/setup`. Exact Host/Origin checks intentionally reject other
+hostnames/ports. Cookies are HttpOnly and SameSite=Strict, with 30-minute absolute
+expiry; sessions exist only in memory and disappear on server restart. The
+current loopback HTTP cookie is not Secure: HTTPS and Secure cookies are required
+before LAN exposure. CSRF tokens are required for logout; no settings-write route
+exists. Five login attempts per minute and 16 sessions bound resource use.
+
+Do not treat this temporary local enrollment command or SSH tunnel as the final
+customer flow. The image will provide physical/AP-authorized browser enrollment.

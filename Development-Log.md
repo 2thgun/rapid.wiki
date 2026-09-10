@@ -4,6 +4,25 @@ Entries describe completed work and its verification. Historical deployment
 states are snapshots, not instructions to restore an old release.
 [Resume-Work](Resume-Work) is the current checkpoint.
 
+## 2026-09-10 - owner management and single-package preview
+
+- Added a separate loopback-only C++ management server and browser sign-in/profile
+  page. Argon2id owner credentials migrate into schema 2; identity/revision stay
+  intact. Sessions expire/revoke on restart, with login throttling, origin/host
+  validation and CSRF protection. Settings remain read-only and unapplied.
+- Added a CPack Debian recipe for runtime, Qt panel, log monitor, management,
+  assets and installed-path service/config files. No credentials are bundled and
+  services are not automatically enabled. Packaged runtime requires a v4 key.
+  See [Pi package](Pi-Package) for commands and remaining image/onboarding gaps.
+- Confirmed Pi 4 Model B Rev 1.4, ARM64 Debian 13, 480x320 display; this boot took
+  23.976 seconds. Existing runtime/display/network services were active.
+- Built in an isolated Pi directory, leaving the installed dashboard untouched.
+  Initial auth and migration tests passed; the network test exposed a stale
+  object after timestamp-preserving source transfer. Rebuilding the affected
+  sources and completing package/hosted verification are pending.
+- Next: physical/AP-authorized browser enrollment, HTTPS and the privileged C++
+  setting-application service, then image assembly and spare-card acceptance.
+
 ## 2026-09-10 - provisioning foundation
 
 - Saved the agreed image, browser setup, landscape calibration, multi-PC

@@ -8,6 +8,7 @@
 - **Engineering**
   - [Resume work](Resume-Work)
   - [Provisioning plan and progress](Provisioning)
+  - [Pi package](Pi-Package)
   - [Architecture](Architecture)
   - [Telemetry v4](Telemetry-v4)
   - [Testing](Testing)

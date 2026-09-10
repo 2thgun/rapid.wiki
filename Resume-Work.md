@@ -32,8 +32,11 @@ rehearsal were not performed as part of that Qt check.
 
 Active product work: [flash/setup/pairing](Provisioning). The first C++
 configuration foundation is implemented, opt-in and read-only over HTTP.
-It does not provision the Pi yet. Continue with authenticated management and
-the privileged C++ service boundary; preserve the demo installation meanwhile.
+It does not provision the Pi yet. A separate loopback setup server now adds
+owner authentication and a read-only browser profile; a CPack recipe assembles
+the Pi applications into one preview Debian package. Read [Pi package](Pi-Package).
+Continue with HTTPS/AP bootstrap and the privileged C++ service boundary;
+preserve the demo installation meanwhile.
 See Development-Log for verification status.
 
 1. Run the real AC1/Content Manager demo rehearsal and inspect a finalized

@@ -92,11 +92,11 @@ hardware support are separate milestones. Commercial signing is separate from
 unsigned test packages. SSH is disabled by default in the image, with explicit
 support access. Update wiki progress after each verified milestone.
 
-## Current implementation: configuration foundation only
+## Current implementation
 
 `SetupStore` in C++ now initializes `setup.db` with a random device identity,
 incomplete setup state, unique default hostname, rotation 0 and `home_then_ap`
-desired boot policy. SQLite schema version 1 and FULL synchronous transactions
+desired boot policy. SQLite schema version 2 and FULL synchronous transactions
 preserve state; revision checks reject stale updates. The internal update API
 validates hostname, exact settings fields and rotations 0/180. These are desired
 settings, **not applied network/display changes**.
@@ -114,10 +114,16 @@ setup completion and an explicit capability map. It excludes settings/secrets
 and sends `Cache-Control: no-store`. Disabled returns 503; enabled non-GET
 requests return 405. All management capabilities currently report false.
 
-No browser wizard, privileged service, AP configuration, owner authentication,
-pairing, calibration or image artifact exists yet. The current Pi has not been
-changed by this foundation. Next: authenticated management and the C++ service
-boundary before exposing settings writes or applying desired configuration.
+Owner authentication and a loopback-only browser sign-in/profile page now exist
+in the separate C++ setup server. Owner enrollment is currently a local stdin
+command; first-boot browser enrollment is still pending. A single Debian package
+recipe now assembles the Pi applications. See [Pi package](Pi-Package) for build
+commands, security boundaries and exact remaining gaps.
+
+No browser onboarding wizard, privileged service, AP provisioning, pairing,
+calibration or image artifact exists yet. The running Pi installation remains
+unchanged; builds/tests use an isolated directory. Next: HTTPS/AP authorization
+and the C++ service boundary before exposing settings writes or applying them.
 
 Tests cover identity persistence/uniqueness, independent stale writers,
 validation, interrupted transactions, unknown schemas, corrupt state, private

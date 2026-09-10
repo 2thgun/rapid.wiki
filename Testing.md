@@ -10,6 +10,15 @@ configuration validation and rejection of incompatible/corrupt state. The
 network integration test enables setup only in its temporary fixture and checks
 the read-only status API. These tests never apply Wi-Fi or display settings.
 
+`rapid-setup-auth-tests` covers schema-1 migration, one-time owner enrollment,
+password hashing, session expiry/restart/logout, login throttling, Host/Origin
+and CSRF checks. The network test launches the separate loopback setup server
+and checks real HTTP login/cookie authorization. All credentials are fixtures.
+
+Release CI also assembles and inspects an amd64 Debian preview package. Build
+on ARM64 for the Pi artifact; see [Pi package](Pi-Package). Package inspection
+does not establish clean installation or hardware acceptance.
+
 Install the native dependencies listed in [operations](https://github.com/2thgun/rapid/wiki/Operations) on Linux,
 then configure CMake with `-DRAPID_BUILD_LOG_STATUS=ON`. All CTest targets must
 pass:
