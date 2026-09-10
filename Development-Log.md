@@ -4,6 +4,19 @@ Entries describe completed work and its verification. Historical deployment
 states are snapshots, not instructions to restore an old release.
 [Resume-Work](Resume-Work) is the current checkpoint.
 
+## 2026-09-10 — hosted CI failure investigation
+
+- User reported repeated failed workflows. Confirmed the latest ten runs failed;
+  the latest Windows build/MSI passed while both Linux CTest jobs failed.
+- Logs identified "network setting queues AP mode". The temporary control path
+  was set in the archive child process, not the Pi child process. The Pi test
+  therefore addressed the default production control directory.
+- Source fix `973dbee` moves the override into the Pi test process and checks
+  Home, AP and Off requests against the isolated request file.
+- [Hosted verification](https://github.com/2thgun/rapid/actions/runs/34420549719)
+  is the source of truth for this fix. Prior local/Pi passes did not establish
+  hosted success. No production runtime or Wi-Fi settings changed.
+
 ## 2026-09-10 — wiki and resumable repository
 
 - Moved guides from source docs/ and the detailed companion README into the wiki.
