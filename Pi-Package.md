@@ -9,6 +9,27 @@ The first hardware target was inspected on 2026-09-10: Raspberry Pi 4 Model B
 Rev 1.4, ARM64 Debian 13 (trixie), 480x320 GPIO framebuffer display. The observed
 boot took 23.976 seconds; runtime, display and existing network services were
 active. That measures this installed system, not a future image acceptance run.
+The framebuffer reports `fb_ili9486`; the current display overlay is `piscreen`
+at 16 MHz with base rotation 90. Future 0/180 landscape controls must be relative
+to this hardware profile, with the matching input transform.
+
+## Verified preview checkpoint
+
+Source `7b5e910` passed all eight Pi CTests, package inspection and an integration
+smoke test using binaries/assets extracted from the ARM64 package. Hosted
+[Windows and Linux Debug/Release verification](https://github.com/2thgun/rapid/actions/runs/34473689994)
+also passed, including amd64 package generation/checks.
+
+Local artifact: `dist/rapid_0.1.0~preview1_arm64.deb` (ignored build output).
+SHA-256:
+
+```text
+1fd0281a8786d2c123c7bd0cf34d7589f8d5372218f2f225136c6161e168357e
+```
+
+The ARM64 preview was built and extracted, not installed over the running Pi.
+No image or commercial-ready release is claimed. Native logs and package
+evidence are in ignored `.local/sessions/2026-09-10-setup-auth/`.
 
 ## Build and inspect
 

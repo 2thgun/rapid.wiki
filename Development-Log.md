@@ -17,9 +17,19 @@ states are snapshots, not instructions to restore an old release.
 - Confirmed Pi 4 Model B Rev 1.4, ARM64 Debian 13, 480x320 display; this boot took
   23.976 seconds. Existing runtime/display/network services were active.
 - Built in an isolated Pi directory, leaving the installed dashboard untouched.
-  Initial auth and migration tests passed; the network test exposed a stale
-  object after timestamp-preserving source transfer. Rebuilding the affected
-  sources and completing package/hosted verification are pending.
+  Corrected stale objects after timestamp-preserving transfer, a Boost CSP
+  header lookup unavailable on the Pi, and the ignored package-default config.
+- Final source `7b5e910`: all eight CTests passed on the Pi (13.43 seconds).
+  ARM64 Debian assembly and package contents/dependencies/conffile checks passed.
+  Extracted-package binaries/assets also passed the HTTP/UDP/recording/archive
+  and owner-login integration smoke test. This was extraction, not installation.
+- [Hosted verification](https://github.com/2thgun/rapid/actions/runs/34473689994)
+  passed Windows and Linux Debug/Release; Release also built/checked the amd64
+  preview package. No source behavior changed in the subsequent docs checkpoint.
+- Saved the ARM64 package under ignored source `dist/` and raw evidence under
+  `.local/sessions/2026-09-10-setup-auth/`. Package checksum and limitations are
+  recorded in [Pi package](Pi-Package). Existing Pi services stayed active and
+  the production runtime was idle. No live service replacement was performed.
 - Next: physical/AP-authorized browser enrollment, HTTPS and the privileged C++
   setting-application service, then image assembly and spare-card acceptance.
 
