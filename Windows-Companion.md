@@ -7,6 +7,7 @@ writes 48-channel MoTeC logs. Live acceptance in all four simulators is outstand
 ## Build and verify
 
 ```powershell
+Set-Location companion # from the repository root
 ./build-native-daemon.ps1 -Compiler MSVC
 ./rapid-telemetry-daemon.exe --self-test --output-directory "$env:TEMP/rapid-test"
 ```
@@ -19,7 +20,7 @@ tree. Binaries are excluded from Git.
 
 The current source defaults to `rapid:9001`, 50 Hz and authenticated binary v4.
 Configure the same key on both ends using the [v4 guide](https://github.com/2thgun/rapid/wiki/Telemetry-v4).
-Use `--protocol v3` for an older Pi receiver configured without a companion key.
+Legacy v3 remains in source; the production preview requires a matching v4 key.
 Local recording is currently unconditional despite the parsed opt-in flag.
 
 Without a supported simulator process, the native daemon only checks the process
@@ -62,10 +63,13 @@ For a one-off run with a paired Pi:
 ./rapid-telemetry-daemon.exe --protocol v4 --pi-host rapid --sample-rate 50 --auth-key-file ./telemetry.key
 ```
 
-The installer registers an absolute launcher path for the current Windows user.
-Do not run it as a test. Before using the installer with a fresh build, persist
-`protocol=v3` for a keyless Pi, or `protocol=v4` and an absolute `auth_key_file`
-path, in `%LOCALAPPDATA%/raPId/daemon.conf`. The native VBS launcher uses adjacent
+`install-rapid-daemon.ps1` registers an absolute launcher path for the current
+Windows user's login startup and starts the companion. It is distinct from the
+private demo setup EXE and the MSI. The MSI installs files under Program Files
+for the machine; it currently provides no pairing wizard, key, startup entry or
+automatic launch. Configure `protocol=v4` and an absolute `auth_key_file` path
+in `%LOCALAPPDATA%/raPId/daemon.conf` before using an unpaired installation.
+The native VBS launcher uses adjacent
 `daemon.conf` and `telemetry.key` when present; otherwise the normal per-user
 configuration applies.
 

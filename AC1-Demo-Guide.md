@@ -228,7 +228,7 @@ Pi diagnostics, run after `ssh rapid@rapid`:
 systemctl is-active rapid rapid-display rapid-log-status
 curl -fsS http://127.0.0.1:8000/api/live
 journalctl -u rapid -u rapid-display -u rapid-log-status -n 80 --no-pager
-df -h /home/rapid/raPId
+df -h /var/lib/rapid
 ```
 
 For a display-only fault, run `sudo systemctl restart rapid-display`. If the
@@ -258,7 +258,8 @@ previous rehearsal recording/video and identify it as recorded footage.
 
 Some dashboard fields are not supplied by the AC v4 channel set: best-lap and
 sector splits, for example, may remain blank. A last-lap time needs a completed
-lap. The dashboard graphs are a 30-second browser history that resets on reload;
+lap. Graphs keep 30 seconds of in-process history: Qt resets on display restart,
+and the browser resets on reload;
 they are not the full 50 Hz recording. Pi recordings do not reconstruct exact
 elapsed time through lost UDP packets. Live control calibration and MoTeC lap
 interpretation still need the rehearsal checks above.

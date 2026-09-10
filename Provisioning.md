@@ -2,6 +2,10 @@
 
 ## Agreed product flow
 
+This section and its milestones describe the target behavior, not delivered
+features. See Current implementation below and [Validation status](Validation-Status)
+for what exists and has actually been tested.
+
 Flash `rapid.img.xz`, boot into a device-specific AP, and open its setup page
 from a phone or PC. Configure Wi-Fi, landscape orientation and touchscreen
 calibration there. Download the Windows companion from the page or the
@@ -10,8 +14,9 @@ the Pi and PC, approve it, then drive. Remember trusted PCs for later visits.
 Local setup and recording must work without internet or an account.
 
 The first supported hardware profile is the existing Pi/GPIO touchscreen kit.
-Inventory its model, architecture, OS, overlay and input driver before creating
-the image profile. Support 0 and 180 degrees; portrait is deferred.
+Its model, architecture, OS and display overlay were inventoried for the current
+Pi 4 image profile; see [Pi package](Pi-Package). Planned 0/180-degree controls
+are relative to the hardware's 90-degree base rotation; portrait is deferred.
 
 ## Implementation milestones
 

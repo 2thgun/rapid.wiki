@@ -1,8 +1,9 @@
 # Taking raPId to another simulator
 
 Bring the configured Pi, its display, suitable power supply, network cables as
-needed, and a tested Windows companion executable. A fresh Pi requires the
-installation described in [operations](https://github.com/2thgun/rapid/wiki/Operations).
+needed, and the complete tested companion folder with its configuration and
+matching private v4 key. A fresh Pi does not yet have a complete supported
+installation route; see [#1](https://github.com/2thgun/rapid/issues/1).
 
 ## Venue requirements
 
@@ -33,9 +34,8 @@ Bring the private key file matching the Pi configuration; follow
 unauthenticated telemetry. Keep the key private when using a venue PC and remove
 your copy from that PC when finished.
 
-Only for a Pi deliberately configured without a companion key, use
-`--protocol v3` and omit `--auth-key-file`. That legacy mode does not authenticate
-telemetry and will not work with the paired production Pi.
+Legacy transport still exists in source, but is not the supported demo setup.
+The preview package requires a v4 key before its runtime can start.
 
 Open `http://rapid:8000/healthz` from the PC to check HTTP reachability. That does
 not prove UDP is allowed; start driving and confirm the dashboard receives data.

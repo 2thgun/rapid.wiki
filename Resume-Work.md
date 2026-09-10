@@ -2,8 +2,8 @@
 
 ## Current checkpoint
 
-The latest runtime/UI checkpoint is source commit `bd92a46` (2026-09-09).
-The documentation migration follows it. The source repository's `HANDOFF.md`
+The deployed package was built from `7b5e910` (2026-09-10); the Qt repair
+originated in `bd92a46` (2026-09-09). The source repository's `HANDOFF.md`
 identifies the current handoff; Git history records subsequent changes.
 
 - Pi runtime, recorder, journal monitor and archive service are C++.
@@ -14,8 +14,8 @@ identifies the current handoff; Git history records subsequent changes.
 - All five pages are implemented. Navigation is 48 px high, Wi-Fi menu targets
   are 62 px high, and graphs are stacked with a 30-second history.
 - Home Wi-Fi is the startup choice. The touchscreen provides Home, AP and Off.
-- Chromium is retained as a fallback launcher; the browser dashboard also remains
-  available for remote use.
+- The browser dashboard remains available for remote use. No Chromium fallback
+  launcher is shipped in the current repository or Pi application package.
 
 ## What was verified
 
@@ -54,7 +54,8 @@ but it is not yet a flashable image; see
    after selecting Off. Avoid cutting connectivity without a recovery route.
 3. Audit AC wheel-speed units: the handoff notes AC angular velocity in rad/s
    while the dashboard labels wheel-speed channels km/h. Verify mapping before
-   claiming that field is physically correct.
+   claiming that field is physically correct; tracked in
+   [#7](https://github.com/2thgun/rapid/issues/7).
 4. Complete removal of the remaining active v3 companion transport, its config
    switches and tests as one migration. The unused prototype parser was removed,
    but active compatibility paths remain. Preserve ACC's separate broadcast API.
@@ -64,9 +65,9 @@ but it is not yet a flashable image; see
 ## Device work
 
 The deployment host is normally reached as `ssh rapid@rapid`; use current
-hostname resolution rather than an old DHCP address. Installed source is under
-`/home/rapid/raPId` and may be a copied deployment tree rather than a Git checkout.
-Inspect current services and paths before deploying.
+hostname resolution rather than an old DHCP address. The old source tree remains
+under `/home/rapid/raPId` for recovery; active package binaries are under
+`/usr/lib/rapid` and data under `/var/lib/rapid`. Inspect service paths before deploying.
 
 Keep the existing private paired keys, Wi-Fi configuration, state database and
 recordings. Credentials come from the owner's private setup, not this wiki.

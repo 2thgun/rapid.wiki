@@ -4,6 +4,9 @@ The C++ Qt Quick display reads the local runtime API. It provides the same
 channels as the browser dashboard across Drive, Timing, Vehicle, Tyres and
 Graphs. The recorder remains a separate process.
 
+Wheel-speed units remain unresolved: the companion channel definitions say rad/s
+but the display labels say km/h. See [#7](https://github.com/2thgun/rapid/issues/7).
+
 Page buttons are 48 pixels high. The bordered Wi-Fi button opens a menu with
 62-pixel Home, Access Point and Wi-Fi Off targets. Home is selected by the network
 worker at startup.
@@ -30,8 +33,12 @@ Qt uses the established Xorg framebuffer and touch calibration. The kiosk sets
 
 ## Install and recover
 
-While the recorder is idle, preserve the current display service as a private
-`.old` backup. Install the launcher and service:
+The packaged Pi uses `/usr/lib/rapid/rapid-panel` and the vendor display unit.
+Use [Pi package](Pi-Package) for that deployment. The following is only the older
+source-tree installation at `/home/rapid/raPId`, with its display built under
+`cpp/build-qt`. Installing this unit on the packaged Pi would override its vendor
+unit and launch the old binary. For a deliberate source-tree deployment, while
+idle, preserve the current display unit as a private `.old` backup, then:
 
 ```sh
 chmod +x systemd/rapid-qt-kiosk

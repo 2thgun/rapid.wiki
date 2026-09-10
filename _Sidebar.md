@@ -14,6 +14,7 @@
   - [Telemetry v4](Telemetry-v4)
   - [Testing](Testing)
   - [Validation status](Validation-Status)
+  - [Wiki information audit](Wiki-Audit)
   - [Development log](Development-Log)
   - [Historical log](Development-History)
   - [Documentation workflow](Documentation-Workflow)

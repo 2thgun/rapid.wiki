@@ -2,8 +2,15 @@
 
 Connect with `ssh rapid@rapid` and use the hostname rather than a DHCP address.
 
+The development Pi now runs the ARM64 preview package. Its vendor units launch
+`/usr/lib/rapid/` binaries; configuration is `/etc/rapid/config.toml` plus private
+`/etc/rapid/runtime.env`, runtime data is `/var/lib/rapid`, and owner state is
+`/var/lib/rapid-setup`. See [Pi package](Pi-Package). The package defaults to
+loopback HTTP; the migrated Pi preserves its existing LAN listener. Remote
+browser access is therefore a deployment setting, not a fresh-package default.
+
 ```sh
-systemctl status rapid rapid-display rapid-log-status
+systemctl status rapid rapid-display rapid-log-status rapid-setup rapid-network-mode
 journalctl -u rapid -u rapid-display -u rapid-log-status -f
 curl http://127.0.0.1:8000/api/live
 curl http://127.0.0.1:8001/api/log-status
@@ -18,9 +25,11 @@ The dashboard services intentionally do not wait for `network-online.target` at
 boot. The dashboard only depends on local HTTP; telemetry clients reconnect when
 the LAN is ready.
 
-## First-boot provisioning
+## Historical cloud-init recovery
 
-Use cloud-init only to provision a new Pi. A provisioning payload that builds the
+The old installation used cloud-init; it is not the new image's provisioning
+implementation. Fresh-device setup remains blocked in [#1](https://github.com/2thgun/rapid/issues/1).
+A historical provisioning payload that builds the
 runtime or restarts display services must not remain active for ordinary boots:
 it leaves the panel at a login console while it runs. After a successful first
 boot, preserve the seed as a private `.old` backup, replace it with an inert
@@ -29,7 +38,7 @@ services and network configuration; do not erase recordings or paired keys.
 
 The Qt kiosk uses Xorg directly on the GPIO framebuffer. See [Qt setup](https://github.com/2thgun/rapid/wiki/Qt-Display) for display dependencies, installation and rollback.
 
-## Native runtime deployment
+## Source build for development
 
 Install the distribution build dependencies, then build and test:
 
@@ -48,19 +57,23 @@ The default asset directory is `cpp/assets/` relative to the service working
 directory; override with `RAPID_ASSETS_DIRECTORY` if installing elsewhere.
 The native service respects `[acc] enabled` and `[upload] enabled`.
 For companion authentication, follow [v4 migration](https://github.com/2thgun/rapid/wiki/Telemetry-v4). A configured
-`[app] companion_key` enables v4-only reception; an empty key keeps legacy reception.
+`[app] companion_key` enables v4-only reception. The preview sets `require_v4=true`
+and refuses startup with an empty key. Legacy reception remains only in source
+configurations that explicitly permit keyless startup.
 
-Install `systemd/rapid.service` only after the native checks pass and the current
-recorder is idle. Its executable is `cpp/build/rapid-pi`. Preserve the previous
-unit in the deployment backup for rollback.
+`systemd/rapid.service` is the older source-tree deployment unit, hardcoded to
+`/home/rapid/raPId/cpp/build/rapid-pi`. Do not copy it into `/etc/systemd/system`
+on the packaged Pi: it would override the vendor unit and run the old tree.
+Build/package checks and deliberate migration are described in [Pi package](Pi-Package).
 
 Native recording publishes session bundles when driving ends or the sender
 disconnects. Successfully published channel spools remain as `.old` recovery
 copies; failed publication leaves its spool available for retry. These recovery
 copies consume disk space and currently require deliberate operator retention.
 
-Install `systemd/rapid-log-status.service` into `/etc/systemd/system/` and enable it.
-It runs as `rapid`, with journal access. Install `systemd/journald-rapid.conf` as
+The package supplies `rapid-log-status.service`; its source-tree counterpart is
+for older deployments only. It runs as `rapid`, with journal access.
+For a dedicated Pi, `systemd/journald-rapid.conf` can be installed as
 `/etc/systemd/journald.conf.d/rapid.conf` on the dedicated Pi to enable bounded
 persistent logs and disable console forwarding.
 
@@ -80,7 +93,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now rapid-network-mode
 ```
 
-The dashboard cycles `WIFI HOME`, `WIFI AP` and `WIFI OFF`. The requesting
+Qt offers a Home/AP/Off menu; the browser dashboard cycles the modes. The requesting
 browser disconnects while `wlan0` changes networks. In AP mode the Pi is
 `192.168.1.64`; in Home mode use its hostname or DHCP address. Selecting Off
 disconnects Wi-Fi until Home or AP is selected from the physical panel.
@@ -96,11 +109,17 @@ sudo systemctl restart rapid-network-mode
 ```
 
 This makes the saved home connection the normal boot path. The dashboard button
-still switches to the AP explicitly, and the AP remains a fallback when Home is
-unavailable. Keep `/etc/rapid-network-mode.conf` private because its profile name
+still switches to the AP explicitly. The current shell worker does not actively
+start AP after a failed Home request; fallback depends on NetworkManager's saved
+profiles and autoconnect behavior. A bounded Home timeout and guaranteed AP
+recovery are planned, not implemented. Keep `/etc/rapid-network-mode.conf` private because its profile name
 can identify a local network.
 
 Before deployment, preserve changed files and units in a unique `.old` backup and
-confirm the recorder is idle. After deployment check all three services, both APIs,
-the share and the panel. To roll back, restore that backup and reload systemd;
-disable the native log unit if restoring the older dashboard implementation.
+confirm the recorder is idle. After deployment check the four package services,
+retained network worker, APIs, share and panel. Before restoring the old
+source-tree units, preserve the latest `/var/lib/rapid` database and recordings:
+the migration backup contains only the state at migration time. Restoring old
+paths alone would hide later recordings and revert replay history. Reconcile
+data and configuration deliberately while stopped, then reload/start the chosen
+units and verify their executable paths.

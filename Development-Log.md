@@ -4,6 +4,19 @@ Entries describe completed work and its verification. Historical deployment
 states are snapshots, not instructions to restore an old release.
 [Resume-Work](Resume-Work) is the current checkpoint.
 
+## 2026-09-10 - wiki information audit
+
+- Checked current wiki guidance against runtime/configuration, package units,
+  network worker, companion/installer source and CI. Corrected source-tree
+  deployment instructions, AP fallback guarantees, v4 requirements, installer
+  distinctions, test commands, data paths and validation claims.
+- Recorded scope, corrections and verification limits in [Wiki audit](Wiki-Audit).
+  Internal page links and whitespace checks passed. Hosted verification for
+  `9d9ef98` was confirmed successful; no runtime or device changes were made.
+- Opened [#7](https://github.com/2thgun/rapid/issues/7) for the concrete rad/s
+  versus km/h wheel-speed inconsistency. Existing installation and hardware
+  acceptance issues remain open. Historical measurements remain dated evidence.
+
 ## 2026-09-10 - review closeout
 
 - Corrected stale deployment statements in the handoff, Resume-Work and
@@ -179,4 +192,5 @@ Source demo checkpoint: [441f5fd](https://github.com/2thgun/rapid/commit/441f5fd
 
 [Development-History](Development-History) preserves the sanitized September 5–7
 work log: repository restructuring, C++ migration, graph freshness fixes,
-journal notices, boot investigation, authenticated v4 and pairing validation.
+journal notices, boot investigation and manual shared-key v4 validation.
+This historical use of paired keys does not establish the planned pairing UI.

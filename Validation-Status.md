@@ -5,6 +5,12 @@ provides Drive, Timing, Vehicle, Tyres and stacked Graphs pages.
 
 ## Automated checks
 
+Source checkpoint `9d9ef98` passed [hosted verification](https://github.com/2thgun/rapid/actions/runs/34528290581)
+on 2026-09-10. This includes Windows companion/MSI, browser graph checks and Linux
+Debug/Release CTests with Qt; Release also checks the amd64 package. The deployed
+ARM64 package was built from `7b5e910`, which passed eight Pi CTests and extracted
+package integration. Subsequent documentation changes do not change that binary.
+
 - Runtime, v4 authentication, recording, archive and network tests run under CTest.
 - Qt model checks cover source-sample deduplication, missing channels, menu gaps,
   HTTP failures and session changes.
@@ -18,5 +24,16 @@ selector were checked using screenshots and X input events. The Wi-Fi selector
 offers Home, AP and Off; the network worker selects Home at startup.
 
 A real AC1/Content Manager driving rehearsal, physical finger calibration check,
-and MoTeC inspection remain separate acceptance steps. Synthetic telemetry and
+ACC driving, post-package reboot and MoTeC inspection remain pending in
+[#6](https://github.com/2thgun/rapid/issues/6). ACE/iRacing acceptance is tracked
+in [#4](https://github.com/2thgun/rapid/issues/4). Synthetic telemetry and
 screenshots do not establish simulator or physical-wheel correctness.
+
+## Installation and image
+
+The ARM64 package is installed on the development Pi. All four package services
+and the retained network worker were active at the latest recorded check.
+That installation reused existing network/display configuration; it does not
+validate a fresh device. Image metadata resolves and the build guard returns 2
+for missing first-boot provisioning. No image was assembled or flashed; see
+[#1](https://github.com/2thgun/rapid/issues/1).

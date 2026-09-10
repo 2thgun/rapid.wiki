@@ -17,6 +17,9 @@ Build both components from the same revision and run the checks in
    configuration, or set `RAPID_COMPANION_KEY` in its service environment.
    Preserve the previous configuration as a `.old` backup first. Invalid keys
    fail startup; a configured key disables unauthenticated v1-v3 packets.
+   On the packaged Pi, the service reads `/etc/rapid/runtime.env`; an environment
+   key overrides TOML. Update the active source of the key, not an ignored TOML
+   value. `require_v4=true` also rejects a missing key at startup.
 3. Copy the same hex string into a private text file on the Windows PC, then run:
 
    ```powershell
@@ -33,8 +36,9 @@ For a persistent companion installation, set `protocol=v4` and
 `RAPID_TELEMETRY_KEY`; the Pi environment variable has a different name.
 The existing ACC broadcaster `protocol_version` setting is unrelated to v4.
 
-To keep an older companion working, leave the Pi key empty and launch explicitly
-with `--protocol v3`. There is no automatic fallback from v4 to v3. Rollback
+Legacy source configurations with `require_v4=false` can accept v3 with an empty
+key. This is not the packaged production configuration or a demo workaround.
+There is no automatic fallback from v4 to v3. Rollback
 requires restoring the previous binary/configuration together and restarting
 while idle. Changing a key requires updating both ends.
 

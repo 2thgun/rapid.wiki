@@ -18,7 +18,9 @@ Corsa Competizione (ACC).
 
 ## What is compatible today
 
-The validated target is:
+The development hardware checked so far is listed below. Fresh-card boot,
+physical touch and live demo acceptance remain pending in
+[#6](https://github.com/2thgun/rapid/issues/6):
 
 - Raspberry Pi 4 Model B Rev 1.4, ARM64.
 - Debian 13 (trixie) with the raPId ARM64 package.
@@ -59,7 +61,7 @@ image (`.img.xz`), not an ISO.
 4. Write and verify the card. Eject it cleanly, insert it into the Pi, connect
    the display and power, and wait for the dashboard or setup screen.
 
-The current repository contains the reproducible Pi 4 image profile under
+The current repository contains a pinned Pi 4 image profile under
 `image/`, but the first-boot AP provisioning service is still being completed.
 Do not treat a package or source checkout as a finished image.
 
@@ -105,8 +107,9 @@ use the private v4 key instructions in [Telemetry v4](Telemetry-v4).
    and Windows screens, then approve on the Pi.
 4. Name the PC and save it. Each trusted PC receives a separate key; do not
    copy one PC's key into another folder.
-5. Confirm the companion reports v4 authentication and the Pi dashboard shows
-   a connected simulator only after the simulator is driving.
+5. Confirm the Pi accepts v4 packets and fresh telemetry while driving. The
+   current companion's sent-packet count is not receiver acknowledgment;
+   waiting/ready heartbeats can show a connection before driving starts.
 
 The current production transport is authenticated v4. Do not use v3 with a
 configured production Pi.
@@ -163,7 +166,7 @@ and authentication checks below.
 | Power | Pi boots from the tested supply without a power warning. |
 | Display | Dashboard appears; touch, all five tabs and Wi-Fi controls respond. |
 | Network | PC and Pi share the intended AP/Home network; HTTP health responds. |
-| Companion | Exactly one companion runs and reports authenticated v4. |
+| Companion | Exactly one companion runs; Pi reports schema 4 and advancing accepted samples while driving. |
 | Simulator | AC1 `acs.exe` or tested ACC process is actively driving. |
 | Live data | Pedals, wheel, RPM, speed, gear and G-force change plausibly. |
 | Graphs | Throttle/brake and G-force traces are stacked vertically and update. |

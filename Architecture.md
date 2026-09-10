@@ -9,8 +9,13 @@ The optional ACC broadcaster adapter uses UDP 9000.
 - `rapid-qt-display` consumes the local HTTP API and draws the five-page touch UI.
   Restarting the display does not restart the recorder.
 - `rapid-log-status` monitors the journal and serves activity notices on port 8001.
-- `rapid-network-mode` selects Home, AP or Off through NetworkManager.
-- `rapid-archive` provides authenticated resumable recording uploads.
+- `rapid-network-mode` is the retained root shell worker selecting Home, AP or
+  Off through NetworkManager. It is not part of the application package; a C++
+  replacement and guaranteed AP recovery remain planned.
+- `rapid-setup-server` supplies loopback-only owner login and read-only saved
+  settings on port 8002. It does not apply settings or onboard a fresh device.
+- `rapid-archive` provides authenticated resumable recording uploads as a
+  separate optional server; it is not included in the Pi application package.
 
 The runtime also serves a browser dashboard at `/` and engineering view at
 `/telemetry`. Both use the same telemetry as Qt. Live state is available at

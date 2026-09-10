@@ -20,11 +20,12 @@ on ARM64 for the Pi artifact; see [Pi package](Pi-Package). Package inspection
 does not establish clean installation or hardware acceptance.
 
 Install the native dependencies listed in [operations](https://github.com/2thgun/rapid/wiki/Operations) on Linux,
-then configure CMake with `-DRAPID_BUILD_LOG_STATUS=ON`. All CTest targets must
+and Qt dependencies from [Qt display](Qt-Display), then enable both optional
+targets as below. All eight CTest targets must
 pass:
 
 ```sh
-cmake -S cpp -B build/cpp -DCMAKE_BUILD_TYPE=Debug -DRAPID_BUILD_LOG_STATUS=ON
+cmake -S cpp -B build/cpp -DCMAKE_BUILD_TYPE=Debug -DRAPID_BUILD_LOG_STATUS=ON -DRAPID_BUILD_QT_DISPLAY=ON
 cmake --build build/cpp
 ctest --test-dir build/cpp --output-on-failure
 ```
@@ -32,7 +33,7 @@ ctest --test-dir build/cpp --output-on-failure
 Run the complete suite again in Release on Linux:
 
 ```sh
-cmake -S cpp -B build/release -DCMAKE_BUILD_TYPE=Release -DRAPID_BUILD_LOG_STATUS=ON
+cmake -S cpp -B build/release -DCMAKE_BUILD_TYPE=Release -DRAPID_BUILD_LOG_STATUS=ON -DRAPID_BUILD_QT_DISPLAY=ON
 cmake --build build/release
 ctest --test-dir build/release --output-on-failure
 ```

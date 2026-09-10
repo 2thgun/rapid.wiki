@@ -18,6 +18,7 @@ MoTeC-compatible recorder.
 - [Resume work](Resume-Work): current implementation, device state and next tasks.
 - [Architecture](Architecture)
 - [Testing](Testing) and [validation status](Validation-Status)
+- [Wiki information audit](Wiki-Audit): corrections and remaining evidence gaps.
 - [Development log](Development-Log): dated work and verification.
 - [Historical development log](Development-History): earlier migration records.
 - [Documentation workflow](Documentation-Workflow): keeping code, wiki and handoffs aligned.
