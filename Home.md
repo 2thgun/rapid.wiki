@@ -5,6 +5,7 @@ MoTeC-compatible recorder.
 
 ## Use and install
 
+- [Get started: flash, configure and demo](Get-Started)
 - [AC1 / Content Manager demo guide](AC1-Demo-Guide)
 - [Windows companion](Windows-Companion)
 - [Portable setup](Portable-Setup)

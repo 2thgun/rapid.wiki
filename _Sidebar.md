@@ -1,5 +1,6 @@
 - [Home](Home)
 - **Setup**
+  - [Get started](Get-Started)
   - [AC1 demo](AC1-Demo-Guide)
   - [Windows companion](Windows-Companion)
   - [Portable setup](Portable-Setup)
