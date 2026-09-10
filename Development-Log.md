@@ -4,6 +4,25 @@ Entries describe completed work and its verification. Historical deployment
 states are snapshots, not instructions to restore an old release.
 [Resume-Work](Resume-Work) is the current checkpoint.
 
+## 2026-09-10 - packaged Pi deployment and image profile
+
+- Installed the tested ARM64 package on the live Pi while recording was idle.
+  Preserved the v4 key, existing database and telemetry recordings under a
+  timestamped `/var/backups/rapid/package-*.old` rollback directory, and moved
+  runtime data to `/var/lib/rapid` without deleting the old tree.
+- Packaged `rapid`, `rapid-display`, `rapid-log-status`, `rapid-setup` and
+  `rapid-network-mode` were active with zero restarts. Health, setup status,
+  Home network mode and the dashboard screenshot passed checks at 480x320.
+  The rollback timer was stopped after confirmation; backup remains available.
+  Reboot recovery is pending because the attempted reboot was interrupted.
+- Added `image/` profile for Pi 4 ARM64 Debian 13, PiScreen/fb_ili9486 at the
+  observed 90-degree base rotation, NetworkManager and the tested package.
+  Pinned rpi-image-gen revision `d1021e82dd578b588cc3b4d45cd7b4b86e57b796` and
+  validated the layer/config dependency graph on the Pi. No image was generated.
+- Image build remains gated: `rapid-firstboot.service` and AP/owner provisioning
+  are not packaged yet. Do not run `--build` until that service exists;
+  `image/prepare.sh` validation is the current safe check.
+
 ## 2026-09-10 - owner management and single-package preview
 
 - Added a separate loopback-only C++ management server and browser sign-in/profile

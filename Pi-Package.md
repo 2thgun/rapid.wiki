@@ -27,9 +27,14 @@ SHA-256:
 1fd0281a8786d2c123c7bd0cf34d7589f8d5372218f2f225136c6161e168357e
 ```
 
-The ARM64 preview was built and extracted, not installed over the running Pi.
-No image or commercial-ready release is claimed. Native logs and package
-evidence are in ignored `.local/sessions/2026-09-10-setup-auth/`.
+The ARM64 preview is now installed on the Pi through a reversible migration.
+The existing v4 key, replay database and telemetry data were preserved and
+compared after startup. The packaged runtime, Qt display, log monitor, setup
+server and network controller all became active with zero restarts; the
+dashboard rendered at 480x320. The old unit files, configuration and data remain
+in `/var/backups/rapid/package-*.old` on the Pi. The image has not been written
+to an SD card yet. A post-reboot check is pending because the first reboot
+attempt was interrupted before completion.
 
 ## Build and inspect
 
@@ -69,8 +74,10 @@ Qt QML/Xorg dependencies are declared explicitly. See the
   migration. Test installation on a disposable root filesystem/spare card first.
 
 The preview does not yet include network provisioning, display driver/overlay
-installation, touchscreen calibration, Windows companion downloads, Samba setup,
-first-boot owner enrollment, or image generation. These remain in the
+installation in the package, touchscreen calibration, Windows companion
+downloads, Samba setup, or first-boot owner enrollment. The image profile and
+builder validation now exist, but image generation remains gated on the
+first-boot provisioning service. These remain in the
 [provisioning plan](Provisioning). Package generation/content checks do not prove
 clean installation, service activation or real simulator acceptance.
 
