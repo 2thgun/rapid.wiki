@@ -1,0 +1,82 @@
+# Development log
+
+Entries describe completed work and its verification. Historical deployment
+states are snapshots, not instructions to restore an old release.
+[Resume-Work](Resume-Work) is the current checkpoint.
+
+## 2026-09-10 — wiki and resumable repository
+
+- Moved guides from source docs/ and the detailed companion README into the wiki.
+- Linked the wiki as a Git submodule so recursive clones include documentation.
+- Added a short source HANDOFF and AGENTS conventions. Future temporary session
+  artifacts use ignored .local/sessions; durable progress belongs in this log.
+- Imported sanitized historical work records and reconciled current next steps.
+  Private credentials, paired demo kits and raw machine logs were not published.
+- Updated offline demo packaging to read the pinned wiki checkout.
+
+## 2026-09-09 — Qt repair, verification and source cleanup
+
+Source checkpoint: [bd92a46](https://github.com/2thgun/rapid/commit/bd92a46).
+
+- Restored missing dashboard fields across Drive, Timing, Vehicle and Tyres.
+  Added larger navigation buttons and a bordered Wi-Fi menu.
+- Fixed graphs calling a function on the wrong QML object by introducing
+  HistoryPlot.qml. The graphs are vertically stacked with grids, fresh-source
+  deduplication and gaps for menu states, invalid channels and HTTP failures.
+- Added HTTP transfer timeouts and isolated Qt model regression checks.
+- Pi Release build and five native CTests passed; Qt model test passed separately.
+  Checked screenshots of all five pages and the Wi-Fi selector after X input.
+  A loopback-only C++ fixture demonstrated changing lines and idle gaps.
+- Deployed Qt through rapid-display with software rendering. Runtime, display,
+  network controller and log monitor were active with no display restart loop.
+- Removed unused prototype parser/state/UDP code, obsolete PowerShell telemetry
+  implementations, desktop autostart and stale protocol/migration documents.
+  Recovery copies remain outside the public source tree.
+- Real AC driving, physical finger checks and a new cold boot remain unverified.
+
+## 2026-09-09 — initial Qt deployment and corrective rollback
+
+- Added optional Qt scaffolding, installed Qt dependencies and compiled on the Pi.
+- Fixed undeclared QML delegate indexes and replaced the invisible root Item
+  with an explicit Window during the first smoke tests.
+- Initial promotion was premature: user reported reduced data, poor layout and
+  missing graphs. Restored the Chromium service while repairing Qt.
+- Added Home/AP/Off API and controller support. Home is the worker's startup mode.
+- Later Qt repair and promotion are recorded above. Early claims of full Qt
+  completion were superseded by the visual regression report and repair.
+
+## 2026-09-09 — boot delay and Home Wi-Fi default
+
+- Traced the multi-minute login console to a leftover NoCloud provisioning task
+  rebuilding the runtime and restarting services on ordinary boots.
+- Archived the old seed, replaced it with inert configuration and disabled
+  cloud-init after provisioning. Preserved installed services and private state.
+- Verified a subsequent boot completed in approximately 22.3 seconds, with the
+  graphical target around 18.3 seconds. This measurement preceded final Qt repair.
+- Pinned the intended Home profile through a private environment file and gave
+  Home higher autoconnect priority than AP. Added explicit panel mode selection.
+- Home/AP deployment details identify profile names only in private configuration.
+
+## 2026-09-08 — AC1 demo and Windows packaging
+
+Source demo checkpoint: [441f5fd](https://github.com/2thgun/rapid/commit/441f5fd).
+
+- Native Windows build and isolated AC shared-memory/LD tests passed, covering
+  AC1/Content Manager process selection, controls, timing, metadata, pause/replay,
+  fresh physics packet gating and counter resets.
+- Created a private paired demo kit with adjacent config, key and local fallback
+  recording. The generic public installer does not include its private key.
+- Pi staging matched tracked source, passed six then-current CTests and was
+  deployed while idle. Runtime, display, log monitor, health endpoint and
+  steering PNG HTTP route were verified.
+- Created a self-extracting demo installer, removed startup/policy-bypass behavior
+  after a Defender finding, then introduced the WiX MSI and CI artifact builds.
+  A local clean scan is historical evidence, not a guarantee for other machines.
+- Real AC1/Content Manager driving and MoTeC acceptance remain outstanding.
+- Earlier morning deployment plans and staged binary hashes were superseded.
+
+## Earlier work
+
+[Development-History](Development-History) preserves the sanitized September 5–7
+work log: repository restructuring, C++ migration, graph freshness fixes,
+journal notices, boot investigation, authenticated v4 and pairing validation.

@@ -1,0 +1,72 @@
+# Resume work
+
+## Current checkpoint
+
+The latest runtime/UI checkpoint is source commit `bd92a46` (2026-09-09).
+The documentation migration follows it. The source repository's `HANDOFF.md`
+identifies the current handoff; Git history records subsequent changes.
+
+- Pi runtime, recorder, journal monitor and archive service are C++.
+- The Windows companion is C++, supporting ACC, original AC, ACE and iRacing.
+- Production companion telemetry uses authenticated v4.
+- Qt is the active touchscreen process under `rapid-display.service`, through
+  the existing Xorg framebuffer session with software rendering.
+- All five pages are implemented. Navigation is 48 px high, Wi-Fi menu targets
+  are 62 px high, and graphs are stacked with a 30-second history.
+- Home Wi-Fi is the startup choice. The touchscreen provides Home, AP and Off.
+- Chromium is retained as a fallback launcher; the browser dashboard also remains
+  available for remote use.
+
+## What was verified
+
+The Pi Release build passed all five native CTest targets. The Qt model test
+passed separately. All five Qt pages and the Wi-Fi selector were checked with
+screenshots and X input events. An isolated C++ HTTP fixture produced changing
+graph traces and menu gaps without writing production recordings.
+
+The active runtime, display, network controller and journal monitor were checked.
+A fresh cold boot, finger calibration and a real AC1/Content Manager/MoTeC driving
+rehearsal were not performed as part of that Qt check.
+
+## Next work
+
+1. Run the real AC1/Content Manager demo rehearsal and inspect a finalized
+   recording in MoTeC. Use the [acceptance checklist](AC1-Demo-Guide).
+2. Verify finger touch and a cold boot with Qt, including Home Wi-Fi startup
+   after selecting Off. Avoid cutting connectivity without a recovery route.
+3. Audit AC wheel-speed units: the handoff notes AC angular velocity in rad/s
+   while the dashboard labels wheel-speed channels km/h. Verify mapping before
+   claiming that field is physically correct.
+4. Complete removal of the remaining active v3 companion transport, its config
+   switches and tests as one migration. The unused prototype parser was removed,
+   but active compatibility paths remain. Preserve ACC's separate broadcast API.
+5. Build a reproducible Pi installation/image path and release artifacts.
+   The Windows MSI exists; live acceptance and signing are separate tasks.
+
+## Device work
+
+The deployment host is normally reached as `ssh rapid@rapid`; use current
+hostname resolution rather than an old DHCP address. Installed source is under
+`/home/rapid/raPId` and may be a copied deployment tree rather than a Git checkout.
+Inspect current services and paths before deploying.
+
+Keep the existing private paired keys, Wi-Fi configuration, state database and
+recordings. Credentials come from the owner's private setup, not this wiki.
+Source-only development and automated tests do not require those credentials.
+
+A previous NoCloud boot payload rebuilt the application every boot, delaying the
+dashboard by minutes. It was archived and disabled using
+`/etc/cloud/cloud-init.disabled`. Do not restore it as an ordinary boot task.
+See [Operations](Operations) for service setup and rollback.
+
+## Local workspace
+
+No old developer folder is required to resume engineering work. Clone source and
+wiki, read the handoff, inspect Git status and verify the current device state.
+Use `.local/sessions/YYYY-MM-DD-topic/` for temporary logs/screenshots and
+`.local/private/` for machine-specific material; both are ignored.
+
+Historical paired demo kits and local installed companion paths may still point
+into an older developer folder. Preserve or relocate those deliberately before
+deleting it. Its notes are superseded by this wiki; its private keys and binaries
+are not reconstructed from Git.

@@ -1,0 +1,16 @@
+- [Home](Home)
+- **Setup**
+  - [AC1 demo](AC1-Demo-Guide)
+  - [Windows companion](Windows-Companion)
+  - [Portable setup](Portable-Setup)
+  - [Operations](Operations)
+  - [Qt display](Qt-Display)
+- **Engineering**
+  - [Resume work](Resume-Work)
+  - [Architecture](Architecture)
+  - [Telemetry v4](Telemetry-v4)
+  - [Testing](Testing)
+  - [Validation status](Validation-Status)
+  - [Development log](Development-Log)
+  - [Historical log](Development-History)
+  - [Documentation workflow](Documentation-Workflow)
