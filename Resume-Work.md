@@ -30,6 +30,12 @@ rehearsal were not performed as part of that Qt check.
 
 ## Next work
 
+Active product work: [flash/setup/pairing](Provisioning). The first C++
+configuration foundation is implemented, opt-in and read-only over HTTP.
+It does not provision the Pi yet. Continue with authenticated management and
+the privileged C++ service boundary; preserve the demo installation meanwhile.
+See Development-Log for verification status.
+
 1. Run the real AC1/Content Manager demo rehearsal and inspect a finalized
    recording in MoTeC. Use the [acceptance checklist](AC1-Demo-Guide).
 2. Verify finger touch and a cold boot with Qt, including Home Wi-Fi startup

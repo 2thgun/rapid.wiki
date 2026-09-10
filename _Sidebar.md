@@ -7,6 +7,7 @@
   - [Qt display](Qt-Display)
 - **Engineering**
   - [Resume work](Resume-Work)
+  - [Provisioning plan and progress](Provisioning)
   - [Architecture](Architecture)
   - [Telemetry v4](Telemetry-v4)
   - [Testing](Testing)

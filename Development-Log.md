@@ -4,6 +4,20 @@ Entries describe completed work and its verification. Historical deployment
 states are snapshots, not instructions to restore an old release.
 [Resume-Work](Resume-Work) is the current checkpoint.
 
+## 2026-09-10 - provisioning foundation
+
+- Saved the agreed image, browser setup, landscape calibration, multi-PC
+  pairing and companion distribution plan in [Provisioning](Provisioning).
+- Added opt-in C++ setup persistence with unique identity, schema validation,
+  transactional updates, revision conflict detection and private state storage.
+- Added read-only `/api/v1/setup`; settings and credentials are not exposed.
+  Disabled by default. No network/display configuration is applied.
+- Added dedicated recovery/validation tests and HTTP integration assertions.
+- Source and wiki refs were current before editing. `git diff --check` passed.
+  This Windows host has no Linux/WSL toolchain; hosted build/CTest is pending.
+- No Pi deployment, secret migration or existing configuration changes.
+  Next: authenticated management and the privileged C++ service boundary.
+
 ## 2026-09-10 — hosted CI failure investigation
 
 - User reported repeated failed workflows. Confirmed the latest ten runs failed;

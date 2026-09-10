@@ -4,6 +4,12 @@ Run C++ tests on Linux in Debug and Release modes. V4 and log-status tests
 use explicit failures and remain effective with `NDEBUG` enabled. Hosted CI runs
 the full native suite in both configurations.
 
+`rapid-setup-tests` uses private temporary directories to verify persistent
+identity, transactional recovery after abrupt exit, revision conflicts,
+configuration validation and rejection of incompatible/corrupt state. The
+network integration test enables setup only in its temporary fixture and checks
+the read-only status API. These tests never apply Wi-Fi or display settings.
+
 Install the native dependencies listed in [operations](https://github.com/2thgun/rapid/wiki/Operations) on Linux,
 then configure CMake with `-DRAPID_BUILD_LOG_STATUS=ON`. All CTest targets must
 pass:
