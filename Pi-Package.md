@@ -86,9 +86,11 @@ clean installation, service activation or real simulator acceptance.
 ## Local management development
 
 `rapid-setup-server` binds only `127.0.0.1:8002`; there is no LAN binding option.
-It serves `/setup`, owner login, session/logout and authenticated read-only
-saved settings. Settings are explicitly not applied. TLS/AP authorization and
-privileged setting application must precede remote provisioning.
+It serves `/setup`, owner login, session/logout and authenticated saved desired
+settings. An owner may change only the validated hostname and 0/180-degree
+orientation through a same-origin JSON request with CSRF protection and a
+revision compare-and-swap. Settings are explicitly not applied. TLS/AP
+authorization and privileged setting application must precede remote provisioning.
 
 For an isolated development instance, create a private state directory through
 the executable, then enroll the owner once using standard input. Passwords are
@@ -115,8 +117,8 @@ For a development browser on another computer, use
 hostnames/ports. Cookies are HttpOnly and SameSite=Strict, with 30-minute absolute
 expiry; sessions exist only in memory and disappear on server restart. The
 current loopback HTTP cookie is not Secure: HTTPS and Secure cookies are required
-before LAN exposure. CSRF tokens are required for logout; no settings-write route
-exists. Five login attempts per minute and 16 sessions bound resource use.
+before LAN exposure. CSRF tokens are required for logout and settings writes.
+Five login attempts per minute and 16 sessions bound resource use.
 
 Do not treat this temporary local enrollment command or SSH tunnel as the final
 customer flow. The image will provide physical/AP-authorized browser enrollment.

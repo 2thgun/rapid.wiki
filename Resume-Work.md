@@ -31,10 +31,12 @@ rehearsal were not performed as part of that Qt check.
 ## Next work
 
 Active product work: [flash/setup/pairing](Provisioning). The first C++
-configuration foundation is implemented, opt-in and read-only over HTTP.
-It does not provision the Pi yet. A separate loopback setup server now adds
-owner authentication and a read-only browser profile; a CPack recipe assembles
-the Pi applications into one preview Debian package. Read [Pi package](Pi-Package).
+configuration foundation is implemented, opt-in and read-only over the runtime
+HTTP API. It does not provision the Pi yet. A separate loopback setup server now
+adds owner authentication and a browser profile that can save only desired
+hostname/orientation with CSRF protection and revision conflict detection. It
+does not apply settings. A CPack recipe assembles the Pi applications into one
+preview Debian package. Read [Pi package](Pi-Package).
 Continue with HTTPS/AP bootstrap and the privileged C++ service boundary;
 preserve the demo installation meanwhile.
 See Development-Log for verification status.

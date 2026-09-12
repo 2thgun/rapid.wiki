@@ -120,16 +120,19 @@ and sends `Cache-Control: no-store`. Disabled returns 503; enabled non-GET
 requests return 405. All management capabilities currently report false.
 
 Owner authentication and a loopback-only browser sign-in/profile page now exist
-in the separate C++ setup server. Owner enrollment is currently a local stdin
-command; first-boot browser enrollment is still pending. A single Debian package
-recipe now assembles the Pi applications. See [Pi package](Pi-Package) for build
-commands, security boundaries and exact remaining gaps.
+in the separate C++ setup server. An authenticated owner may save the validated
+desired hostname and landscape orientation through `POST /api/v1/settings`, with
+an exact JSON request, CSRF token and revision compare-and-swap. Saving **does
+not apply** any network or display change. Owner enrollment is currently a local
+stdin command; first-boot browser enrollment is still pending. A single Debian
+package recipe now assembles the Pi applications. See [Pi package](Pi-Package)
+for build commands, security boundaries and exact remaining gaps.
 
-No browser onboarding wizard, privileged service, AP provisioning, pairing,
-calibration or image artifact exists yet. The tested ARM64 application package
+No browser onboarding wizard beyond saved device-profile preferences, privileged
+service, AP provisioning, pairing, calibration or image artifact exists yet. The tested ARM64 application package
 is installed on the live Pi with preserved keys/data and a `.old` recovery copy.
 The image profile passes metadata validation only. Next: HTTPS/AP authorization
-and the C++ service boundary before exposing settings writes or applying them.
+and the C++ service boundary before applying network or display settings.
 
 Tests cover identity persistence/uniqueness, independent stale writers,
 validation, interrupted transactions, unknown schemas, corrupt state, private

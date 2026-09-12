@@ -12,7 +12,8 @@ the read-only status API. These tests never apply Wi-Fi or display settings.
 
 `rapid-setup-auth-tests` covers schema-1 migration, one-time owner enrollment,
 password hashing, session expiry/restart/logout, login throttling, Host/Origin
-and CSRF checks. The network test launches the separate loopback setup server
+and CSRF checks, desired-settings writes, stale revision rejection and strict
+settings validation. The network test launches the separate loopback setup server
 and checks real HTTP login/cookie authorization. All credentials are fixtures.
 
 Release CI also assembles and inspects an amd64 Debian preview package. Build

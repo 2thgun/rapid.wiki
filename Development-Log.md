@@ -4,6 +4,20 @@ Entries describe completed work and its verification. Historical deployment
 states are snapshots, not instructions to restore an old release.
 [Resume-Work](Resume-Work) is the current checkpoint.
 
+## 2026-09-12 - saved setup profile editing
+
+- Added an authenticated `POST /api/v1/settings` route to the loopback C++
+  setup server. It accepts the exact validated desired-profile document plus a
+  revision, requires the existing same-origin JSON, session and CSRF protections,
+  and returns a conflict rather than overwriting a newer change.
+- The local `/setup` page now edits only hostname and 0/180-degree orientation.
+  It clearly labels those values as saved preferences: no Wi-Fi, display or
+  other privileged system change is applied.
+- Added unit coverage for CSRF, persistence, stale revisions and invalid shape;
+  extended the native HTTP integration test for the live server route. Native
+  CTest execution remains unavailable on this Windows workstation because it
+  has neither an available C++ compiler nor the Linux runtime dependencies.
+
 ## 2026-09-12 - wheel angular-speed units
 
 - Verified the Assetto shared-memory field at offset 104 is per-wheel angular
