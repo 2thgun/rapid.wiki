@@ -1,5 +1,10 @@
 # Pi operations
 
+The network worker reports an error when AP or Off activation fails instead of
+reporting the requested mode as active. Home activation still attempts AP
+recovery on failure. This correction is in source and has not yet been deployed
+to the development Pi.
+
 Connect with `ssh rapid@rapid` and use the hostname rather than a DHCP address.
 
 The development Pi now runs the ARM64 preview package. Its vendor units launch

@@ -2,6 +2,10 @@
 
 ## Current checkpoint
 
+The latest source fixes false AP/Off success reports after NetworkManager errors.
+Mocked worker regressions pass and are registered with CTest. This correction
+has not been deployed; see Development-Log for scope and verification.
+
 The deployed package was built from `7b5e910` (2026-09-10); the Qt repair
 originated in `bd92a46` (2026-09-09). The source repository's `HANDOFF.md`
 identifies the current handoff; Git history records subsequent changes.

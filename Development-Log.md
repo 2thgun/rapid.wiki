@@ -1,5 +1,18 @@
 # Development log
 
+## 2026-09-12 - Wi-Fi failure reporting correction
+
+- AP and Off requests now propagate NetworkManager failures before reporting
+  success. Radio activation and status-file preparation also propagate errors
+  explicitly because conditional shell function calls disable `set -e`.
+- Added a CTest shell regression using mocked NetworkManager calls. Success,
+  AP/Off failure, Home-to-AP recovery, complete connection failure, radio failure
+  and status-file failures passed locally. The original worker fails the AP
+  rejection test, confirming the test detects the reported defect.
+- Re-audited the changed control flow and package wiring. No further findings
+  in that scope. No deployment or live Wi-Fi change was performed. Hosted CI
+  results should be checked for the source commit before deployment.
+
 Entries describe completed work and its verification. Historical deployment
 states are snapshots, not instructions to restore an old release.
 [Resume-Work](Resume-Work) is the current checkpoint.
