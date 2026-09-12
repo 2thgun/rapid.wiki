@@ -66,9 +66,8 @@ rehearsal. The sign-off evidence is:
 | Session lifecycle | Ending the drive returns the panel to `IDLE` and creates a new finalized bundle. A second AC session produces a separate bundle without changing the key or rebooting. |
 | MoTeC | `full-session.ld` and `full-session.ldx` from the finalized bundle open together in MoTeC i2. Controls, steering and lap markers agree with the driven session. |
 
-Do not use wheel-speed display values as a physical correctness criterion until
-[#7](https://github.com/2thgun/rapid/issues/7) resolves the rad/s versus km/h
-unit mismatch.
+Wheel-speed readings are angular velocity in rad/s. Do not compare them directly
+to the ground-speed km/h value without tyre radius; that conversion varies by car.
 
 ## C. ACC drive and export
 

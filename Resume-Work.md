@@ -51,14 +51,10 @@ but it is not yet a flashable image; see
 1. Run the packaged Pi and physical simulator sign-off, including reboot, touch,
    AC1, ACC and MoTeC. Use the [hardware acceptance runbook](Hardware-Acceptance)
    and retain non-secret evidence for [#6](https://github.com/2thgun/rapid/issues/6).
-3. Audit AC wheel-speed units: the handoff notes AC angular velocity in rad/s
-   while the dashboard labels wheel-speed channels km/h. Verify mapping before
-   claiming that field is physically correct; tracked in
-   [#7](https://github.com/2thgun/rapid/issues/7).
-4. Complete removal of the remaining active v3 companion transport, its config
+3. Complete removal of the remaining active v3 companion transport, its config
    switches and tests as one migration. The unused prototype parser was removed,
    but active compatibility paths remain. Preserve ACC's separate broadcast API.
-5. Build a reproducible Pi installation/image path and release artifacts.
+4. Build a reproducible Pi installation/image path and release artifacts.
    The Windows MSI exists; live acceptance and signing are separate tasks.
 
 ## Device work

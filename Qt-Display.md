@@ -4,8 +4,8 @@ The C++ Qt Quick display reads the local runtime API. It provides the same
 channels as the browser dashboard across Drive, Timing, Vehicle, Tyres and
 Graphs. The recorder remains a separate process.
 
-Wheel-speed units remain unresolved: the companion channel definitions say rad/s
-but the display labels say km/h. See [#7](https://github.com/2thgun/rapid/issues/7).
+Wheel speed is per-wheel angular speed in `rad/s`. The browser dashboard, Qt
+display and recorder use that unit; it is not vehicle speed in km/h.
 
 Page buttons are 48 pixels high. The bordered Wi-Fi button opens a menu with
 62-pixel Home, Access Point and Wi-Fi Off targets. Home is selected by the network

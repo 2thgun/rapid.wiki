@@ -4,6 +4,16 @@ Entries describe completed work and its verification. Historical deployment
 states are snapshots, not instructions to restore an old release.
 [Resume-Work](Resume-Work) is the current checkpoint.
 
+## 2026-09-12 - wheel angular-speed units
+
+- Verified the Assetto shared-memory field at offset 104 is per-wheel angular
+  speed. raPId already preserves it as `rad/s` in companion metadata and MoTeC
+  channel definitions; no tyre-radius conversion is valid across cars.
+- Corrected the browser and Qt Vehicle pages from `km/h` to `rad/s`, and added
+  the CI dashboard check that rejects either display reverting to km/h.
+- Static label verification passed locally. The Node-based dashboard test runs
+  in hosted CI; Node is not installed on this Windows workstation.
+
 ## 2026-09-10 - wiki information audit
 
 - Checked current wiki guidance against runtime/configuration, package units,
