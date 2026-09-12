@@ -2,6 +2,11 @@
 
 ## Current checkpoint
 
+Active first-boot work adds opt-in, token-authorized browser owner enrollment
+to the loopback C++ setup server. Next connect AP provisioning and physical
+token display; default packaged enrollment remains disabled. See Provisioning
+and Development-Log for the exact boundary and verification.
+
 The latest source fixes false AP/Off success reports after NetworkManager errors.
 Mocked worker regressions pass and are registered with CTest. This correction
 has not been deployed; see Development-Log for scope and verification.

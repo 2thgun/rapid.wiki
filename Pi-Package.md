@@ -87,6 +87,12 @@ clean installation, service activation or real simulator acceptance.
 
 ## Local management development
 
+The source setup server also supports opt-in browser owner enrollment via
+`--enrollment-token-file PATH`. The private service-owned file supplies a
+one-time activation token; see [Provisioning](Provisioning) for its format and
+authorization rules. This option is not enabled in the vendor service and does
+not yet create an AP or display the token on the panel.
+
 `rapid-setup-server` binds only `127.0.0.1:8002`; there is no LAN binding option.
 It serves `/setup`, owner login, session/logout and authenticated saved desired
 settings. An owner may change only the validated hostname and 0/180-degree

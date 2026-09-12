@@ -1,5 +1,25 @@
 # Development log
 
+## 2026-09-12 - browser owner enrollment implementation
+
+- Added an opt-in C++ browser enrollment route and owner-creation form. Exact
+  Host/Origin checks, JSON-only requests, a private 256-bit activation token,
+  bounded attempts and Argon2id password storage protect initial owner creation.
+- The token file must be a private, regular, unlinked service-owned file. Token
+  material is excluded from API responses; the owner claim persists across
+  restart and cannot be replaced by replaying a token. Once owned, the bootstrap
+  file may be removed without blocking normal sign-in.
+- Added auth regression coverage and real HTTP enrollment/login/settings
+  integration coverage. Browser script syntax and graph regression passed.
+  The isolated Pi Release build passed all nine CTests in 14.57 seconds,
+  including real HTTP token-file enrollment followed by owner login/settings.
+  Build/test evidence is under `/home/rapid/.local/enrollment-work`; hosted CI
+  for this checkpoint remains to be checked after push.
+- The server remains loopback-only and packaged browser enrollment stays
+  disabled. AP creation, physical token display, privileged setting application,
+  pairing, calibration and clean-image acceptance remain outstanding. No live
+  services, Wi-Fi profiles or production owner state were changed.
+
 ## 2026-09-12 - Wi-Fi failure reporting correction
 
 - AP and Off requests now propagate NetworkManager failures before reporting

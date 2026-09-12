@@ -126,7 +126,19 @@ in the separate C++ setup server. An authenticated owner may save the validated
 desired hostname and landscape orientation through `POST /api/v1/settings`, with
 an exact JSON request, CSRF token and revision compare-and-swap. Saving **does
 not apply** any network or display change. Owner enrollment is currently a local
-stdin command; first-boot browser enrollment is still pending. A single Debian
+stdin command, or an opt-in browser route authorized with a private activation
+token. Run the loopback setup server with `--enrollment-token-file PATH` to
+enable the browser owner form. The file must contain 64 random lowercase hex
+characters (an optional trailing newline is accepted), be a regular unlinked
+file owned by the service user and have no group/other permissions. The token
+is never returned by the API. Enrollment requires the token, exact same-origin
+JSON and a valid new password; five attempts per minute are allowed. An existing
+owner cannot be replaced, including after restart with the same token file.
+The bootstrap file is no longer needed once the owner exists.
+
+This route remains loopback-only: automatic token generation, physical display,
+AP authorization and first-boot activation are not connected yet. The packaged
+service does not enable browser enrollment by default. A single Debian
 package recipe now assembles the Pi applications. See [Pi package](Pi-Package)
 for build commands, security boundaries and exact remaining gaps.
 
