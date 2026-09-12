@@ -29,6 +29,9 @@ ACC driving, post-package reboot and MoTeC inspection remain pending in
 in [#4](https://github.com/2thgun/rapid/issues/4). Synthetic telemetry and
 screenshots do not establish simulator or physical-wheel correctness.
 
+Use the [packaged Pi and simulator acceptance runbook](Hardware-Acceptance) to
+perform and record the outstanding reboot, touch, AC1, ACC and MoTeC checks.
+
 ## Installation and image
 
 The ARM64 package is installed on the development Pi. All four package services

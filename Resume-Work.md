@@ -48,10 +48,9 @@ validates and its missing-firstboot build guard returns the expected exit 2,
 but it is not yet a flashable image; see
 [the fresh-install blocker](https://github.com/2thgun/rapid/issues/1).
 
-1. Run the real AC1/Content Manager demo rehearsal and inspect a finalized
-   recording in MoTeC. Use the [acceptance checklist](AC1-Demo-Guide).
-2. Verify finger touch and a cold boot with Qt, including Home Wi-Fi startup
-   after selecting Off. Avoid cutting connectivity without a recovery route.
+1. Run the packaged Pi and physical simulator sign-off, including reboot, touch,
+   AC1, ACC and MoTeC. Use the [hardware acceptance runbook](Hardware-Acceptance)
+   and retain non-secret evidence for [#6](https://github.com/2thgun/rapid/issues/6).
 3. Audit AC wheel-speed units: the handoff notes AC angular velocity in rad/s
    while the dashboard labels wheel-speed channels km/h. Verify mapping before
    claiming that field is physically correct; tracked in

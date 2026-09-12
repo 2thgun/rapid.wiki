@@ -194,3 +194,14 @@ Source demo checkpoint: [441f5fd](https://github.com/2thgun/rapid/commit/441f5fd
 work log: repository restructuring, C++ migration, graph freshness fixes,
 journal notices, boot investigation and manual shared-key v4 validation.
 This historical use of paired keys does not establish the planned pairing UI.
+# 2026-09-12 — Hardware acceptance runbook
+
+Source checkpoint: documentation-only pending commit.
+
+- Added one physical sign-off runbook for the packaged Pi reboot, panel/touch,
+  AC1/Content Manager, ACC and MoTeC checks required by [#6](https://github.com/2thgun/rapid/issues/6).
+- The runbook distinguishes observed hardware outcomes from prior synthetic,
+  screenshot and package checks. It includes the live-state values required to
+  prove v4 acceptance and recording while driving.
+- No Pi connection, reboot, deployment, simulator session or physical test was
+  performed for this documentation update. Issue #6 remains open.
