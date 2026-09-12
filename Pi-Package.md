@@ -30,8 +30,9 @@ SHA-256:
 The ARM64 preview is now installed on the Pi through a reversible migration.
 The existing v4 key, replay database and telemetry data were preserved and
 compared after startup. The packaged runtime, Qt display, log monitor, setup
-server all became active with zero restarts. The existing network controller
-was retained and active; it is not included in the package. The
+server all became active with zero restarts. That installed preview retained its
+existing network controller. The next package source includes the bounded
+Home-to-AP controller and vendor unit; it has not been deployed. The
 dashboard rendered at 480x320. The old unit files, configuration and data remain
 in `/var/backups/rapid/package-*.old` on the Pi. The image has not been written
 to an SD card yet. A post-reboot check is pending because the first reboot
@@ -78,8 +79,9 @@ Qt QML/Xorg dependencies are declared explicitly. See the
 The preview does not yet include network provisioning, display driver/overlay
 installation in the package, touchscreen calibration, Windows companion
 downloads, Samba setup, or first-boot owner enrollment. The image profile and
-builder validation now exist, but image generation remains gated on the
-first-boot provisioning service. These remain in the
+builder validation now exist. Image generation requires the first-boot service
+plus a deliberately absent `rapid-image-ready-v1` marker; package that marker
+only after the complete customer flow is implemented. These remain in the
 [provisioning plan](Provisioning). Package generation/content checks do not prove
 clean installation, service activation or real simulator acceptance.
 

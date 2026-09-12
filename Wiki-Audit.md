@@ -30,9 +30,9 @@ private artifacts were not independently reproduced.
 - [#6: hardware and demo acceptance](https://github.com/2thgun/rapid/issues/6):
   post-package reboot, physical touch, AC1/ACC and MoTeC checks remain pending.
 - [#4: ACE/iRacing acceptance](https://github.com/2thgun/rapid/issues/4).
-- [#7: wheel-speed units](https://github.com/2thgun/rapid/issues/7): companion
-  channel definitions say rad/s, while Qt and browser labels say km/h. Do not
-  treat this channel as physically validated until the mapping is resolved.
+- [#7: wheel-speed units](https://github.com/2thgun/rapid/issues/7): resolved in
+  source by consistently labelling the shared-memory angular-speed channels
+  `rad/s`; physical simulator acceptance remains part of #6.
 
 ## Verification and limits
 

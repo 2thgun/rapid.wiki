@@ -117,7 +117,9 @@ the runtime database and recordings.
 `GET /api/v1/setup` returns availability, schema version, revision, device ID,
 setup completion and an explicit capability map. It excludes settings/secrets
 and sends `Cache-Control: no-store`. Disabled returns 503; enabled non-GET
-requests return 405. All management capabilities currently report false.
+requests return 405. The runtime endpoint reports all management capabilities
+false. The separate loopback setup server advertises `settings_write=true`
+because it can save desired profile values; application capabilities remain false.
 
 Owner authentication and a loopback-only browser sign-in/profile page now exist
 in the separate C++ setup server. An authenticated owner may save the validated

@@ -5,6 +5,13 @@ provides Drive, Timing, Vehicle, Tyres and stacked Graphs pages.
 
 ## Automated checks
 
+The 2026-09-12 source candidate passed the Windows Zig companion self-test,
+browser graph regression, all eight Pi Release CTests, ARM64 package inspection
+and image guard checks. Its package SHA-256 is
+`5100f3412cb410d6402ec963dccb5cfd2664568973a9c63e2bcd46c10925cb26`.
+These were isolated candidate checks; the package was not deployed and hosted
+CI for the candidate remains pending.
+
 Source checkpoint `9d9ef98` passed [hosted verification](https://github.com/2thgun/rapid/actions/runs/34528290581)
 on 2026-09-10. This includes Windows companion/MSI, browser graph checks and Linux
 Debug/Release CTests with Qt; Release also checks the amd64 package. The deployed
@@ -38,8 +45,8 @@ recovery evidence. It is the required sign-off for [#12](https://github.com/2thg
 
 ## Installation and image
 
-The ARM64 package is installed on the development Pi. All four package services
-and the retained network worker were active at the latest recorded check.
+The older ARM64 package is installed on the development Pi. All four package
+services and its retained network worker were active at the latest recorded check.
 That installation reused existing network/display configuration; it does not
 validate a fresh device. Image metadata resolves and the build guard returns 2
 for missing first-boot provisioning. No image was assembled or flashed; see

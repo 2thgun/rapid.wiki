@@ -4,6 +4,24 @@ Entries describe completed work and its verification. Historical deployment
 states are snapshots, not instructions to restore an old release.
 [Resume-Work](Resume-Work) is the current checkpoint.
 
+## 2026-09-12 - issue-fix audit corrections
+
+- Fixed the ACE/iRacing Windows self-test namespace error found by an actual Zig
+  build. Corrected setup capability reporting and pairing key-storage design.
+- Kept image assembly blocked behind an explicit absent release marker; the
+  state-only first-boot executable cannot unlock a customer image. Image output
+  directories must now be empty to prevent stale evidence reuse.
+- Added the bounded Home-to-AP worker and vendor unit to the Pi package/image
+  inputs. This supplies network recovery but does not implement AP creation,
+  owner enrollment or the remaining first-boot flow.
+- The Windows Zig companion self-test and browser graph regression passed.
+- An isolated Pi Release build passed all eight CTests. ARM64 CPack generation
+  and package-content checks passed; the package SHA-256 is
+  `5100f3412cb410d6402ec963dccb5cfd2664568973a9c63e2bcd46c10925cb26`.
+- The image guard returned exit 2 with
+  `blocker=firstboot_customer_flow_incomplete`, and reuse of its nonempty output
+  directory returned exit 1. No image was assembled and nothing was deployed.
+
 ## 2026-09-12 - saved setup profile editing
 
 - Added an authenticated `POST /api/v1/settings` route to the loopback C++

@@ -84,6 +84,10 @@ persistent logs and disable console forwarding.
 worker; `rapid-pi` can only write a queued `home`, `ap` or `off` request in
 `/run/rapid-network`.
 
+The next package installs the worker as `/usr/lib/rapid/rapid-network-mode` with
+a vendor unit. The commands below apply only to the older source-tree deployment
+still present on the development Pi; do not install them over the packaged unit.
+
 Install the service and script together, then enable it:
 
 ```sh
@@ -108,11 +112,11 @@ sudo nmcli connection modify your-saved-wifi-profile connection.autoconnect yes 
 sudo systemctl restart rapid-network-mode
 ```
 
-This makes the saved home connection the normal boot path. The dashboard button
-still switches to the AP explicitly. The current shell worker does not actively
-start AP after a failed Home request; fallback depends on NetworkManager's saved
-profiles and autoconnect behavior. A bounded Home timeout and guaranteed AP
-recovery are planned, not implemented. Keep `/etc/rapid-network-mode.conf` private because its profile name
+This makes the saved home connection the normal boot path. The updated worker
+tries Home for at most 30 seconds and explicitly starts the existing `rapid-demo`
+profile within 15 seconds after failure. It cannot create a missing AP profile;
+that remains part of first-boot provisioning. Keep
+`/etc/rapid-network-mode.conf` private because its profile name
 can identify a local network.
 
 Before deployment, preserve changed files and units in a unique `.old` backup and

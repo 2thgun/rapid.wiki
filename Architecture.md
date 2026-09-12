@@ -9,9 +9,9 @@ The optional ACC broadcaster adapter uses UDP 9000.
 - `rapid-qt-display` consumes the local HTTP API and draws the five-page touch UI.
   Restarting the display does not restart the recorder.
 - `rapid-log-status` monitors the journal and serves activity notices on port 8001.
-- `rapid-network-mode` is the retained root shell worker selecting Home, AP or
-  Off through NetworkManager. It is not part of the application package; a C++
-  replacement and guaranteed AP recovery remain planned.
+- `rapid-network-mode` is the root shell worker selecting Home, AP or Off through
+  NetworkManager. The next package includes it and bounds failed Home activation
+  before starting the saved AP. A C++ replacement and AP profile creation remain planned.
 - `rapid-setup-server` supplies loopback-only owner login and authenticated
   saved desired settings on port 8002. It does not apply settings or onboard a
   fresh device.

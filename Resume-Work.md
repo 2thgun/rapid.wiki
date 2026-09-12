@@ -46,17 +46,18 @@ installed on the live Pi, with data under `/var/lib/rapid` and a timestamped
 `/var/backups/rapid/package-*.old` recovery copy. All four package services and
 the retained network worker are active. Post-migration reboot acceptance remains
 pending in [#6](https://github.com/2thgun/rapid/issues/6). The image profile
-validates and its missing-firstboot build guard returns the expected exit 2,
+validates. Its build guard requires the first-boot unit and a deliberately
+absent `rapid-image-ready-v1` marker, so the current package returns exit 2,
 but it is not yet a flashable image; see
 [the fresh-install blocker](https://github.com/2thgun/rapid/issues/1).
 
 1. Run the packaged Pi and physical simulator sign-off, including reboot, touch,
    AC1, ACC and MoTeC. Use the [hardware acceptance runbook](Hardware-Acceptance)
    and retain non-secret evidence for [#6](https://github.com/2thgun/rapid/issues/6).
-3. Complete removal of the remaining active v3 companion transport, its config
+2. Complete removal of the remaining active v3 companion transport, its config
    switches and tests as one migration. The unused prototype parser was removed,
    but active compatibility paths remain. Preserve ACC's separate broadcast API.
-4. Build a reproducible Pi installation/image path and release artifacts.
+3. Build a reproducible Pi installation/image path and release artifacts.
    The Windows MSI exists; live acceptance and signing are separate tasks.
 
 ## Device work
