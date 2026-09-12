@@ -32,6 +32,10 @@ screenshots do not establish simulator or physical-wheel correctness.
 Use the [packaged Pi and simulator acceptance runbook](Hardware-Acceptance) to
 perform and record the outstanding reboot, touch, AC1, ACC and MoTeC checks.
 
+The [v1.0 clean-device release acceptance](Release-Acceptance) gate combines
+those simulator checks with fresh image, setup, pairing and keyboardless
+recovery evidence. It is the required sign-off for [#12](https://github.com/2thgun/rapid/issues/12), not a statement that the current preview is release-ready.
+
 ## Installation and image
 
 The ARM64 package is installed on the development Pi. All four package services

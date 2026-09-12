@@ -14,6 +14,7 @@
   - [Telemetry v4](Telemetry-v4)
   - [Testing](Testing)
   - [Validation status](Validation-Status)
+  - [v1.0 release acceptance](Release-Acceptance)
   - [Hardware acceptance](Hardware-Acceptance)
   - [Wiki information audit](Wiki-Audit)
   - [Development log](Development-Log)
