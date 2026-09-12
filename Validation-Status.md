@@ -5,12 +5,12 @@ provides Drive, Timing, Vehicle, Tyres and stacked Graphs pages.
 
 ## Automated checks
 
-The 2026-09-12 source candidate passed the Windows Zig companion self-test,
-browser graph regression, all eight Pi Release CTests, ARM64 package inspection
-and image guard checks. Its package SHA-256 is
+Source checkpoint [`194e8a1`](https://github.com/2thgun/rapid/commit/194e8a1)
+passed [hosted verification](https://github.com/2thgun/rapid/actions/runs/34714482247),
+the local Windows Zig companion self-test, browser graph regression, all eight
+Pi Release CTests, ARM64 package inspection and image guard checks. Its package SHA-256 is
 `5100f3412cb410d6402ec963dccb5cfd2664568973a9c63e2bcd46c10925cb26`.
-These were isolated candidate checks; the package was not deployed and hosted
-CI for the candidate remains pending.
+The Pi checks were isolated candidate checks; the package was not deployed.
 
 Source checkpoint `9d9ef98` passed [hosted verification](https://github.com/2thgun/rapid/actions/runs/34528290581)
 on 2026-09-10. This includes Windows companion/MSI, browser graph checks and Linux

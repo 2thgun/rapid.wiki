@@ -15,6 +15,8 @@ states are snapshots, not instructions to restore an old release.
   inputs. This supplies network recovery but does not implement AP creation,
   owner enrollment or the remaining first-boot flow.
 - The Windows Zig companion self-test and browser graph regression passed.
+- Hosted Windows companion and Linux Debug/Release verification passed in
+  Actions run `34714482247` for source `194e8a1`.
 - An isolated Pi Release build passed all eight CTests. ARM64 CPack generation
   and package-content checks passed; the package SHA-256 is
   `5100f3412cb410d6402ec963dccb5cfd2664568973a9c63e2bcd46c10925cb26`.
