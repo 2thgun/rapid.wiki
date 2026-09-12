@@ -1,5 +1,22 @@
 # Development log
 
+Entries describe completed work and verification. Historical deployment states
+are snapshots; [Resume-Work](Resume-Work) is the current checkpoint.
+
+## 2026-09-12 - documentation and wiki reconciliation
+
+- Reconciled README, handoff, resume guide, architecture and testing with source
+  `6d3ee81`. The current suite contains nine CTests. Separated current enrollment
+  code from the older ARM64 candidate and last recorded installed package.
+- Confirmed hosted verification for `6d3ee81` succeeded in run `34716119927`;
+  Wi-Fi correction `f69f2b8` also passed in run `34715344509`.
+- Preserved dated historical measurements. Clarified that browser enrollment
+  remains opt-in/loopback-only and does not complete the fresh-Pi setup flow.
+- Corrected image build instructions to require a new empty output directory
+  after validation; aligned next-work ordering with the remaining release gates.
+- This audit changes documentation only; no device deployment or hardware
+  acceptance was performed. See Wiki-Audit for scope and remaining blockers.
+
 ## 2026-09-12 - browser owner enrollment implementation
 
 - Added an opt-in C++ browser enrollment route and owner-creation form. Exact
@@ -13,8 +30,8 @@
   integration coverage. Browser script syntax and graph regression passed.
   The isolated Pi Release build passed all nine CTests in 14.57 seconds,
   including real HTTP token-file enrollment followed by owner login/settings.
-  Build/test evidence is under `/home/rapid/.local/enrollment-work`; hosted CI
-  for this checkpoint remains to be checked after push.
+  Build/test evidence is under `/home/rapid/.local/enrollment-work`. Hosted CI
+  subsequently passed for `6d3ee81` in run `34716119927`.
 - The server remains loopback-only and packaged browser enrollment stays
   disabled. AP creation, physical token display, privileged setting application,
   pairing, calibration and clean-image acceptance remain outstanding. No live
@@ -31,11 +48,7 @@
   rejection test, confirming the test detects the reported defect.
 - Re-audited the changed control flow and package wiring. No further findings
   in that scope. No deployment or live Wi-Fi change was performed. Hosted CI
-  results should be checked for the source commit before deployment.
-
-Entries describe completed work and its verification. Historical deployment
-states are snapshots, not instructions to restore an old release.
-[Resume-Work](Resume-Work) is the current checkpoint.
+  subsequently passed for `f69f2b8` in run `34715344509`.
 
 ## 2026-09-12 - issue-fix audit corrections
 

@@ -2,7 +2,8 @@
 
 This guide covers demos on an already configured Pi. A complete fresh-Pi
 installation is not available yet: there is no released image or browser setup
-wizard. Track that blocker in [issue #1](https://github.com/2thgun/rapid/issues/1).
+wizard for a fresh device. The developer-only loopback enrollment/profile page
+does not supply that flow. Track the blocker in [issue #1](https://github.com/2thgun/rapid/issues/1).
 Sections 1–3 describe the planned release flow, not executable setup instructions
 for the current preview. For a prepared kit, use [Portable Setup](Portable-Setup)
 and the simulator instructions below. It covers the current Pi 4 touchscreen kit and two supported

@@ -12,8 +12,9 @@ The optional ACC broadcaster adapter uses UDP 9000.
 - `rapid-network-mode` is the root shell worker selecting Home, AP or Off through
   NetworkManager. The next package includes it and bounds failed Home activation
   before starting the saved AP. A C++ replacement and AP profile creation remain planned.
-- `rapid-setup-server` supplies loopback-only owner login and authenticated
-  saved desired settings on port 8002. It does not apply settings or onboard a
+- `rapid-setup-server` supplies opt-in token-authorized owner enrollment,
+  owner login and authenticated saved desired settings on loopback port 8002.
+  Packaged enrollment is disabled by default. It does not apply settings or onboard a
   fresh device.
 - `rapid-archive` provides authenticated resumable recording uploads as a
   separate optional server; it is not included in the Pi application package.

@@ -1,4 +1,24 @@
-# Wiki information audit: 2026-09-10
+# Wiki information audits
+
+## 2026-09-12: source and release status reconciliation
+
+Checked current README/handoff and wiki status, architecture, testing, onboarding
+and package guidance against source `6d3ee81`, its CMake tests, packaged service
+arguments and recorded deployment evidence. Corrected stale test counts,
+conflicting current-source labels and pending-CI claims. Confirmed hosted
+verification in [run 34716119927](https://github.com/2thgun/rapid/actions/runs/34716119927).
+
+Current code passes nine Pi CTests. The last recorded deployment is `7b5e910`;
+the ARM64 candidate hash in older entries belongs to `194e8a1`. Neither contains
+the latest browser enrollment. Enrollment is opt-in and loopback-only. Automatic
+AP setup, settings application, physical calibration, pairing, image assembly
+and clean-device/live-simulator acceptance remain incomplete.
+
+Historical measurements below are retained as dated evidence, not current
+implementation claims. Internal links and whitespace are checked for this audit;
+external third-party guides and live hardware behavior are outside its scope.
+
+## 2026-09-10 audit
 
 Audited the 18 existing wiki pages against source checkpoint `9d9ef98`, the
 packaging and systemd files, companion installers, CI workflow and recorded

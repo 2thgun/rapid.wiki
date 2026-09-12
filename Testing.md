@@ -14,7 +14,14 @@ the read-only status API. These tests never apply Wi-Fi or display settings.
 password hashing, session expiry/restart/logout, login throttling, Host/Origin
 and CSRF checks, desired-settings writes, stale revision rejection and strict
 settings validation. The network test launches the separate loopback setup server
-and checks real HTTP login/cookie authorization. All credentials are fixtures.
+and checks real HTTP token-file enrollment, login/cookie authorization and
+settings saves. Enrollment tests cover disabled activation, wrong-token
+throttling, cross-origin rejection and persistent owner-claim protection.
+All credentials are fixtures.
+
+`rapid-network-mode-tests` mocks NetworkManager to check successful mode changes,
+failed AP/Off requests, Home-to-AP fallback, radio and status-file failures.
+It does not change the host network.
 
 Release CI also assembles and inspects an amd64 Debian preview package. Build
 on ARM64 for the Pi artifact; see [Pi package](Pi-Package). Package inspection
@@ -22,7 +29,7 @@ does not establish clean installation or hardware acceptance.
 
 Install the native dependencies listed in [operations](https://github.com/2thgun/rapid/wiki/Operations) on Linux,
 and Qt dependencies from [Qt display](Qt-Display), then enable both optional
-targets as below. All eight CTest targets must
+targets as below. All nine CTest targets must
 pass:
 
 ```sh

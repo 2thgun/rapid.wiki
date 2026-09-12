@@ -28,8 +28,11 @@ identifies the current handoff; Git history records subsequent changes.
 
 ## What was verified
 
-The Pi Release build passed all five native CTest targets. The Qt model test
-passed separately. All five Qt pages and the Wi-Fi selector were checked with
+Source `6d3ee81` passed nine isolated Pi Release CTests and hosted Windows/Linux
+verification in run `34716119927`. This includes HTTP browser owner enrollment;
+it does not establish automatic AP provisioning or hardware acceptance.
+
+During the earlier Qt deployment, all five Qt pages and the Wi-Fi selector were checked with
 screenshots and X input events. An isolated C++ HTTP fixture produced changing
 graph traces and menu gaps without writing production recordings.
 
@@ -53,21 +56,21 @@ Source `7b5e910` passed eight Pi CTests, extracted ARM64 package integration and
 hosted Windows/Linux Debug/Release (run `34473689994`). The ARM64 preview is
 installed on the live Pi, with data under `/var/lib/rapid` and a timestamped
 `/var/backups/rapid/package-*.old` recovery copy. All four package services and
-the retained network worker are active. Post-migration reboot acceptance remains
+the retained network worker were active at the last recorded check. Post-migration reboot acceptance remains
 pending in [#6](https://github.com/2thgun/rapid/issues/6). The image profile
 validates. Its build guard requires the first-boot unit and a deliberately
 absent `rapid-image-ready-v1` marker, so the current package returns exit 2,
 but it is not yet a flashable image; see
 [the fresh-install blocker](https://github.com/2thgun/rapid/issues/1).
 
-1. Run the packaged Pi and physical simulator sign-off, including reboot, touch,
-   AC1, ACC and MoTeC. Use the [hardware acceptance runbook](Hardware-Acceptance)
-   and retain non-secret evidence for [#6](https://github.com/2thgun/rapid/issues/6).
-2. Complete removal of the remaining active v3 companion transport, its config
-   switches and tests as one migration. The unused prototype parser was removed,
-   but active compatibility paths remain. Preserve ACC's separate broadcast API.
-3. Build a reproducible Pi installation/image path and release artifacts.
-   The Windows MSI exists; live acceptance and signing are separate tasks.
+1. Connect first-boot AP creation and physical activation-token display to browser
+   enrollment, then implement privileged settings application and calibration.
+2. Implement graphical companion pairing and keyboardless recovery. Retire the
+   remaining active v3 companion transport during pairing migration, preserving
+   ACC's separate broadcast API.
+3. Build the release image and run [clean-device release acceptance](Release-Acceptance),
+   including [hardware acceptance](Hardware-Acceptance) for reboot, physical touch,
+   AC1, ACC and MoTeC. The existing MSI and synthetic tests do not complete these gates.
 
 ## Device work
 

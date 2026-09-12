@@ -5,6 +5,15 @@ provides Drive, Timing, Vehicle, Tyres and stacked Graphs pages.
 
 ## Automated checks
 
+Latest code checkpoint [`6d3ee81`](https://github.com/2thgun/rapid/commit/6d3ee81)
+passed [hosted Windows and Linux Debug/Release verification](https://github.com/2thgun/rapid/actions/runs/34716119927).
+Its isolated Pi Release build passed all nine CTests in 14.57 seconds, including
+token-file browser enrollment, login and settings over real HTTP. Browser
+JavaScript syntax and graph regressions also passed. This source was not
+deployed, and no new ARM64 package was built for the enrollment checkpoint.
+
+The following package results describe older artifacts, not the latest source.
+
 Source checkpoint [`194e8a1`](https://github.com/2thgun/rapid/commit/194e8a1)
 passed [hosted verification](https://github.com/2thgun/rapid/actions/runs/34714482247),
 the local Windows Zig companion self-test, browser graph regression, all eight
