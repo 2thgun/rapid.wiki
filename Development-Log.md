@@ -1,5 +1,17 @@
 # Development log
 
+## 2026-09-13 - paired-PC reconnect recovery
+
+- Remembered companion records now use an idempotent update path. A reconnect
+  with the same PC identity refreshes its label, telemetry key and last-seen
+  time instead of failing on the SQLite primary-key constraint or consuming a
+  second slot. The 16-PC limit still applies to new identities.
+- Non-finite peer timestamps are rejected before touching the private store.
+- The regression covers refresh-without-duplication and invalid clock input;
+  the complete ARM64 Release CTest gate passed all ten tests in 17.65 seconds
+  in the isolated staging tree. The live Pi and its paired keys were not
+  modified.
+
 ## 2026-09-13 - ARM64 Release gate after demo fix
 
 - The complete ARM64 Pi Release build now passes all ten CTests, including Qt,
