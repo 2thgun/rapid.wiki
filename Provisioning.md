@@ -158,6 +158,11 @@ operation. It has no HTTP input and invokes NetworkManager through fixed
 argument lists. After owner enrollment it leaves the retained profile alone so
 the existing Home-to-AP recovery worker can use it.
 
+The retained network controller reserves `rapid-home` as the managed Home
+profile name. When it exists, it takes precedence over unrelated saved wireless
+profiles; the existing explicit deployment override remains available. The
+controller neither reads its passphrase nor writes it to public mode state.
+
 The Qt panel reads that protected local status file directly during unclaimed
 onboarding and replaces the dashboard with a setup card showing the SSID,
 password, setup URL and grouped activation token. No setup secret is added to
