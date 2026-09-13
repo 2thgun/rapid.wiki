@@ -415,3 +415,5 @@ Source checkpoint: documentation-only pending commit.
   compilation and actual AP/Home recovery remain unverified on this workstation.
 - The browser now polls only the revision-matched, secret-free Wi-Fi result and
   reports either connection or AP-restored failure to the owner.
+- The validator accepts WPA passphrases and the valid 64-character hexadecimal
+  pre-shared-key form; mocked coverage exercises the latter.
