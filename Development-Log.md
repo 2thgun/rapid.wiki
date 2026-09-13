@@ -1,16 +1,21 @@
 # Development log
 
-## 2026-09-13 - paired-PC reconnect recovery
+## 2026-09-13 - pairing approval comparison hardening
 
-- Remembered companion records now use an idempotent update path. A reconnect
-  with the same PC identity refreshes its label, telemetry key and last-seen
-  time instead of failing on the SQLite primary-key constraint or consuming a
-  second slot. The 16-PC limit still applies to new identities.
-- Non-finite peer timestamps are rejected before touching the private store.
-- The regression covers refresh-without-duplication and invalid clock input;
-  the complete ARM64 Release CTest gate passed all ten tests in 17.65 seconds
-  in the isolated staging tree. The live Pi and its paired keys were not
-  modified.
+- Pairing-window approval now compares the eight-digit verification code with
+  a constant-time comparison. A wrong-prefix attempt keeps the same pending
+  request available until the existing bounded-failure limit is reached.
+- The exact pairing source and test paths were rebuilt in the isolated ARM64
+  staging tree; all ten Release CTests passed in 16.74 seconds. The live Pi
+  and its paired keys were not modified.
+
+## 2026-09-13 - paired-PC store change audit correction
+
+- The idempotent remembered-PC update and non-finite timestamp validation are
+  present in the local worktree but remain unpublished and require a separate
+  exact-path ARM64 build. An earlier 17.65-second result was invalid because
+  those files had been copied outside the CMake source paths; it is not used as
+  evidence for that change.
 
 ## 2026-09-13 - ARM64 Release gate after demo fix
 
