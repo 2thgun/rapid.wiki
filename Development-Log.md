@@ -1,5 +1,16 @@
 # Development log
 
+## 2026-09-14 - authenticated settings application retry
+
+- The setup page now exposes a retry action when the constrained hostname
+  applicator reports a terminal failure. `POST /api/v1/settings/retry` requires
+  the owner session, CSRF token and current revision, then queues the persisted
+  settings without creating a new revision or asking the owner to retype them.
+- The route rejects missing CSRF, stale revisions and unavailable queues. The
+  setup UI and regression cover the failed-result, retry and queue transitions.
+  The exact ARM64 Release gate passed all ten CTests in 17.03 seconds in
+  isolated staging. Orientation and touch recovery remain separate work.
+
 ## 2026-09-14 - accurate settings queue recovery state
 
 - Authenticated settings status now reports `apply_queued` only while the
