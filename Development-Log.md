@@ -432,3 +432,6 @@ Source checkpoint: documentation-only pending commit.
 - Setup schema v3 adds private bounded remembered-PC records. Tests cover
   secret-free listing, individual revocation and the 16-PC limit. The handshake
   has not been connected to these records yet.
+- When setup state is enabled, the Pi runtime now imports its paired telemetry
+  keys directly from that private store at startup rather than exposing them in
+  browser responses or a public configuration file.
