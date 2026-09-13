@@ -1,5 +1,15 @@
 # Development log
 
+## 2026-09-13 - paired replay storage boundary
+
+- Paired-PC key namespaces now apply only to the receiver's private replay
+  watermark rows. The dashboard, recording pipeline and exported session ID
+  retain the raw 32-character v4 wire run identifier, so pairing does not leak
+  a derived key fingerprint or alter the public session identity.
+- Extended the Windows v4 fixture regression to assert that a packet accepted
+  through the paired-key set exposes exactly that raw identifier. Native C++
+  execution remains pending a usable compiler on this workstation.
+
 ## 2026-09-13 - bootstrap-card lifecycle
 
 - A successful token-authorized owner claim now removes bootstrap details from
