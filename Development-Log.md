@@ -10,6 +10,9 @@
   two-minute expiry, the five-failure limit and one-time approval consumption.
   The core has no HTTP route, panel integration, credential envelope or Windows
   storage yet; those remain required before customer pairing can be claimed.
+- A failed code retains its one pending transaction until the fifth attempt,
+  preventing retry from silently replacing the code the user compares on the
+  panel. The fifth failure erases that request and closes the window.
 
 ## 2026-09-13 - fresh-image service-boundary package gate
 
