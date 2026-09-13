@@ -413,3 +413,5 @@ Source checkpoint: documentation-only pending commit.
   the connection attempt and restores `rapid-setup` if it fails.
 - Added mocked native coverage for the fixed profile command sequence. Native
   compilation and actual AP/Home recovery remain unverified on this workstation.
+- The browser now polls only the revision-matched, secret-free Wi-Fi result and
+  reports either connection or AP-restored failure to the owner.
