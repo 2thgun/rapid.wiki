@@ -12,8 +12,9 @@
 ## 2026-09-13 - paired-PC store change audit correction
 
 - The idempotent remembered-PC update and non-finite timestamp validation are
-  published in source `171171d` but require a separate exact-path ARM64 build.
-  An earlier 17.65-second result was invalid because
+  published in source `171171d` and are now verified by an exact-path ARM64
+  Release rebuild. All ten CTests passed in 16.83 seconds. An earlier
+  17.65-second result was invalid because
   those files had been copied outside the CMake source paths; it is not used as
   evidence for that change.
 
