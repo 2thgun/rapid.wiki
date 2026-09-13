@@ -437,3 +437,5 @@ Source checkpoint: documentation-only pending commit.
   browser responses or a public configuration file.
 - Authenticated owner APIs now list remembered PCs without key material and
   revoke one record with CSRF protection; HTTP regression coverage verifies both.
+- The setup page renders that key-free list and provides individual owner
+  revocation controls without requiring a terminal.
