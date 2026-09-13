@@ -417,3 +417,10 @@ Source checkpoint: documentation-only pending commit.
   reports either connection or AP-restored failure to the owner.
 - The validator accepts WPA passphrases and the valid 64-character hexadecimal
   pre-shared-key form; mocked coverage exercises the latter.
+
+## 2026-09-13 â€” Paired-key receiver foundation
+
+- The v4 receiver now accepts a bounded set of up to 16 configured telemetry
+  keys as well as the legacy single key. This is only a migration foundation:
+  persistent PC identity, per-PC replay state, approval, revocation and the
+  Windows encrypted handshake are not implemented yet.
