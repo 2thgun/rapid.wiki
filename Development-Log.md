@@ -1,5 +1,16 @@
 # Development log
 
+## 2026-09-13 - live paired-key revocation
+
+- When startup adopts paired-PC records from private setup state, the Pi now
+  refreshes that key set at most once per second. An owner revocation therefore
+  takes effect without restarting telemetry or publishing a key/control file.
+- If the final paired PC is removed, the receiver rejects all v4 packets rather
+  than silently returning to a legacy configured shared key. The v4 regression
+  exercises that no-fallback boundary. This supplies live revocation for
+  existing records; the physical approval and Windows pairing handshake remain
+  unimplemented.
+
 ## 2026-09-13 - paired replay storage boundary
 
 - Paired-PC key namespaces now apply only to the receiver's private replay
