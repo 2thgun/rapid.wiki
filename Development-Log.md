@@ -11,6 +11,8 @@
   tool remains `dpkg-deb` by default for real Linux builds. The browser graph
   regression also passed. A generated package check remains pending the
   unavailable native C++ compiler and Pi package build environment.
+- The same fixture was intentionally changed to run setup management as root;
+  the verifier rejected it at the required ownership/listener assertion.
 
 ## 2026-09-13 - live paired-key revocation
 
