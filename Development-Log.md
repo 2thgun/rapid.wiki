@@ -17,9 +17,9 @@
   passed in an isolated ARM64 Pi Release build. No live service, package or
   recording was modified during that validation.
 - The demo's final ACC bundle is present on the Pi with all received samples.
-  Windows access to `\\rapid\Telemetry` from this workstation was denied by the
-  Samba share's `valid users = rapid` rule, so Explorer visibility remains a
-  separate export/authentication issue to address before release acceptance.
+  The Codex sandbox account was denied access to `\\rapid\Telemetry`, whose
+  Samba share requires the `rapid` user. Validate the user's Explorer
+  credentials and refresh behavior separately before release acceptance.
 
 ## 2026-09-13 - physical pairing-window core
 
