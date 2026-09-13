@@ -122,10 +122,10 @@ false. The separate loopback setup server advertises `settings_write=true`
 because it can save desired profile values; application capabilities remain false.
 
 Owner authentication and a browser sign-in/profile page now exist in the separate
-C++ setup server. It remains loopback-only by default. A future first-boot
-provisioner may start it on its fixed setup-AP address with --listen IPV4, but
-that non-loopback listener refuses to start without a valid private activation
-token. The configured numeric address becomes the exact accepted Host and Origin;
+C++ setup server. It remains loopback-only by default. The packaged first-boot
+provisioner starts it on its fixed setup-AP address with `--listen IPV4`; that
+non-loopback listener refuses to start without a valid private activation token.
+The configured numeric address becomes the exact accepted Host and Origin;
 it is never taken from a browser request. An authenticated owner may save the validated
 desired hostname and landscape orientation through `POST /api/v1/settings`, with
 an exact JSON request, CSRF token and revision compare-and-swap. Saving **does
@@ -145,7 +145,7 @@ The bootstrap file is no longer needed once the owner exists.
 The first-boot C++ initializer now creates and retains a random 256-bit
 activation token and device-specific AP credentials in the private setup-state
 directory while onboarding is unclaimed. Its protected local status file carries
-the configured setup address, URL, SSID, password and token for a future AP
+the configured setup address, URL, SSID, password and token for the AP
 provisioner and physical display; standard output and the journal remain
 secret-free. Re-running the initializer preserves the same values, so interrupted
 onboarding does not replace credentials already shown on the panel.
@@ -188,9 +188,8 @@ listener. A single Debian
 package recipe now assembles the Pi applications. See [Pi package](Pi-Package)
 for build commands, security boundaries and exact remaining gaps.
 
-No browser onboarding wizard beyond device-profile preferences, AP provisioning,
-the hostname application boundary, pairing, calibration or image artifact exists
-yet. The tested ARM64 application package
+No browser onboarding wizard beyond device-profile preferences and the hostname
+application boundary, pairing, calibration or image artifact exists yet. The tested ARM64 application package
 is installed on the live Pi with preserved keys/data and a `.old` recovery copy.
 The image profile passes metadata validation only. Next: HTTPS/AP authorization
 and the C++ service boundary before applying network or display settings.

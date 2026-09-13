@@ -2,10 +2,9 @@
 
 ## Current checkpoint
 
-Session handoff (2026-09-13): implementation and documentation are committed.
-The documentation audit checkpoint `b5a199e` passed hosted CI in run
-`34716780316`. No partial code task remains. Resume with AP provisioning and
-physical activation-token display, not another enrollment implementation.
+Session handoff (2026-09-13): first-boot AP onboarding, physical activation-token
+display and constrained hostname application are committed. The documentation
+audit checkpoint `b5a199e` passed hosted CI in run `34716780316`.
 Open issues retain their full acceptance gates; #7 still needs real AC1/ACC
 sample evidence despite its completed source correction.
 
@@ -15,9 +14,11 @@ numeric AP listener is token-gated and uses that exact address for browser
 Host/Origin validation. First boot now generates and retains the private token,
 and a constrained root service now creates the device-specific setup AP before
 starting the AP-bound setup server. The Qt panel renders the local setup details
-during bootstrap. Clean-card and real-device verification are still pending;
-next apply owner settings through the privileged boundary. See Provisioning and
-Development-Log for the exact boundary and verification.
+during bootstrap. Authenticated profile saves queue a constrained root hostname
+application and return a visible completion/failure result. Clean-card and
+real-device verification are still pending; next implement Wi-Fi, orientation
+and calibration recovery. See Provisioning and Development-Log for the exact
+boundary and verification.
 
 The latest source fixes false AP/Off success reports after NetworkManager errors.
 Mocked worker regressions pass and are registered with CTest. This correction
@@ -56,13 +57,12 @@ rehearsal were not performed as part of that Qt check.
 
 Active product work: [flash/setup/pairing](Provisioning). The first C++
 configuration foundation is implemented, opt-in and read-only over the runtime
-HTTP API. It does not provision the Pi yet. A separate loopback setup server now
-adds owner authentication and a browser profile that can save only desired
-hostname/orientation with CSRF protection and revision conflict detection. It
-does not apply settings. A CPack recipe assembles the Pi applications into one
+HTTP API. The packaged first-boot AP provisioner, AP-bound browser enrollment,
+physical setup card and constrained hostname application are implemented but
+not device-verified. A CPack recipe assembles the Pi applications into one
 preview Debian package. Read [Pi package](Pi-Package).
-Continue with HTTPS/AP bootstrap and the privileged C++ service boundary;
-preserve the demo installation meanwhile.
+Continue with Wi-Fi joining, orientation preview/rollback, calibration and
+pairing; preserve the demo installation meanwhile.
 See Development-Log for verification status.
 Source `7b5e910` passed eight Pi CTests, extracted ARM64 package integration and
 hosted Windows/Linux Debug/Release (run `34473689994`). The ARM64 preview is
@@ -75,8 +75,8 @@ absent `rapid-image-ready-v1` marker, so the current package returns exit 2,
 but it is not yet a flashable image; see
 [the fresh-install blocker](https://github.com/2thgun/rapid/issues/1).
 
-1. Connect first-boot AP creation and physical activation-token display to browser
-   enrollment, then implement privileged settings application and calibration.
+1. Implement Wi-Fi join/recovery, orientation preview/rollback and physical
+   calibration through constrained services.
 2. Implement graphical companion pairing and keyboardless recovery. Retire the
    remaining active v3 companion transport during pairing migration, preserving
    ACC's separate broadcast API.
