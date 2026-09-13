@@ -16,6 +16,8 @@
 - Cancellation, expiry, replacement and terminal failure explicitly cleanse
   pending comparison material before releasing it; consuming approval also
   removes the comparison code from the returned transaction state.
+- The pairing-window object also cleans pending state during ordinary
+  destruction and cannot be copied, avoiding duplicated transaction material.
 
 ## 2026-09-13 - fresh-image service-boundary package gate
 
