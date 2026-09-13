@@ -1,5 +1,16 @@
 # Development log
 
+## 2026-09-14 - accurate settings queue recovery state
+
+- Authenticated settings status now reports `apply_queued` only while the
+  protected request file actually exists as a regular file. It no longer tells
+  the browser that work is queued merely because the applicator is configured.
+- The setup-auth regression covers the empty queue, a newly queued revision
+  and the consumed-request state. The exact ARM64 Release rebuild passed all
+  ten CTests in 16.97 seconds in isolated staging. This reports queue state;
+  orientation, calibration and setup completion still require their own
+  recovery flows.
+
 ## 2026-09-14 - prevent v3 fallback after paired-key revocation
 
 - Paired-key mode now rejects legacy v3 packets even when its live key set is
