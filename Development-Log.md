@@ -1,5 +1,19 @@
 # Development log
 
+## 2026-09-14 - pairing key envelope primitive
+
+- Added the Pi-side cryptographic primitive required by the pairing contract:
+  an ephemeral X25519 exchange derives a 256-bit key through HKDF-SHA-256,
+  then encrypts a fresh 256-bit telemetry key with AES-256-GCM. The transaction,
+  nonce, device ID and both public keys are bound as authenticated data.
+- Envelope binary fields are base64 encoded (`nonce`, `ciphertext`, `tag`) and
+  the ephemeral public key is lowercase hexadecimal. The matching decryptor is
+  covered by a round-trip test and rejects tampered ciphertext or tags.
+- This is protocol groundwork only. No HTTP endpoint, TLS certificate flow,
+  panel approval, Windows DPAPI storage or peer-store integration is claimed.
+  The exact ARM64 Release gate passed all ten CTests in 16.72 seconds; the live
+  Pi was untouched.
+
 ## 2026-09-14 - authenticated settings application retry
 
 - The setup page now exposes a retry action when the constrained hostname
