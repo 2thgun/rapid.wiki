@@ -428,3 +428,7 @@ Source checkpoint: documentation-only pending commit.
   preventing separate trusted PCs from colliding on the same random run ID.
 - Windows-produced v4 fixtures now cover selection of one correct key from a
   paired-key set while the legacy shared key is deliberately incorrect.
+
+- Setup schema v3 adds private bounded remembered-PC records. Tests cover
+  secret-free listing, individual revocation and the 16-PC limit. The handshake
+  has not been connected to these records yet.
