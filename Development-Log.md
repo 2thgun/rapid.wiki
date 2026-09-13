@@ -1,5 +1,77 @@
 # Development log
 
+## 2026-09-13 - bootstrap-card lifecycle
+
+- A successful token-authorized owner claim now removes bootstrap details from
+  the protected local status file immediately. This clears the physical setup
+  card without a reboot while retaining device identity and AP recovery state.
+- Auth tests cover status transition and confirm that the token data is removed.
+
+## 2026-09-13 - constrained hostname application
+
+- Authenticated profile saves now queue the exact validated settings document
+  for a root systemd path unit. The new C++ applicator rejects other shapes and
+  only invokes hostnamectl with the validated hostname; it cannot run a
+  browser-supplied command.
+- Rotation, Wi-Fi join and setup completion remain deliberately unapplied until
+  preview/rollback and recovery behavior exists. The setup page now labels this
+  distinction and reports when hostname application was queued. Native coverage
+  for this new path still needs a Linux compiler.
+
+## 2026-09-13 - first-boot activation token state
+
+- The C++ first-boot initializer now generates a private 256-bit activation
+  token plus device-specific AP credentials for an unclaimed device, writes
+  setup address/credential information only to the protected local first-boot
+  status file, and preserves those values when the initializer runs again.
+- Added a first-boot subprocess integration path to the setup persistence test.
+  It checks the configured local URL, token format and interrupted-onboarding
+  preservation. It has not run locally because this workstation has no C++
+  compiler or usable Pi SSH authentication.
+- AP creation, token display, package wiring and browser exposure remain
+  pending; this change does not alter the installed Pi.
+
+## 2026-09-13 - constrained setup AP provisioner
+
+- Added the root C++ rapid-provision service. It accepts only the generated
+  rapid-setup profile inputs, configures the NetworkManager WPA2 shared AP with
+  bounded activation, and has no browser command path or shell interpolation.
+  It becomes a no-op after owner enrollment, retaining the AP profile for
+  Home-to-AP recovery.
+- Package and image wiring order first-boot state, AP provisioning, the
+  AP-bound setup server and the network mode worker. The packaged setup server
+  now receives its private token file and fixed AP listener address.
+- The isolated setup test launches the provisioner against a fake executable
+  and checks profile creation, credentials, address and activation arguments.
+  This new native coverage has not run locally because no Linux compiler or Pi
+  authentication is available. Physical display and hardware AP acceptance
+  remain pending.
+
+## 2026-09-13 - first-boot physical setup card
+
+- The Qt dashboard model now reads only the protected local first-boot status
+  file and displays a full-panel setup card while bootstrap details exist. The
+  card includes the generated SSID, AP password, local setup URL and grouped
+  activation token; runtime HTTP responses remain secret-free.
+- Added isolated Qt coverage using a temporary first-boot status file. It checks
+  rendered AP identity and grouped token text without touching a real panel.
+  The build/test remains pending Linux Qt availability and physical touchscreen
+  acceptance.
+
+## 2026-09-13 - AP setup-server boundary
+
+- Added an explicit numeric IPv4 listener option to the C++ setup server for the
+  future setup AP. Loopback remains its default. A non-loopback listener refuses
+  to start unless an unclaimed device has a valid private activation-token file.
+- Host and Origin checks now derive from the configured listener address rather
+  than browser input, preserving the DNS-rebinding boundary for the AP flow.
+  Direct authentication tests cover successful token-authorized AP enrollment
+  and rejection of the loopback authority.
+- This does not create an AP, generate/display a token, expose the packaged
+  service, apply settings or establish first-boot acceptance. Native CTests still
+  need a Linux build environment; local browser graph regression and diff
+  whitespace checks passed.
+
 ## 2026-09-13 - session close and resume checkpoint
 
 - Confirmed source/wiki working trees were clean and no child agents were active.
@@ -307,3 +379,26 @@ Source checkpoint: documentation-only pending commit.
   prove v4 acceptance and recording while driving.
 - No Pi connection, reboot, deployment, simulator session or physical test was
   performed for this documentation update. Issue #6 remains open.
+
+## 2026-09-13 â€” First-boot AP and constrained hostname application
+
+- Added protected, device-specific first-boot setup details: a random AP SSID
+  and password, setup URL and one-time owner-enrollment token. The Qt panel
+  reads this local status record and shows it as a physical setup card; runtime
+  HTTP APIs do not expose the secrets.
+- Added the root-owned `rapid-provision` service, which validates the bootstrap
+  record and configures only the fixed `rapid-setup` NetworkManager profile on
+  wlan0 through fixed argument lists. The AP-bound setup server uses an exact
+  configured Host/Origin and requires the private enrollment token.
+- Owner enrollment immediately clears bootstrap details from the card. The AP
+  recovery profile and private setup-state secrets are retained.
+- Added a root `rapid-apply` path/service boundary. Authenticated profile saves
+  queue an exact validated request; the applicator currently invokes only
+  `hostnamectl set-hostname` with the validated hostname. It returns a
+  revision-matched, secret-free completion or terminal-failure record. A failed
+  request is consumed, preventing an endless systemd path retry; saving again
+  is the explicit retry.
+- Verification in this workspace: diff checks, dashboard graph regression and
+  shell syntax passed. Native C++/Qt tests and real Pi AP, display, reboot and
+  Wi-Fi behavior remain unverified because this workstation has no usable C++
+  toolchain and the development Pi is not reachable with its configured key.

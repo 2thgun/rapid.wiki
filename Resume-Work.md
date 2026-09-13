@@ -10,9 +10,14 @@ Open issues retain their full acceptance gates; #7 still needs real AC1/ACC
 sample evidence despite its completed source correction.
 
 Active first-boot work adds opt-in, token-authorized browser owner enrollment
-to the loopback C++ setup server. Next connect AP provisioning and physical
-token display; default packaged enrollment remains disabled. See Provisioning
-and Development-Log for the exact boundary and verification.
+to the C++ setup server. It is loopback-only by default; an explicit fixed
+numeric AP listener is token-gated and uses that exact address for browser
+Host/Origin validation. First boot now generates and retains the private token,
+and a constrained root service now creates the device-specific setup AP before
+starting the AP-bound setup server. The Qt panel renders the local setup details
+during bootstrap. Clean-card and real-device verification are still pending;
+next apply owner settings through the privileged boundary. See Provisioning and
+Development-Log for the exact boundary and verification.
 
 The latest source fixes false AP/Off success reports after NetworkManager errors.
 Mocked worker regressions pass and are registered with CTest. This correction

@@ -7,8 +7,17 @@ the full native suite in both configurations.
 `rapid-setup-tests` uses private temporary directories to verify persistent
 identity, transactional recovery after abrupt exit, revision conflicts,
 configuration validation and rejection of incompatible/corrupt state. The
-network integration test enables setup only in its temporary fixture and checks
+first-boot integration path verifies a private random activation token, its
+fixed setup URL and preservation across a repeated initializer run. It launches
+the root AP provisioner against an isolated fake NetworkManager executable and
+checks the resulting fixed profile, WPA password, shared address and activation
+arguments. The network
+integration test enables setup only in its temporary fixture and checks
 the read-only status API. These tests never apply Wi-Fi or display settings.
+
+The Qt dashboard test provides an isolated local first-boot status fixture and
+checks that the setup card renders the SSID and grouped activation token without
+using a network API.
 
 `rapid-setup-auth-tests` covers schema-1 migration, one-time owner enrollment,
 password hashing, session expiry/restart/logout, login throttling, Host/Origin
@@ -16,7 +25,8 @@ and CSRF checks, desired-settings writes, stale revision rejection and strict
 settings validation. The network test launches the separate loopback setup server
 and checks real HTTP token-file enrollment, login/cookie authorization and
 settings saves. Enrollment tests cover disabled activation, wrong-token
-throttling, cross-origin rejection and persistent owner-claim protection.
+throttling, exact AP Host/Origin handling, cross-origin rejection and persistent
+owner-claim protection.
 All credentials are fixtures.
 
 `rapid-network-mode-tests` mocks NetworkManager to check successful mode changes,

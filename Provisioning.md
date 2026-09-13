@@ -121,11 +121,17 @@ requests return 405. The runtime endpoint reports all management capabilities
 false. The separate loopback setup server advertises `settings_write=true`
 because it can save desired profile values; application capabilities remain false.
 
-Owner authentication and a loopback-only browser sign-in/profile page now exist
-in the separate C++ setup server. An authenticated owner may save the validated
+Owner authentication and a browser sign-in/profile page now exist in the separate
+C++ setup server. It remains loopback-only by default. A future first-boot
+provisioner may start it on its fixed setup-AP address with --listen IPV4, but
+that non-loopback listener refuses to start without a valid private activation
+token. The configured numeric address becomes the exact accepted Host and Origin;
+it is never taken from a browser request. An authenticated owner may save the validated
 desired hostname and landscape orientation through `POST /api/v1/settings`, with
 an exact JSON request, CSRF token and revision compare-and-swap. Saving **does
-not apply** any network or display change. Owner enrollment is currently a local
+not apply** any network or display change. It queues the hostname for the
+separate constrained root applicator; orientation remains desired-only until its
+preview/rollback flow exists. Owner enrollment is currently a local
 stdin command, or an opt-in browser route authorized with a private activation
 token. Run the loopback setup server with `--enrollment-token-file PATH` to
 enable the browser owner form. The file must contain 64 random lowercase hex
@@ -136,14 +142,55 @@ JSON and a valid new password; five attempts per minute are allowed. An existing
 owner cannot be replaced, including after restart with the same token file.
 The bootstrap file is no longer needed once the owner exists.
 
-This route remains loopback-only: automatic token generation, physical display,
-AP authorization and first-boot activation are not connected yet. The packaged
-service does not enable browser enrollment by default. A single Debian
+The first-boot C++ initializer now creates and retains a random 256-bit
+activation token and device-specific AP credentials in the private setup-state
+directory while onboarding is unclaimed. Its protected local status file carries
+the configured setup address, URL, SSID, password and token for a future AP
+provisioner and physical display; standard output and the journal remain
+secret-free. Re-running the initializer preserves the same values, so interrupted
+onboarding does not replace credentials already shown on the panel.
+
+The packaged root C++ provisioner now validates that local bootstrap record and
+creates or updates only the fixed rapid-setup NetworkManager profile on wlan0.
+It configures WPA2, the device-specific SSID/password, IPv4 shared mode and the
+fixed setup address, then activates the profile with a bounded 15-second
+operation. It has no HTTP input and invokes NetworkManager through fixed
+argument lists. After owner enrollment it leaves the retained profile alone so
+the existing Home-to-AP recovery worker can use it.
+
+The Qt panel reads that protected local status file directly during unclaimed
+onboarding and replaces the dashboard with a setup card showing the SSID,
+password, setup URL and grouped activation token. No setup secret is added to
+the runtime HTTP API. The card disappears when the first-boot status no longer
+contains bootstrap details.
+
+After a successful owner claim, the setup server immediately removes those
+bootstrap details from the local status file. The panel therefore returns to its
+normal dashboard without waiting for a reboot; the private AP credentials and
+recovery profile are retained locally.
+
+Authenticated settings saves now queue the exact validated profile in a
+root-owned runtime directory. A systemd path unit starts a constrained C++
+applicator which accepts only that profile and presently applies its hostname
+through a fixed hostnamectl invocation. Rotation and Wi-Fi application remain
+pending because they require preview, rollback and recovery behavior.
+The authenticated profile response exposes only a matching secret-free
+completion record, allowing the browser to report hostname completion without
+reading a root-owned file. Failed or malformed application requests are consumed
+and produce a matching terminal-failure record, so the path unit cannot retry a
+permanent error indefinitely. The owner explicitly retries by saving the
+profile again.
+
+Real-device AP/display acceptance is still pending.
+The packaged service now exposes setup only on the configured AP
+address and only while its private activation-token file authorizes that
+listener. A single Debian
 package recipe now assembles the Pi applications. See [Pi package](Pi-Package)
 for build commands, security boundaries and exact remaining gaps.
 
-No browser onboarding wizard beyond saved device-profile preferences, privileged
-service, AP provisioning, pairing, calibration or image artifact exists yet. The tested ARM64 application package
+No browser onboarding wizard beyond device-profile preferences, AP provisioning,
+the hostname application boundary, pairing, calibration or image artifact exists
+yet. The tested ARM64 application package
 is installed on the live Pi with preserved keys/data and a `.old` recovery copy.
 The image profile passes metadata validation only. Next: HTTPS/AP authorization
 and the C++ service boundary before applying network or display settings.
