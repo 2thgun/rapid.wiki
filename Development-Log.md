@@ -426,3 +426,5 @@ Source checkpoint: documentation-only pending commit.
   Windows encrypted handshake are not implemented yet.
 - Persisted v4 run watermarks are namespaced by the authenticated paired key,
   preventing separate trusted PCs from colliding on the same random run ID.
+- Windows-produced v4 fixtures now cover selection of one correct key from a
+  paired-key set while the legacy shared key is deliberately incorrect.
