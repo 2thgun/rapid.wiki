@@ -1,5 +1,15 @@
 # Development log
 
+## 2026-09-13 - fresh-image service-boundary package gate
+
+- The Debian package verifier now extracts and checks the installed first-boot,
+  AP provisioner and setup-server units. It requires the private state/token to
+  be created as `rapid`, retains root only for NetworkManager provisioning, and
+  checks the exact bootstrap listener and token paths.
+- A local fixture validated the tracked units and the browser graph regression
+  passed. A generated package check remains pending the unavailable native C++
+  compiler and Pi package build environment.
+
 ## 2026-09-13 - live paired-key revocation
 
 - When startup adopts paired-PC records from private setup state, the Pi now
