@@ -424,3 +424,5 @@ Source checkpoint: documentation-only pending commit.
   keys as well as the legacy single key. This is only a migration foundation:
   persistent PC identity, per-PC replay state, approval, revocation and the
   Windows encrypted handshake are not implemented yet.
+- Persisted v4 run watermarks are namespaced by the authenticated paired key,
+  preventing separate trusted PCs from colliding on the same random run ID.
