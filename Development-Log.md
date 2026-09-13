@@ -1,5 +1,17 @@
 # Development log
 
+## 2026-09-14 - pairing approval to private peer storage
+
+- Added a transport-agnostic pairing coordinator that consumes one approved
+  pairing-window request, derives a stable peer ID from the companion public
+  key, stores the generated telemetry key in the private setup database and
+  returns only the encrypted X25519 envelope. A second consume cannot reuse
+  the approved transaction.
+- The coordinator regression proves approval, private peer creation, envelope
+  decryption and single-use consumption. The exact ARM64 Release gate passed
+  all ten CTests in 16.80 seconds in isolated staging. HTTPS/TLS, the panel,
+  Windows DPAPI and the HTTP transport remain required integration work.
+
 ## 2026-09-14 - pairing key envelope primitive
 
 - Added the Pi-side cryptographic primitive required by the pairing contract:
