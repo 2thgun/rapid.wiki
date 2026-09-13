@@ -13,6 +13,9 @@
 - A failed code retains its one pending transaction until the fifth attempt,
   preventing retry from silently replacing the code the user compares on the
   panel. The fifth failure erases that request and closes the window.
+- Cancellation, expiry, replacement and terminal failure explicitly cleanse
+  pending comparison material before releasing it; consuming approval also
+  removes the comparison code from the returned transaction state.
 
 ## 2026-09-13 - fresh-image service-boundary package gate
 
