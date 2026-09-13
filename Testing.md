@@ -10,6 +10,7 @@ configuration validation and rejection of incompatible/corrupt state. The
 first-boot integration path verifies a private random activation token, its
 fixed setup URL and preservation across a repeated initializer run. It launches
 the root AP provisioner against an isolated fake NetworkManager executable and
+the constrained Wi-Fi applicator against a fake NetworkManager executable;
 checks the resulting fixed profile, WPA password, shared address and activation
 arguments. The network
 integration test enables setup only in its temporary fixture and checks

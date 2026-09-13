@@ -402,3 +402,14 @@ Source checkpoint: documentation-only pending commit.
   shell syntax passed. Native C++/Qt tests and real Pi AP, display, reboot and
   Wi-Fi behavior remain unverified because this workstation has no usable C++
   toolchain and the development Pi is not reachable with its configured key.
+
+## 2026-09-13 â€” Protected Home Wi-Fi handoff
+
+- Added an authenticated CSRF-protected Home Wi-Fi request route and setup-page
+  form. Passwords are accepted once, cleared in the browser and never returned
+  by setup APIs or the controller state.
+- Added `rapid-wifi`, a constrained root service that validates a one-time
+  request, recreates only the fixed `rapid-home` profile through `nmcli`, bounds
+  the connection attempt and restores `rapid-setup` if it fails.
+- Added mocked native coverage for the fixed profile command sequence. Native
+  compilation and actual AP/Home recovery remain unverified on this workstation.
