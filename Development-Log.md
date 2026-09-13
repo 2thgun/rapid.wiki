@@ -1,5 +1,21 @@
 # Development log
 
+## 2026-09-13 - ARM64 Release gate after demo fix
+
+- The complete ARM64 Pi Release build now passes all ten CTests, including Qt,
+  setup authentication, fresh-state initialization, v4 authentication, pairing,
+  network delivery, archive recovery, native recorder continuity and log status.
+  Total CTest time was 17.04 seconds in the isolated staging tree.
+- Generated `rapid_0.1.0~preview1_arm64.deb` passed the package verifier for
+  contents, dependencies, conffile preservation and service ownership/listener
+  boundaries. The package remains a preview artifact and was not installed on
+  the live Pi.
+- The full gate exposed and corrected two source issues: the authenticated
+  settings GET response now reports whether its root application request is
+  queued, and idle recorder status no longer overwrites a valid v4 wire session
+  ID in the runtime snapshot. Setup constructor initialization was also made
+  warning-clean under the Pi's `-Werror` build.
+
 ## 2026-09-13 - recorder continuity across brief companion dropouts
 
 - The recorded ACC demo exposed a mismatch between the companion and Pi
