@@ -435,3 +435,5 @@ Source checkpoint: documentation-only pending commit.
 - When setup state is enabled, the Pi runtime now imports its paired telemetry
   keys directly from that private store at startup rather than exposing them in
   browser responses or a public configuration file.
+- Authenticated owner APIs now list remembered PCs without key material and
+  revoke one record with CSRF protection; HTTP regression coverage verifies both.
