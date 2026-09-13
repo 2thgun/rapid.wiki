@@ -1,5 +1,19 @@
 # Development log
 
+## 2026-09-14 - live display path and package discrepancy
+
+- Read-only inspection of the development Pi found Xorg running the GPIO panel
+  through `/dev/fb0` and `fbdev` at a fixed 480×320 mode. `xrandr` exposes no
+  usable rotation transform. Touch is the `ADS7846 Touchscreen` on
+  `/dev/input/event0`, with the current evdev calibration retained by Xorg.
+  Orientation recovery therefore needs coordinated framebuffer and input
+  transforms plus a rollback path; an `xrandr --rotate` shortcut is not valid
+  for this hardware.
+- The installed live package reports version `0.1.0~preview1` and has the
+  runtime, setup, display and network units enabled, but the inspected system
+  has no `rapid-apply` unit or applicator binary. This is deployment evidence,
+  not a live repair; the Pi was not modified.
+
 ## 2026-09-14 - pairing approval to private peer storage
 
 - Added a transport-agnostic pairing coordinator that consumes one approved
