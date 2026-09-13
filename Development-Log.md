@@ -6,9 +6,11 @@
   AP provisioner and setup-server units. It requires the private state/token to
   be created as `rapid`, retains root only for NetworkManager provisioning, and
   checks the exact bootstrap listener and token paths.
-- A local fixture validated the tracked units and the browser graph regression
-  passed. A generated package check remains pending the unavailable native C++
-  compiler and Pi package build environment.
+- A disposable tar-backed package fixture executed the full verifier, including
+  service extraction, dependency and conffile checks; its injectable package
+  tool remains `dpkg-deb` by default for real Linux builds. The browser graph
+  regression also passed. A generated package check remains pending the
+  unavailable native C++ compiler and Pi package build environment.
 
 ## 2026-09-13 - live paired-key revocation
 
