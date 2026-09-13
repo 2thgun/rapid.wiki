@@ -1,5 +1,14 @@
 # Development log
 
+## 2026-09-14 - prevent v3 fallback after paired-key revocation
+
+- Paired-key mode now rejects legacy v3 packets even when its live key set is
+  empty. Revoking the last remembered PC therefore cannot reopen an
+  unauthenticated telemetry path.
+- The v4 regression signs the same revoked-mode scenario with a v3 status
+  packet and requires rejection. The exact ARM64 Release rebuild passed all
+  ten CTests in 16.92 seconds in isolated staging. The live Pi was untouched.
+
 ## 2026-09-13 - pairing approval comparison hardening
 
 - Pairing-window approval now compares the eight-digit verification code with
