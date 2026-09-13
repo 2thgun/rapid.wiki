@@ -1,5 +1,16 @@
 # Development log
 
+## 2026-09-13 - physical pairing-window core
+
+- Added a private C++ state machine for the future physical pairing window. It
+  uses CSPRNG transaction/nonce values and deterministically derives the
+  eight-digit comparison code from the device identity, certificate fingerprint
+  and companion public key.
+- The registered native regression covers one pending request, cancellation,
+  two-minute expiry, the five-failure limit and one-time approval consumption.
+  The core has no HTTP route, panel integration, credential envelope or Windows
+  storage yet; those remain required before customer pairing can be claimed.
+
 ## 2026-09-13 - fresh-image service-boundary package gate
 
 - The Debian package verifier now extracts and checks the installed first-boot,
