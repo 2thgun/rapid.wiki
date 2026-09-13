@@ -163,6 +163,14 @@ profile name. When it exists, it takes precedence over unrelated saved wireless
 profiles; the existing explicit deployment override remains available. The
 controller neither reads its passphrase nor writes it to public mode state.
 
+Authenticated owners can now submit a Home Wi-Fi SSID and WPA passphrase through
+the setup page. The setup service places the one-time request in its protected
+runtime handoff; a root C++ service validates it, recreates only `rapid-home`
+and makes a bounded connection attempt. The browser receives no password or
+NetworkManager output. Failure is terminal and the existing controller restores
+the setup AP on its next Home recovery attempt. Native and physical recovery
+verification remains required before this is release-ready.
+
 The Qt panel reads that protected local status file directly during unclaimed
 onboarding and replaces the dashboard with a setup card showing the SSID,
 password, setup URL and grouped activation token. No setup secret is added to
