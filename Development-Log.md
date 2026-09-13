@@ -1,5 +1,26 @@
 # Development log
 
+## 2026-09-13 - recorder continuity across brief companion dropouts
+
+- The recorded ACC demo exposed a mismatch between the companion and Pi
+  recordings. One continuous 12-and-a-half-minute companion recording was
+  finalized as five Pi bundles when the receiver saw packet silences of only
+  1.5 seconds. The Pi did preserve and publish the received samples, but the
+  resulting fragments made the completed-lap view and network folder appear to
+  omit the later driving.
+- The runtime now marks the dashboard disconnected after 1.5 seconds without a
+  packet while retaining the recorder's spool and session identity for ten
+  seconds. A normal `ready`/`waiting` status still finalizes immediately; an
+  actual ten-second silence finalizes with the `disconnected` reason.
+- The native regression exercises the 1.6-second disconnect/resume path and
+  requires the resumed sample to remain in the same un-published recording. It
+  passed in an isolated ARM64 Pi Release build. No live service, package or
+  recording was modified during that validation.
+- The demo's final ACC bundle is present on the Pi with all received samples.
+  Windows access to `\\rapid\Telemetry` from this workstation was denied by the
+  Samba share's `valid users = rapid` rule, so Explorer visibility remains a
+  separate export/authentication issue to address before release acceptance.
+
 ## 2026-09-13 - physical pairing-window core
 
 - Added a private C++ state machine for the future physical pairing window. It
