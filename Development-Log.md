@@ -1,5 +1,17 @@
 # Development log
 
+## 2026-09-13 - session close and resume checkpoint
+
+- Confirmed source/wiki working trees were clean and no child agents were active.
+- Hosted verification for documentation checkpoint `b5a199e` passed in
+  [run 34716780316](https://github.com/2thgun/rapid/actions/runs/34716780316).
+- Reviewed open issue acceptance criteria: no issue qualifies for full closure.
+  Wheel-unit source correction is complete, but #7 still requires real AC1/ACC
+  evidence. Other release blockers remain as listed in Release-Acceptance.
+- No new implementation or deployment. Resume with AP creation and physical
+  activation-token display; the tested enrollment source is `6d3ee81`, and
+  last recorded production package remains `7b5e910`.
+
 Entries describe completed work and verification. Historical deployment states
 are snapshots; [Resume-Work](Resume-Work) is the current checkpoint.
 

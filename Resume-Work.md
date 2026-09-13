@@ -2,6 +2,13 @@
 
 ## Current checkpoint
 
+Session handoff (2026-09-13): implementation and documentation are committed.
+The documentation audit checkpoint `b5a199e` passed hosted CI in run
+`34716780316`. No partial code task remains. Resume with AP provisioning and
+physical activation-token display, not another enrollment implementation.
+Open issues retain their full acceptance gates; #7 still needs real AC1/ACC
+sample evidence despite its completed source correction.
+
 Active first-boot work adds opt-in, token-authorized browser owner enrollment
 to the loopback C++ setup server. Next connect AP provisioning and physical
 token display; default packaged enrollment remains disabled. See Provisioning
