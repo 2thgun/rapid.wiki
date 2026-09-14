@@ -13,6 +13,12 @@
   still required after packaging changes. Physical framebuffer output and
   touchscreen calibration remain hardware acceptance work.
 
+The rebuilt amd64 preview package includes the updated root apply unit and
+passes the complete local candidate gate: all eleven WSL CTests, browser graph
+checks, launcher recovery, pinned Zig companion self-test and package verifier
+passed in 26.62 seconds. ARM64 installation and physical display/touch
+acceptance remain open.
+
 ## 2026-09-14 - first-boot device TLS identity
 
 - `rapid-firstboot` now creates a persistent RSA-2048 private key and
