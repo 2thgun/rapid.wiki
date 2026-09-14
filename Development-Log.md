@@ -871,3 +871,6 @@ Source checkpoint: documentation-only pending commit.
   HTTPS and panel flows, decrypts both independent envelopes, revokes the
   second peer and confirms the first remains stored. Windows client and
   hardware reconnect acceptance are still pending.
+- The full candidate gate passed after the multi-PC extension: all eleven WSL
+  CTests passed in 27.50 seconds, graph and launcher checks passed, the pinned
+  Zig companion self-test passed, and package verification passed.
