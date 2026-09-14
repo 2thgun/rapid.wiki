@@ -833,3 +833,5 @@ Source checkpoint: documentation-only pending commit.
   from leaving a truncated final blob. The sandboxed native self-test covers
   the surrounding crypto path; DPAPI itself requires a real Windows user
   profile for runtime verification.
+- DPAPI reads now clear the protected blob on both successful unprotect and
+  error paths, including malformed trailing-data rejection.
