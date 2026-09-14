@@ -815,3 +815,5 @@ Source checkpoint: documentation-only pending commit.
   `%LOCALAPPDATA%\\raPId\\pairing.key.dpapi`, allowing settings recovery to
   restart without requiring a plaintext `telemetry.key`; legacy demo bundles
   still fall back to their existing key file.
+- `developer/Test-LauncherRecovery.ps1` is now part of the local candidate
+  gate, checking both launchers preserve that DPAPI-first ordering.
