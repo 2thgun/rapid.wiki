@@ -884,3 +884,6 @@ Source checkpoint: documentation-only pending commit.
   pinned Zig companion self-test passed, and package verification passed.
 - The multi-PC test now fetches the authenticated peer list after revocation
   and asserts it remains free of telemetry-key fields.
+- The complete candidate gate passed after this privacy assertion: all eleven
+  WSL CTests passed in 27.82 seconds, graph and launcher checks passed, the
+  pinned Zig companion self-test passed, and package verification passed.
