@@ -840,3 +840,6 @@ Source checkpoint: documentation-only pending commit.
 - That width guard is now independently exercised by the native self-test with
   a rejected 31-byte input, so the invariant remains covered even in sandboxed
   environments without a Windows DPAPI profile.
+- The Debian package verifier now rejects DPAPI, PEM, certificate, PKCS#12 and
+  pairing handoff artifacts in addition to keys, databases and runtime state.
+  The current amd64 candidate passes the expanded check.
