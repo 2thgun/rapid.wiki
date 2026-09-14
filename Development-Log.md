@@ -747,6 +747,8 @@ Source checkpoint: documentation-only pending commit.
 - Qt dashboard regression coverage now exercises panel metadata rendering and
   creation of the local approval handoff, including the exact transaction/code
   values.
+- The dashboard now fails closed if it cannot apply owner/group-only
+  permissions to the approval handoff; Qt coverage checks the resulting mode.
 - First-boot regression coverage now compares the persisted certificate bytes
   and published fingerprint across an interrupted rerun, proving device
   identity is retained with the AP credentials and activation token.
