@@ -754,6 +754,8 @@ Source checkpoint: documentation-only pending commit.
   `SENT` and disables until the pending transaction changes or disappears.
 - The dashboard now validates lowercase hexadecimal transaction IDs before
   showing or approving panel metadata; malformed local state is ignored.
+- The pinned Zig Windows build and native companion self-test were rerun after
+  the pairing changes; AC1/Content Manager adapter and recorder checks pass.
 - First-boot regression coverage now compares the persisted certificate bytes
   and published fingerprint across an interrupted rerun, proving device
   identity is retained with the AP credentials and activation token.
