@@ -79,7 +79,9 @@ but it is not yet a flashable image; see
 
 1. Implement Wi-Fi join/recovery, orientation preview/rollback and physical
    calibration through constrained services.
-2. Implement graphical companion pairing and keyboardless recovery. Retire the
+2. Complete the Windows companion pairing request/envelope client and keyboardless
+   recovery. The Qt physical panel already renders the code and writes the
+   protected approval handoff. Retire the
    remaining active v3 companion transport during pairing migration, preserving
    ACC's separate broadcast API.
 3. Build the release image and run [clean-device release acceptance](Release-Acceptance),

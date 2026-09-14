@@ -824,3 +824,7 @@ Source checkpoint: documentation-only pending commit.
   all eleven WSL CTests passed in 26.83 seconds, browser graph freshness passed,
   the DPAPI-first launcher check passed, the pinned Zig companion self-test
   passed, and the amd64 package verifier passed.
+- The release handoff was reconciled with the current Qt display: physical
+  pairing-code rendering and touch approval are already implemented and tested;
+  remaining pairing blockers are the Windows request/envelope/reconnect client
+  and hardware acceptance.
