@@ -761,6 +761,8 @@ Source checkpoint: documentation-only pending commit.
 - The complete local candidate gate was rerun from the current tree: all eleven
   CTests, dashboard graph checks, pinned Zig companion self-test and Debian
   package verification passed.
+- That gate also includes both first-boot missing-half identity failures and
+  passed in 26.52 seconds on the current WSL candidate.
 - First-boot regression coverage now compares the persisted certificate bytes
   and published fingerprint across an interrupted rerun, proving device
   identity is retained with the AP credentials and activation token.
