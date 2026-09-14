@@ -887,3 +887,6 @@ Source checkpoint: documentation-only pending commit.
 - The complete candidate gate passed after this privacy assertion: all eleven
   WSL CTests passed in 27.82 seconds, graph and launcher checks passed, the
   pinned Zig companion self-test passed, and package verification passed.
+- Setup-auth coverage now directly asserts a cleartext companion pairing POST
+  fails with HTTP 403 before the pairing route can dispatch; HTTPS remains the
+  only transport accepted for customer requests.
