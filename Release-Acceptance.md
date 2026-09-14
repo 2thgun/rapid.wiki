@@ -105,6 +105,12 @@ calibration evidence.
    the owner controls, and verify it cannot reconnect. A mismatch or expired
    code must be rejected without creating a trusted device.
 
+The local `rapid-setup-auth-tests` integration now exercises the Pi-side form
+of this flow with two independent X25519 keys: both envelopes are decrypted,
+one peer is revoked, and the other remains stored. This is automated protocol
+evidence only; the clean Windows-account, reconnect and physical-hardware run
+above is still required for release acceptance.
+
 Pass only when no telemetry key is displayed, copied or manually configured by
 the tester. A packet counter on the PC is not proof that the Pi accepted it.
 

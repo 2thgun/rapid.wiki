@@ -874,3 +874,6 @@ Source checkpoint: documentation-only pending commit.
 - The full candidate gate passed after the multi-PC extension: all eleven WSL
   CTests passed in 27.50 seconds, graph and launcher checks passed, the pinned
   Zig companion self-test passed, and package verification passed.
+- The release-acceptance runbook now labels that two-PC test as automated
+  Pi-side protocol evidence and keeps clean Windows-account, reconnect and
+  hardware execution as a separate mandatory gate.
