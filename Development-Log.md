@@ -837,3 +837,6 @@ Source checkpoint: documentation-only pending commit.
   error paths, including malformed trailing-data rejection.
 - The DPAPI writer now enforces the pairing contract's exact 32-byte telemetry
   key size before invoking Windows protection.
+- That width guard is now independently exercised by the native self-test with
+  a rejected 31-byte input, so the invariant remains covered even in sandboxed
+  environments without a Windows DPAPI profile.
