@@ -34,6 +34,10 @@ the generated device certificate. The AP provisioner validates that field, and
 the setup regression covers its format, giving the companion a local source for
 the explicit pin before the HTTPS pairing client is complete.
 
+The native HTTPS network regression now validates that the secure setup status
+response itself contains a lowercase 64-character certificate fingerprint;
+this guards the discovery handoff used by the companion pin probe.
+
 The owner setup page polls the pairing-state endpoint once per second while the
 window is open, discovering a new request without a page refresh and stopping
 the timer when the window closes or the owner signs out.
