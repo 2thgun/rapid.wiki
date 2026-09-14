@@ -716,3 +716,14 @@ Source checkpoint: documentation-only pending commit.
   revoke one record with CSRF protection; HTTP regression coverage verifies both.
 - The setup page renders that key-free list and provides individual owner
   revocation controls without requiring a terminal.
+
+## 2026-09-14 — Pairing panel metadata handoff
+
+- The pairing coordinator now writes a private `/run/rapid/pairing.json` handoff
+  for a physical panel. It contains only the pending transaction ID, display
+  label, verification code and expiry timestamp; companion public keys and
+  telemetry keys never enter the panel file.
+- The handoff is atomically refreshed when the owner opens, requests, approves
+  or polls pairing, and is removed when the request expires, is cancelled or is
+  consumed. Native pairing tests cover publication, secret exclusion and
+  cleanup. Panel rendering and approval input still require the target hardware.
