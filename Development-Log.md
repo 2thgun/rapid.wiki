@@ -737,6 +737,8 @@ Source checkpoint: documentation-only pending commit.
 - One-use consumption now clears the panel handoff before envelope generation
   or peer persistence, so failed completion cannot leave a false request on
   the display.
+- Opening or cancelling a pairing window also removes any queued panel approval,
+  preventing a stale touch action from applying to a later request.
 - First-boot regression coverage now compares the persisted certificate bytes
   and published fingerprint across an interrupted rerun, proving device
   identity is retained with the AP credentials and activation token.
