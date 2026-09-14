@@ -743,7 +743,8 @@ Source checkpoint: documentation-only pending commit.
   restart cannot resurrect a pending request or approval action.
 - Pairing result queries now validate an exact 32-character lowercase transaction
   ID and reject extra query parameters instead of treating malformed requests as
-  pending.
+  pending. The accepted target is now the exact `?transaction_id=` form, which
+  also rejects parameters smuggled before the transaction ID.
 - Qt dashboard regression coverage now exercises panel metadata rendering and
   creation of the local approval handoff, including the exact transaction/code
   values.
