@@ -15,6 +15,11 @@
 a key-free request, accepts local approval through the coordinator, and returns
 only the encrypted envelope. The isolated test passes in 0.10 seconds.
 
+The coordinator now supports private setup control/state handoffs. A main
+program consumes `open`/`cancel` commands, publishes active/pending state and
+continues to keep panel metadata secret-free. The regression covers both
+commands; the TLS listener and setup-server removal remain the next step.
+
 ## 2026-09-14 - constrained display settings application
 
 - `rapid-apply` now optionally invokes the packaged display recovery utility
