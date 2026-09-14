@@ -828,3 +828,8 @@ Source checkpoint: documentation-only pending commit.
   pairing-code rendering and touch approval are already implemented and tested;
   remaining pairing blockers are the Windows request/envelope/reconnect client
   and hardware acceptance.
+- DPAPI credential writes now use a flushed temporary file followed by an
+  atomic `MoveFileEx` replacement, preventing an interrupted recovery write
+  from leaving a truncated final blob. The sandboxed native self-test covers
+  the surrounding crypto path; DPAPI itself requires a real Windows user
+  profile for runtime verification.
