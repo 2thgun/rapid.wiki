@@ -13,6 +13,11 @@
   WSL Release CTest (11/11) and browser graph checks pass. ARM64 package rebuild,
   certificate pinning in the companion, and clean-device acceptance remain open.
 
+The authenticated setup page now exposes pairing-window controls: an owner can
+open or cancel the window, see the requesting label and comparison code, and
+approve the displayed request. This covers browser control-plane behavior;
+physical panel presentation and the Windows HTTPS client remain required.
+
 ## 2026-09-14 - live display path and package discrepancy
 
 - Read-only inspection of the development Pi found Xorg running the GPIO panel
