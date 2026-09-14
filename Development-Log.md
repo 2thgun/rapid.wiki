@@ -784,3 +784,12 @@ Source checkpoint: documentation-only pending commit.
   identity is retained with the AP credentials and activation token.
 - Fresh-device tests verify that either a missing certificate or private-key
   half fails closed without regenerating identity material.
+
+### 2026-09-14 — Reusable CNG wire-key export check
+
+- The Curve25519 self-test now routes both generated keys through one reusable
+  export helper. It enforces the 72-byte `BCRYPT_ECCPUBLIC_BLOB` shape, checks
+  the 32-byte key width, returns only the 32-byte wire segment, and clears the
+  temporary CNG blob immediately.
+- The pinned local Zig build and native self-test pass with this path, including
+  the existing AC1/Content Manager adapter and fixture checks.
