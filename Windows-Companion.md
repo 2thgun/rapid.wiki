@@ -23,10 +23,16 @@ surface):
 ```
 
 The probe requires HTTPS and an exact SHA-256 fingerprint. It allows the
-self-signed certificate only for this explicitly pinned check, fails closed on
-a mismatch, and stores no credential. The request/approval UI and encrypted
-pairing handoff remain under development. They will connect directly to the
-`rapid-pi` pairing service; first-time setup remains a separate component.
+self-signed certificate only for this explicitly pinned check and fails closed
+on a mismatch. To pair and store a per-user DPAPI credential, run:
+
+```powershell
+./rapid-telemetry-daemon.exe --pairing-url https://<pi-address>:8003 `
+  --pairing-label "Sim PC" --certificate-fingerprint <64 lowercase hex characters>
+```
+
+Approve the displayed verification code on the Pi. First-time setup remains a
+separate component; the main `rapid-pi` and companion programs own pairing.
 
 The target Pi endpoints for that client are owned by `rapid-pi`, not the
 onboarding service:
