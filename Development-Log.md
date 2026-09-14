@@ -1,5 +1,18 @@
 # Development log
 
+## 2026-09-14 - constrained display settings application
+
+- `rapid-apply` now optionally invokes the packaged display recovery utility
+  with a preview followed by confirmation when applying an authenticated
+  settings revision. The packaged root service supplies the recovery binary,
+  persistent state path and display environment; an interrupted preview still
+  rolls back at graphical boot.
+- The setup regression covers the invocation order and reports rotation as
+  applied while retaining only Wi-Fi and calibration in the pending list.
+  Focused setup tests pass in 0.63 seconds; the full local candidate gate is
+  still required after packaging changes. Physical framebuffer output and
+  touchscreen calibration remain hardware acceptance work.
+
 ## 2026-09-14 - first-boot device TLS identity
 
 - `rapid-firstboot` now creates a persistent RSA-2048 private key and
