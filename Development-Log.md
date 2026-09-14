@@ -20,6 +20,12 @@ program consumes `open`/`cancel` commands, publishes active/pending state and
 continues to keep panel metadata secret-free. The regression covers both
 commands; the TLS listener and setup-server removal remain the next step.
 
+`rapid-pi` now contains an opt-in TLS host for `PairingTransport` on the
+configured pairing port (default 8003), using the persisted setup certificate
+and key. It stays disabled by default until setup-server control routes are
+migrated, preventing two independent coordinators from being active on a
+release image. The Pi runtime and pairing regressions pass after this wiring.
+
 ## 2026-09-14 - constrained display settings application
 
 - `rapid-apply` now optionally invokes the packaged display recovery utility
