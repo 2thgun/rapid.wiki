@@ -744,6 +744,9 @@ Source checkpoint: documentation-only pending commit.
 - Pairing result queries now validate an exact 32-character lowercase transaction
   ID and reject extra query parameters instead of treating malformed requests as
   pending.
+- Qt dashboard regression coverage now exercises panel metadata rendering and
+  creation of the local approval handoff, including the exact transaction/code
+  values.
 - First-boot regression coverage now compares the persisted certificate bytes
   and published fingerprint across an interrupted rerun, proving device
   identity is retained with the AP credentials and activation token.
