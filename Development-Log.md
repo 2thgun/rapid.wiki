@@ -730,3 +730,5 @@ Source checkpoint: documentation-only pending commit.
   target writes the displayed transaction/code to a private local handoff. The
   setup coordinator consumes it before companion result polling, so the panel
   can approve without browser credentials.
+- Coordinator operations are serialized so owner polling, companion result
+  polling and panel approval cannot race the pending request or peer store.
