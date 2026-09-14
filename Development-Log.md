@@ -758,6 +758,9 @@ Source checkpoint: documentation-only pending commit.
   the pairing changes; AC1/Content Manager adapter and recorder checks pass.
 - The amd64 Debian candidate was rebuilt from the strict pairing endpoint
   checkpoint and passed the package contents, dependency and conffile verifier.
+- The complete local candidate gate was rerun from the current tree: all eleven
+  CTests, dashboard graph checks, pinned Zig companion self-test and Debian
+  package verification passed.
 - First-boot regression coverage now compares the persisted certificate bytes
   and published fingerprint across an interrupted rerun, proving device
   identity is retained with the AP credentials and activation token.
