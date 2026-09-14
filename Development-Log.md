@@ -843,3 +843,6 @@ Source checkpoint: documentation-only pending commit.
 - The Debian package verifier now rejects DPAPI, PEM, certificate, PKCS#12 and
   pairing handoff artifacts in addition to keys, databases and runtime state.
   The current amd64 candidate passes the expanded check.
+- The candidate gate was rerun after the package rule expansion; the existing
+  amd64 package still passes the verifier, and the native companion recovery
+  checks remain green.
