@@ -26,6 +26,12 @@ and key. It stays disabled by default until setup-server control routes are
 migrated, preventing two independent coordinators from being active on a
 release image. The Pi runtime and pairing regressions pass after this wiring.
 
+Setup-server pairing transport is now disabled while its authenticated
+window/state/panel routes remain available through the private control, state
+and approval handoffs. `rapid-pi` is enabled for the packaged configuration and
+is the sole credential-issuing endpoint. Setup-auth, network and pairing tests
+pass after the split; Windows client and hardware verification remain open.
+
 ## 2026-09-14 - constrained display settings application
 
 - `rapid-apply` now optionally invokes the packaged display recovery utility
