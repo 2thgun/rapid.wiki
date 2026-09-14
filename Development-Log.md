@@ -32,6 +32,12 @@ and approval handoffs. `rapid-pi` is enabled for the packaged configuration and
 is the sole credential-issuing endpoint. Setup-auth, network and pairing tests
 pass after the split; Windows client and hardware verification remain open.
 
+The rebuilt amd64 package and complete local candidate gate pass with this
+configuration: all eleven WSL CTests, browser graph checks, launcher recovery,
+the pinned Zig companion self-test and package verifier completed in 27.61
+seconds. This remains source/package evidence; ARM64 and physical acceptance
+are still required.
+
 ## 2026-09-14 - constrained display settings application
 
 - `rapid-apply` now optionally invokes the packaged display recovery utility
