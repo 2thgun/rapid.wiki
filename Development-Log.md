@@ -571,6 +571,20 @@ Source demo checkpoint: [441f5fd](https://github.com/2thgun/rapid/commit/441f5fd
   was isolated and corrected. Pi ARM64 and fresh-device acceptance remain
   required before release claims.
 
+## 2026-09-14 — Pairing API state transitions
+
+- Connected `PairingCoordinator` to `SetupAuth` with HTTPS-only companion
+  request/result routes and authenticated owner window, pending-code and
+  approval routes. The result endpoint consumes an approved envelope only once.
+- Added CLI identity arguments and rejected pairing configuration without both
+  a device ID, certificate fingerprint and TLS key pair.
+- The setup-auth regression now exercises request, code approval, encrypted
+  result retrieval and replay rejection. The full local WSL Release gate passed
+  all eleven CTests and the graph regression.
+- This is transport and state integration. Physical panel approval,
+  certificate provisioning/pinning and the Windows DPAPI client connection are
+  still required for the customer pairing acceptance.
+
 ## Earlier work
 
 [Development-History](Development-History) preserves the sanitized September 5–7
