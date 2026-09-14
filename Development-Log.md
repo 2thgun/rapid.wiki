@@ -882,3 +882,5 @@ Source checkpoint: documentation-only pending commit.
 - The complete candidate gate passed after the secrecy assertions: all eleven
   WSL CTests passed in 27.59 seconds, graph and launcher checks passed, the
   pinned Zig companion self-test passed, and package verification passed.
+- The multi-PC test now fetches the authenticated peer list after revocation
+  and asserts it remains free of telemetry-key fields.
