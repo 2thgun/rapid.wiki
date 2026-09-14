@@ -103,8 +103,8 @@ support access. Update wiki progress after each verified milestone.
 incomplete setup state, unique default hostname, rotation 0 and `home_then_ap`
 desired boot policy. SQLite schema version 2 and FULL synchronous transactions
 preserve state; revision checks reject stale updates. The internal update API
-validates hostname, exact settings fields and rotations 0/180. These are desired
-settings, **not applied network/display changes**.
+validates hostname, exact settings fields and rotations 0/180. These are
+desired settings until the constrained application services report completion.
 
 Opt in with `[setup] state_directory` or `RAPID_SETUP_STATE_DIRECTORY`. Empty is
 the default and creates no setup state. The parent must already exist; the leaf
@@ -129,9 +129,9 @@ The configured numeric address becomes the exact accepted Host and Origin;
 it is never taken from a browser request. An authenticated owner may save the validated
 desired hostname and landscape orientation through `POST /api/v1/settings`, with
 an exact JSON request, CSRF token and revision compare-and-swap. Saving **does
-not apply** any network or display change. It queues the hostname for the
-separate constrained root applicator; orientation remains desired-only until its
-preview/rollback flow exists. Owner enrollment is currently a local
+not apply** any network or display change directly. It queues the profile for
+the separate constrained root applicator; the packaged applicator applies the
+hostname and rotation through the preview/confirm recovery helper. Owner enrollment is currently a local
 stdin command, or an opt-in browser route authorized with a private activation
 token. Run the loopback setup server with `--enrollment-token-file PATH` to
 enable the browser owner form. The file must contain 64 random lowercase hex
@@ -184,9 +184,10 @@ recovery profile are retained locally.
 
 Authenticated settings saves now queue the exact validated profile in a
 root-owned runtime directory. A systemd path unit starts a constrained C++
-applicator which accepts only that profile and presently applies its hostname
-through a fixed hostnamectl invocation. Rotation and Wi-Fi application remain
-pending because they require preview, rollback and recovery behavior.
+applicator which accepts only that profile and applies its hostname through a
+fixed hostnamectl invocation plus display rotation through the bounded
+preview/confirm recovery helper. Wi-Fi and calibration remain pending because
+they require their own recovery behavior.
 The authenticated profile response exposes only a matching secret-free
 completion record, allowing the browser to report hostname completion without
 reading a root-owned file. Failed or malformed application requests are consumed
