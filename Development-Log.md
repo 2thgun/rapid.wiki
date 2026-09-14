@@ -765,6 +765,9 @@ Source checkpoint: documentation-only pending commit.
 - The complete local candidate gate was rerun from the current tree: all eleven
   CTests, dashboard graph checks, pinned Zig companion self-test and Debian
   package verification passed.
+- The Windows companion self-test now performs an actual CNG Curve25519
+  key-agreement round trip, establishing the platform primitive for envelope
+  decryption before the full pairing client is wired.
 - That gate also includes both first-boot missing-half identity failures and
   passed in 26.52 seconds on the current WSL candidate.
 - The gate was rerun after strict panel approval-field validation; all eleven
