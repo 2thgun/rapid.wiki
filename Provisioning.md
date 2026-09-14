@@ -187,8 +187,9 @@ Authenticated settings saves now queue the exact validated profile in a
 root-owned runtime directory. A systemd path unit starts a constrained C++
 applicator which accepts only that profile and applies its hostname through a
 fixed hostnamectl invocation plus display rotation through the bounded
-preview/confirm recovery helper. Wi-Fi and calibration remain pending because
-they require their own recovery behavior.
+preview/confirm recovery helper. Wi-Fi application remains separate; the
+authenticated setup page now exposes a calibration reset endpoint that removes
+the package-owned stale calibration file safely.
 The authenticated profile response exposes only a matching secret-free
 completion record, allowing the browser to report hostname completion without
 reading a root-owned file. Failed or malformed application requests are consumed
