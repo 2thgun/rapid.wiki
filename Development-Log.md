@@ -835,3 +835,5 @@ Source checkpoint: documentation-only pending commit.
   profile for runtime verification.
 - DPAPI reads now clear the protected blob on both successful unprotect and
   error paths, including malformed trailing-data rejection.
+- The DPAPI writer now enforces the pairing contract's exact 32-byte telemetry
+  key size before invoking Windows protection.
