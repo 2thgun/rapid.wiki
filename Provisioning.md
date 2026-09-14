@@ -32,7 +32,8 @@ are relative to the hardware's 90-degree base rotation; portrait is deferred.
    HTTP is limited to the protected setup AP; LAN management uses HTTPS with
    documented device certificate trust. No unauthenticated settings writes.
 3. **Companion pairing and packages.** Provide a native C++ Windows pairing UI in
-   both MSI and portable distributions. Store secrets with Windows DPAPI; the
+   both MSI and portable distributions, paired directly with the `rapid-pi`
+   telemetry program rather than the onboarding component. Store secrets with Windows DPAPI; the
    portable app writes settings to user application data. Discover Pis with
    manual-address fallback. Distribute downloads over HTTP(S) as well as SMB,
    so obtaining the installer does not require successful Windows share access.
@@ -218,6 +219,12 @@ and the image artifact remain incomplete. The tested ARM64 application package
 is installed on the live Pi with preserved keys/data and a `.old` recovery copy.
 The image profile passes metadata validation only. Next: HTTPS/AP authorization
 and the C++ service boundary before applying network or display settings.
+
+The onboarding component remains separate from the telemetry programs. Its
+pairing controls are transitional UI only: credential issuance and the pairing
+state machine must move from `rapid-setup-server` to `rapid-pi`, with the
+Windows companion as the other endpoint. Do not add new pairing transport or
+credential logic to the onboarding service.
 
 Tests cover identity persistence/uniqueness, independent stale writers,
 validation, interrupted transactions, unknown schemas, corrupt state, private
