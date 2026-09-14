@@ -820,3 +820,7 @@ Source checkpoint: documentation-only pending commit.
 - The companion config example now makes the DPAPI launcher handoff explicit
   and avoids suggesting an environment-variable path that the config parser
   cannot expand.
+- The full local candidate gate was rerun after the launcher recovery changes:
+  all eleven WSL CTests passed in 26.83 seconds, browser graph freshness passed,
+  the DPAPI-first launcher check passed, the pinned Zig companion self-test
+  passed, and the amd64 package verifier passed.
