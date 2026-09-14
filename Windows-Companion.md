@@ -13,8 +13,9 @@ Set-Location companion # from the repository root
 ```
 
 Before a pairing client connects to a freshly provisioned Pi, verify its
-self-signed setup certificate with the native probe and the fingerprint shown
-by the device setup surface:
+self-signed setup certificate with the native probe and the fingerprint
+returned by the HTTPS `/api/v1/setup` status (or shown by the device setup
+surface):
 
 ```powershell
 ./rapid-telemetry-daemon.exe --verify-setup-url https://<pi-address>:8002/setup `
