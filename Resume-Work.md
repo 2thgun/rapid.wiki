@@ -62,7 +62,9 @@ physical setup card and constrained hostname application are implemented but
 not device-verified. A CPack recipe assembles the Pi applications into one
 preview Debian package. Read [Pi package](Pi-Package).
 Continue with Wi-Fi joining, orientation preview/rollback, calibration and
-pairing; preserve the demo installation meanwhile.
+pairing; preserve the demo installation meanwhile. First boot now provisions a
+persistent device TLS identity for the packaged setup service; companion
+certificate pinning and the Windows DPAPI handshake are still required.
 See Development-Log for verification status.
 Source `7b5e910` passed eight Pi CTests, extracted ARM64 package integration and
 hosted Windows/Linux Debug/Release (run `34473689994`). The ARM64 preview is

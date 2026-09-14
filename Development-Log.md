@@ -1,5 +1,18 @@
 # Development log
 
+## 2026-09-14 - first-boot device TLS identity
+
+- `rapid-firstboot` now creates a persistent RSA-2048 private key and
+  self-signed certificate in the service-owned setup directory, with an IP SAN
+  for the configured AP address. Existing matching files are preserved across
+  reruns; a missing half is rejected rather than silently replaced.
+- The packaged first-boot and setup units pass those paths, publish an HTTPS
+  bootstrap URL, and let the setup server derive the pairing device identity and
+  SHA-256 certificate fingerprint from its durable state and certificate.
+- The setup regression verifies persistence and private key permissions. Local
+  WSL Release CTest (11/11) and browser graph checks pass. ARM64 package rebuild,
+  certificate pinning in the companion, and clean-device acceptance remain open.
+
 ## 2026-09-14 - live display path and package discrepancy
 
 - Read-only inspection of the development Pi found Xorg running the GPIO panel
