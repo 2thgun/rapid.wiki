@@ -804,3 +804,6 @@ Source checkpoint: documentation-only pending commit.
 - The same gate exports and re-imports a Curve25519 private CNG blob before
   deriving the shared secret, proving the ephemeral key can safely survive the
   request/result boundary in protected process memory.
+- Independent RFC 5869 and NIST AES-256-GCM known-answer vectors now guard the
+  HKDF and authenticated-encryption implementations against matching bugs in
+  a self-generated round trip.
