@@ -877,3 +877,5 @@ Source checkpoint: documentation-only pending commit.
 - The release-acceptance runbook now labels that two-PC test as automated
   Pi-side protocol evidence and keeps clean Windows-account, reconnect and
   hardware execution as a separate mandatory gate.
+- The same integration now asserts that both HTTPS pairing responses contain no
+  serialized `telemetry_key` field while provisioning two peers.
