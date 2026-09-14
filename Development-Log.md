@@ -864,3 +864,6 @@ Source checkpoint: documentation-only pending commit.
 - The HTTPS pairing test now also mutates the transaction identifier before
   decryption and confirms the envelope is rejected, covering transaction-bound
   HKDF salt and authenticated data.
+- The complete local candidate gate was rerun after that test change: all eleven
+  WSL CTests passed in 28.05 seconds, graph and launcher checks passed, the
+  pinned Zig companion self-test passed, and package verification passed.
