@@ -1,5 +1,14 @@
 # Development log
 
+## 2026-09-14 - persisted onboarding completion
+
+- The setup store now records completion only when matching, successfully
+  applied device settings and a Home Wi-Fi result are both present. This is an
+  acknowledgement of the current revision and cannot let a stale worker result
+  complete newer settings.
+- Focused setup-auth and first-boot setup regressions pass. Physical
+  calibration remains an explicit release-acceptance requirement.
+
 ## 2026-09-14 - pinned companion reconnect
 
 - A fresh pairing record now includes the Pi pairing URL, device ID and TLS

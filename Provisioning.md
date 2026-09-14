@@ -197,6 +197,11 @@ and produce a matching terminal-failure record, so the path unit cannot retry a
 permanent error indefinitely. The owner explicitly retries by saving the
 profile again.
 
+When the matching hostname application and Home Wi-Fi join both report success,
+the setup store records `setup_complete` without changing the settings revision.
+This acknowledgement survives service restarts and stale result files cannot
+complete a newer settings revision.
+
 The source tree now includes `rapid-display-recovery`, a privileged, bounded
 orientation recovery helper. `--preview --rotation 0|180` applies an Xorg
 rotation and records the previous value as a 30-second pending transaction;
