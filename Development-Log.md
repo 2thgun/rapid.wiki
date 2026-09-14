@@ -740,7 +740,8 @@ Source checkpoint: documentation-only pending commit.
 - Opening or cancelling a pairing window also removes any queued panel approval,
   preventing a stale touch action from applying to a later request.
 - Pairing result queries now validate an exact 32-character lowercase transaction
-  ID and reject trailing malformed values instead of treating them as pending.
+  ID and reject extra query parameters instead of treating malformed requests as
+  pending.
 - First-boot regression coverage now compares the persisted certificate bytes
   and published fingerprint across an interrupted rerun, proving device
   identity is retained with the AP credentials and activation token.
