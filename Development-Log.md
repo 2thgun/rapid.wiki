@@ -861,3 +861,6 @@ Source checkpoint: documentation-only pending commit.
 - The full candidate gate passed after this integration change: 11/11 WSL CTests
   in 27.62 seconds, graph and launcher checks, pinned Zig companion self-test,
   and amd64 package verification all passed.
+- The HTTPS pairing test now also mutates the transaction identifier before
+  decryption and confirms the envelope is rejected, covering transaction-bound
+  HKDF salt and authenticated data.
