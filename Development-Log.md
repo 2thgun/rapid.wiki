@@ -1,5 +1,18 @@
 # Development log
 
+## 2026-09-14 - Windows pairing client
+
+- The native Windows companion now connects to the `rapid-pi` HTTPS pairing
+  listener, pins the device certificate, submits an ephemeral X25519 public
+  key, displays the Pi-compatible verification code, and polls the one-use
+  result.
+- It decrypts the X25519/HKDF/AES-256-GCM envelope with Windows CNG, stores the
+  256-bit telemetry credential through DPAPI, and persists the paired device
+  ID and certificate fingerprint beside the protected credential.
+- The pinned Zig build and native CNG self-test pass. Clean Windows-account,
+  reconnect, revocation and physical first-boot acceptance still require the
+  release-hardware run.
+
 ## 2026-09-14 - pairing ownership extraction
 
 - Extracted the companion request/result protocol from `SetupAuth` into the
