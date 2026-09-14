@@ -858,3 +858,6 @@ Source checkpoint: documentation-only pending commit.
   runs the request/physical-approval/result flow, decrypts the one-use envelope
   and compares it with the Pi's private stored telemetry key. This closes the
   server-side protocol gap; Windows transport orchestration remains pending.
+- The full candidate gate passed after this integration change: 11/11 WSL CTests
+  in 27.62 seconds, graph and launcher checks, pinned Zig companion self-test,
+  and amd64 package verification all passed.
