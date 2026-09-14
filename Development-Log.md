@@ -739,6 +739,8 @@ Source checkpoint: documentation-only pending commit.
   the display.
 - Opening or cancelling a pairing window also removes any queued panel approval,
   preventing a stale touch action from applying to a later request.
+- Coordinator startup clears both runtime handoff files, so a setup-service
+  restart cannot resurrect a pending request or approval action.
 - Pairing result queries now validate an exact 32-character lowercase transaction
   ID and reject extra query parameters instead of treating malformed requests as
   pending.
