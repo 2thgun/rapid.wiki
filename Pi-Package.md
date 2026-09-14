@@ -67,6 +67,9 @@ Qt QML/Xorg dependencies are declared explicitly. See the
   upgrades preserve local edits. No telemetry key or owner password is bundled.
 - Runtime data: `/var/lib/rapid`; setup identity/owner state:
   `/var/lib/rapid-setup`. systemd creates private state directories.
+- Display preview recovery state is `/var/lib/rapid/display-recovery.json`;
+  `rapid-display-recovery.service` runs the rollback action at graphical boot
+  before normal panel use when an earlier preview was interrupted.
 - Package service files use installed paths, not `/home/rapid/raPId`. The
   runtime requires `/etc/rapid/runtime.env` and a valid v4 key before activation.
   `require_v4=true` rejects startup with a missing key.
