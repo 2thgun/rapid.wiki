@@ -767,6 +767,9 @@ Source checkpoint: documentation-only pending commit.
   package verification passed.
 - That gate also includes both first-boot missing-half identity failures and
   passed in 26.52 seconds on the current WSL candidate.
+- The gate was rerun after strict panel approval-field validation; all eleven
+  CTests, graph checks, Windows self-test and package verification passed in
+  26.14 seconds.
 - First-boot regression coverage now compares the persisted certificate bytes
   and published fingerprint across an interrupted rerun, proving device
   identity is retained with the AP credentials and activation token.
