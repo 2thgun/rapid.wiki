@@ -33,6 +33,9 @@ on a mismatch. To pair and store a per-user DPAPI credential, run:
 
 Approve the displayed verification code on the Pi. First-time setup remains a
 separate component; the main `rapid-pi` and companion programs own pairing.
+Each normal DPAPI-backed launch then reads the paired device record and checks
+the Pi's pinned certificate fingerprint and device ID before it sends telemetry.
+A changed identity requires pairing that Windows account again.
 
 The target Pi endpoints for that client are owned by `rapid-pi`, not the
 onboarding service:

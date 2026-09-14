@@ -1,5 +1,13 @@
 # Development log
 
+## 2026-09-14 - pinned companion reconnect
+
+- A fresh pairing record now includes the Pi pairing URL, device ID and TLS
+  certificate fingerprint. Before a DPAPI-backed companion starts telemetry,
+  it re-reads the pinned setup identity over HTTPS and rejects a changed Pi.
+- Imported legacy DPAPI credentials remain compatible when they have no paired
+  identity record. The Windows native build and CNG self-test pass.
+
 ## 2026-09-14 - pairing handshake correction
 
 - The `rapid-pi` TLS pairing listener now also serves the public pinned setup
