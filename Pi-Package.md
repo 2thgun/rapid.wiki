@@ -87,7 +87,15 @@ clean installation, service activation or real simulator acceptance.
 
 ## Local management development
 
-The source setup server also supports opt-in browser owner enrollment via
+The source setup server supports browser owner enrollment over the packaged
+device TLS identity. First boot creates `device.key` (0600) and `device.crt`
+(0644) in `/var/lib/rapid-setup`; reruns preserve both files and reject a
+missing half. The setup unit passes both paths and derives the pairing
+fingerprint from the certificate. The certificate is self-signed, so a browser
+or companion must explicitly trust/pin the displayed device identity during
+onboarding.
+
+The server also supports opt-in browser owner enrollment via
 `--enrollment-token-file PATH`. The private service-owned file supplies a
 one-time activation token; see [Provisioning](Provisioning) for its format and
 authorization rules. This option is not enabled in the vendor service and does
@@ -97,8 +105,8 @@ not yet create an AP or display the token on the panel.
 It serves `/setup`, owner login, session/logout and authenticated saved desired
 settings. An owner may change only the validated hostname and 0/180-degree
 orientation through a same-origin JSON request with CSRF protection and a
-revision compare-and-swap. Settings are explicitly not applied. TLS/AP
-authorization and privileged setting application must precede remote provisioning.
+revision compare-and-swap. Settings are explicitly not applied; the privileged
+application services consume queued requests after authorization.
 
 For an isolated development instance, create a private state directory through
 the executable, then enroll the owner once using standard input. Passwords are
@@ -124,8 +132,9 @@ For a development browser on another computer, use
 `http://127.0.0.1:8002/setup`. Exact Host/Origin checks intentionally reject other
 hostnames/ports. Cookies are HttpOnly and SameSite=Strict, with 30-minute absolute
 expiry; sessions exist only in memory and disappear on server restart. The
-current loopback HTTP cookie is not Secure: HTTPS and Secure cookies are required
-before LAN exposure. CSRF tokens are required for logout and settings writes.
+The packaged listener uses HTTPS and Secure cookies; the isolated development
+command above remains HTTP on loopback unless TLS paths are supplied. CSRF
+tokens are required for logout and settings writes.
 Five login attempts per minute and 16 sessions bound resource use.
 
 Do not treat this temporary local enrollment command or SSH tunnel as the final
