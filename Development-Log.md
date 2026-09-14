@@ -793,3 +793,11 @@ Source checkpoint: documentation-only pending commit.
   temporary CNG blob immediately.
 - The pinned local Zig build and native self-test pass with this path, including
   the existing AC1/Content Manager adapter and fixture checks.
+
+### 2026-09-14 — Windows envelope crypto primitives
+
+- The companion now has CNG HKDF-SHA-256 and AES-256-GCM helpers matching the
+  Pi envelope contract's salt, info and authenticated-data model.
+- The native self-test derives an envelope key, authenticates associated data,
+  decrypts the ciphertext and rejects authentication failures through the same
+  code path the HTTPS pairing client will use.
