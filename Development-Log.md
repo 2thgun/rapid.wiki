@@ -879,3 +879,6 @@ Source checkpoint: documentation-only pending commit.
   hardware execution as a separate mandatory gate.
 - The same integration now asserts that both HTTPS pairing responses contain no
   serialized `telemetry_key` field while provisioning two peers.
+- The complete candidate gate passed after the secrecy assertions: all eleven
+  WSL CTests passed in 27.59 seconds, graph and launcher checks passed, the
+  pinned Zig companion self-test passed, and package verification passed.
