@@ -201,6 +201,9 @@ When the matching hostname application and Home Wi-Fi join both report success,
 the setup store records `setup_complete` without changing the settings revision.
 This acknowledgement survives service restarts and stale result files cannot
 complete a newer settings revision.
+The local first-boot status changes to `complete` at the same point, so the
+physical recovery surface does not continue to describe a configured device as
+mid-onboarding.
 
 The source tree now includes `rapid-display-recovery`, a privileged, bounded
 orientation recovery helper. `--preview --rotation 0|180` applies an Xorg
