@@ -585,6 +585,14 @@ Source demo checkpoint: [441f5fd](https://github.com/2thgun/rapid/commit/441f5fd
   certificate provisioning/pinning and the Windows DPAPI client connection are
   still required for the customer pairing acceptance.
 
+## 2026-09-14 — Companion HTTPS request boundary
+
+- Pairing POST requests now use HTTPS and the physical pairing window as their
+  trust boundary; they no longer require a browser-only `Origin` header.
+- The setup-auth regression covers this native-client shape and the complete
+  owner approval/envelope replay path. The full local WSL CTest gate remained
+  green at eleven of eleven tests.
+
 ## Earlier work
 
 [Development-History](Development-History) preserves the sanitized September 5–7
