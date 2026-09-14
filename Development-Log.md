@@ -11,6 +11,10 @@
   transition; the next source step is a dedicated TLS listener in `rapid-pi`
   and removal of pairing credential issuance from onboarding.
 
+`rapid-pairing-tests` now also invokes `PairingTransport` directly: it creates
+a key-free request, accepts local approval through the coordinator, and returns
+only the encrypted envelope. The isolated test passes in 0.10 seconds.
+
 ## 2026-09-14 - constrained display settings application
 
 - `rapid-apply` now optionally invokes the packaged display recovery utility
