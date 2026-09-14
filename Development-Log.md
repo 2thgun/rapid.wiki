@@ -764,5 +764,5 @@ Source checkpoint: documentation-only pending commit.
 - First-boot regression coverage now compares the persisted certificate bytes
   and published fingerprint across an interrupted rerun, proving device
   identity is retained with the AP credentials and activation token.
-- Fresh-device tests also verify that a missing certificate or private-key half
-  fails closed without regenerating identity material.
+- Fresh-device tests verify that either a missing certificate or private-key
+  half fails closed without regenerating identity material.
