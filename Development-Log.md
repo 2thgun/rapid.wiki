@@ -38,6 +38,10 @@ The native HTTPS network regression now validates that the secure setup status
 response itself contains a lowercase 64-character certificate fingerprint;
 this guards the discovery handoff used by the companion pin probe.
 
+The latest amd64 CPack artifact was rebuilt from the same source and passed the
+Debian package contents, dependency, service and conffile verifier after the
+fingerprint and recovery changes.
+
 The owner setup page polls the pairing-state endpoint once per second while the
 window is open, discovering a new request without a page refresh and stopping
 the timer when the window closes or the owner signs out.
