@@ -1,5 +1,14 @@
 # Development log
 
+## 2026-09-14 - pairing handshake correction
+
+- The `rapid-pi` TLS pairing listener now also serves the public pinned setup
+  identity needed by the companion before it requests a pairing transaction.
+- Corrected the Windows envelope client to decrypt with the envelope's
+  base64-encoded AES-GCM nonce. The transaction nonce remains bound into the
+  HKDF salt and authenticated data; it is not an AES nonce.
+- Focused Pi pairing/setup/v4 tests and the Windows native CNG self-test pass.
+
 ## 2026-09-14 - calibration recovery endpoint
 
 - Added an authenticated setup action to reset the package-owned touchscreen
