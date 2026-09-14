@@ -726,4 +726,5 @@ Source checkpoint: documentation-only pending commit.
 - The handoff is atomically refreshed when the owner opens, requests, approves
   or polls pairing, and is removed when the request expires, is cancelled or is
   consumed. Native pairing tests cover publication, secret exclusion and
-  cleanup. Panel rendering and approval input still require the target hardware.
+  cleanup. The Qt dashboard now renders the pending label and code; approval
+  input still requires the target hardware integration.
