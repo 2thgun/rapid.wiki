@@ -5,10 +5,21 @@ over UDP port 9001. Both ends use the same 256-bit key. v4 authenticates packet
 contents with HMAC-SHA256; it does not encrypt telemetry or authenticate the Pi
 back to the sender. Keep dashboard HTTP and SMB access on a trusted network.
 
-## Configuration and migration
+## Pairing and legacy migration
 
 Build both components from the same revision and run the checks in
 [Testing](https://github.com/2thgun/rapid/wiki/Testing). Older installed binaries may only support v3.
+
+For a new Pi or Windows account, do not generate, copy, paste or configure a
+hexadecimal telemetry passphrase. The supported v1.0 flow pairs the main Pi
+and companion programs, gives that Windows account a distinct v4 key, retains
+it in the Pi's private peer store and protects it with Windows DPAPI. The
+onboarding component can open or approve a pairing window, but does not issue
+the credential.
+
+The manual shared-key sequence below is migration-only for an already deployed
+demo kit while the direct main-program pairing transport is being rehomed. It
+must not appear in fresh-device instructions or newly generated configuration.
 
 1. Generate 32 random bytes as 64 hexadecimal characters, for example using
    `openssl rand -hex 32` on the Pi. Store the key privately; never commit it or
@@ -30,7 +41,7 @@ Build both components from the same revision and run the checks in
    `/api/live`: `schema_version` must be `4`, `samples_received` must advance,
    and `recording` must be true. An HTTP health response alone cannot validate UDP.
 
-For a persistent companion installation, set `protocol=v4` and
+For a migrated persistent companion installation, set `protocol=v4` and
 `auth_key_file=C:\absolute\private\telemetry.key` in
 `%LOCALAPPDATA%\raPId\daemon.conf`. The companion also accepts
 `RAPID_TELEMETRY_KEY`; the Pi environment variable has a different name.

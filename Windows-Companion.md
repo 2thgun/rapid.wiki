@@ -25,9 +25,11 @@ surface):
 The probe requires HTTPS and an exact SHA-256 fingerprint. It allows the
 self-signed certificate only for this explicitly pinned check, fails closed on
 a mismatch, and stores no credential. The request/approval UI and encrypted
-pairing handoff remain under development.
+pairing handoff remain under development. They will connect directly to the
+`rapid-pi` pairing service; first-time setup remains a separate component.
 
-The Pi endpoints used by that future client are:
+The target Pi endpoints for that client are owned by `rapid-pi`, not the
+onboarding service:
 
 | Endpoint | Boundary | Purpose |
 | --- | --- | --- |
@@ -45,8 +47,9 @@ tree. Binaries are excluded from Git.
 ## Current source versus older installed binaries
 
 The current source defaults to `rapid:9001`, 50 Hz and authenticated binary v4.
-Configure the same key on both ends using the [v4 guide](https://github.com/2thgun/rapid/wiki/Telemetry-v4).
-Legacy v3 remains in source; the production preview requires a matching v4 key.
+New installations use main-program pairing rather than manually configuring a
+key; see the [v4 guide](https://github.com/2thgun/rapid/wiki/Telemetry-v4).
+Legacy v3 and plaintext-key launch paths remain only for migrated demo kits.
 Local recording is currently unconditional despite the parsed opt-in flag.
 
 Without a supported simulator process, the native daemon only checks the process
