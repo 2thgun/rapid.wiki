@@ -807,3 +807,7 @@ Source checkpoint: documentation-only pending commit.
 - Independent RFC 5869 and NIST AES-256-GCM known-answer vectors now guard the
   HKDF and authenticated-encryption implementations against matching bugs in
   a self-generated round trip.
+- CNG SHA-256 now derives the exact eight-digit pairing verification code from
+  the device identity, certificate fingerprint, transaction, nonce and wire
+  public key; a fixed Pi-compatible vector protects the delimiter and endian
+  details.
