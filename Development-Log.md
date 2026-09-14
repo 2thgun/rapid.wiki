@@ -867,3 +867,7 @@ Source checkpoint: documentation-only pending commit.
 - The complete local candidate gate was rerun after that test change: all eleven
   WSL CTests passed in 28.05 seconds, graph and launcher checks passed, the
   pinned Zig companion self-test passed, and package verification passed.
+- Pairing acceptance coverage now provisions two real X25519 PCs through the
+  HTTPS and panel flows, decrypts both independent envelopes, revokes the
+  second peer and confirms the first remains stored. Windows client and
+  hardware reconnect acceptance are still pending.
