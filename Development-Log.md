@@ -756,6 +756,8 @@ Source checkpoint: documentation-only pending commit.
   showing or approving panel metadata; malformed local state is ignored.
 - Coordinator tests also cover malformed approval handoffs being discarded
   without changing the pending request.
+- The coordinator requires the approval handoff to contain exactly its two
+  contract fields, rejecting injected metadata before approval.
 - The pinned Zig Windows build and native companion self-test were rerun after
   the pairing changes; AC1/Content Manager adapter and recorder checks pass.
 - The amd64 Debian candidate was rebuilt from the strict pairing endpoint
