@@ -29,6 +29,11 @@ distinguishes a closed window from an open window waiting for a companion and
 from a request awaiting code approval. The setup-auth regression covers the
 state response and the page passes JavaScript syntax validation.
 
+Firstboot bootstrap status now includes the 64-character SHA-256 fingerprint of
+the generated device certificate. The AP provisioner validates that field, and
+the setup regression covers its format, giving the companion a local source for
+the explicit pin before the HTTPS pairing client is complete.
+
 ## 2026-09-14 - live display path and package discrepancy
 
 - Read-only inspection of the development Pi found Xorg running the GPIO panel

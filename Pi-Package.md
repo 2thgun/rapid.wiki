@@ -94,7 +94,8 @@ The source setup server supports browser owner enrollment over the packaged
 device TLS identity. First boot creates `device.key` (0600) and `device.crt`
 (0644) in `/var/lib/rapid-setup`; reruns preserve both files and reject a
 missing half. The setup unit passes both paths and derives the pairing
-fingerprint from the certificate. The certificate is self-signed, so a browser
+fingerprint from the certificate. Firstboot status publishes that fingerprint
+to the local AP/panel handoff. The certificate is self-signed, so a browser
 or companion must explicitly trust/pin the displayed device identity during
 onboarding.
 
