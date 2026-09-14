@@ -24,6 +24,11 @@ restores the previous orientation and clears the pending marker before normal
 panel use. The isolated regression covers preview, rollback, recovery and stale
 calibration reset; physical framebuffer/touch confirmation remains open.
 
+The owner setup page now queries an authenticated pairing-state endpoint, so it
+distinguishes a closed window from an open window waiting for a companion and
+from a request awaiting code approval. The setup-auth regression covers the
+state response and the page passes JavaScript syntax validation.
+
 ## 2026-09-14 - live display path and package discrepancy
 
 - Read-only inspection of the development Pi found Xorg running the GPIO panel
