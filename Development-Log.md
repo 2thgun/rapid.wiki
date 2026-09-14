@@ -1,5 +1,14 @@
 # Development log
 
+## 2026-09-14 - calibration recovery endpoint
+
+- Added an authenticated setup action to reset the package-owned touchscreen
+  calibration file, with CSRF protection and a regression covering removal of a
+  stale file. The setup systemd unit now passes the owned path explicitly, and
+  the package verifier checks that wiring.
+- The physical calibration procedure and live evdev path still require the
+  hardware acceptance run.
+
 ## 2026-09-14 - Windows pairing client
 
 - The native Windows companion now connects to the `rapid-pi` HTTPS pairing
