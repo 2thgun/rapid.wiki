@@ -811,3 +811,7 @@ Source checkpoint: documentation-only pending commit.
   the device identity, certificate fingerprint, transaction, nonce and wire
   public key; a fixed Pi-compatible vector protects the delimiter and endian
   details.
+- The packaged Windows launchers now prefer the per-user DPAPI pairing blob at
+  `%LOCALAPPDATA%\\raPId\\pairing.key.dpapi`, allowing settings recovery to
+  restart without requiring a plaintext `telemetry.key`; legacy demo bundles
+  still fall back to their existing key file.
