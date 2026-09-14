@@ -5,6 +5,14 @@ provides Drive, Timing, Vehicle, Tyres and stacked Graphs pages.
 
 ## Automated checks
 
+On 2026-09-14, the current ARM64 staging tree rebuilt
+`rapid_0.1.0~preview1_arm64.deb` after the pairing coordinator changes. Its
+package verifier passed and explicitly found the `rapid-apply` and `rapid-wifi`
+binaries plus their service/path units. This candidate was not installed. The
+development Pi still has an older package instance whose read-only service and
+filesystem audit found those units absent, so live application and recovery
+behavior remain unverified.
+
 Latest code checkpoint [`6d3ee81`](https://github.com/2thgun/rapid/commit/6d3ee81)
 passed [hosted Windows and Linux Debug/Release verification](https://github.com/2thgun/rapid/actions/runs/34716119927).
 Its isolated Pi Release build passed all nine CTests in 14.57 seconds, including

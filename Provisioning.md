@@ -194,6 +194,15 @@ and produce a matching terminal-failure record, so the path unit cannot retry a
 permanent error indefinitely. The owner explicitly retries by saving the
 profile again.
 
+The source tree now includes `rapid-display-recovery`, a privileged, bounded
+orientation recovery helper. `--preview --rotation 0|180` applies an Xorg
+rotation and records the previous value as a 30-second pending transaction;
+`--confirm` commits it and `--rollback` restores the prior orientation.
+`--reset-calibration --calibration-file PATH` removes a stale calibration file
+without touching other display state. The helper is packaged and covered by a
+fake-xrandr regression, but the deployed output name and evdev calibration
+path still require hardware confirmation.
+
 Real-device AP/display acceptance is still pending.
 The packaged service now exposes setup only on the configured AP
 address and only while its private activation-token file authorizes that

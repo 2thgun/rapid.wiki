@@ -542,6 +542,35 @@ Source demo checkpoint: [441f5fd](https://github.com/2thgun/rapid/commit/441f5fd
 - Real AC1/Content Manager driving and MoTeC acceptance remain outstanding.
 - Earlier morning deployment plans and staged binary hashes were superseded.
 
+## 2026-09-14 — Current ARM64 package audit
+
+- Rebuilt the preview Debian package from the exact staging source after the
+  pairing coordinator changes. The package verifier passed its content,
+  dependency, service-policy and conffile checks.
+- The verifier explicitly requires `rapid-apply`, `rapid-wifi` and both of
+  their systemd service/path units. This establishes that those files are in
+  the newly built candidate; it does not establish that they are installed on
+  the development Pi.
+- Read-only inspection of the live Pi found the applicator and Wi-Fi worker
+  units absent from its older `0.1.0~preview1` installation. The new package
+  was not installed, and no live configuration or service was changed.
+- This closes an artifact-content uncertainty only. Fresh-device installation,
+  reboot, AP recovery, Home Wi-Fi recovery and physical acceptance remain open.
+
+## 2026-09-14 — Local build and setup HTTPS transport
+
+- Installed Ubuntu 24.04 under WSL2 and mirrored the repository CI dependency
+  set. The full Linux/Qt build now runs locally against the mounted source tree;
+  x86-64 binaries remain development checks and are not Pi artifacts.
+- Added an optional TLS listener to the setup server. Supplying both certificate
+  and private-key paths enables TLS 1.2+ with certificate/key matching and the
+  existing bounded request handling; omitting both preserves loopback HTTP for
+  first-boot compatibility. A real generated-certificate HTTPS request passed
+  in the local network regression.
+- The local CTest gate passed all eleven tests after the transport regression
+  was isolated and corrected. Pi ARM64 and fresh-device acceptance remain
+  required before release claims.
+
 ## Earlier work
 
 [Development-History](Development-History) preserves the sanitized September 5–7
