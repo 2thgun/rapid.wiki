@@ -772,6 +772,8 @@ Source checkpoint: documentation-only pending commit.
   the material that will cross the HTTPS pairing request.
 - The export check records the platform's 72-byte Curve25519 public blob shape,
   which will be converted to the 32-byte protocol representation by the client.
+- The self-test now validates the CNG header width and extracts the 32-byte wire
+  public-key segment, failing if the platform blob layout changes.
 - That gate also includes both first-boot missing-half identity failures and
   passed in 26.52 seconds on the current WSL candidate.
 - The gate was rerun after strict panel approval-field validation; all eleven
