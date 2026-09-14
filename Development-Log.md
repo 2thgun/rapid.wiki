@@ -842,6 +842,10 @@ Source checkpoint: documentation-only pending commit.
   environments without a Windows DPAPI profile.
 - The native fixture self-test now also writes a malformed DPAPI record and
   confirms recovery rejects it before invoking platform unprotect.
+- The complete local candidate gate was rerun from this recovery checkpoint:
+  all eleven WSL CTests passed in 27.46 seconds, graph freshness and launcher
+  checks passed, the pinned Zig companion self-test passed, and package
+  verification passed.
 - The Debian package verifier now rejects DPAPI, PEM, certificate, PKCS#12 and
   pairing handoff artifacts in addition to keys, databases and runtime state.
   The current amd64 candidate passes the expanded check.
