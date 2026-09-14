@@ -732,3 +732,5 @@ Source checkpoint: documentation-only pending commit.
   can approve without browser credentials.
 - Coordinator operations are serialized so owner polling, companion result
   polling and panel approval cannot race the pending request or peer store.
+- Setup authentication coverage now exercises the complete panel handoff over
+  HTTPS, including local approval, envelope delivery and one-use consumption.
