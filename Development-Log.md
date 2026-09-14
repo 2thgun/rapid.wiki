@@ -801,3 +801,6 @@ Source checkpoint: documentation-only pending commit.
 - The native self-test derives an envelope key, authenticates associated data,
   decrypts the ciphertext and rejects authentication failures through the same
   code path the HTTPS pairing client will use.
+- The same gate exports and re-imports a Curve25519 private CNG blob before
+  deriving the shared secret, proving the ephemeral key can safely survive the
+  request/result boundary in protected process memory.
