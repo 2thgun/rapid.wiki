@@ -18,6 +18,12 @@ open or cancel the window, see the requesting label and comparison code, and
 approve the displayed request. This covers browser control-plane behavior;
 physical panel presentation and the Windows HTTPS client remain required.
 
+The packaged `rapid-display-recovery.service` now invokes the recovery action at
+graphical boot. If a display preview was interrupted before confirmation, it
+restores the previous orientation and clears the pending marker before normal
+panel use. The isolated regression covers preview, rollback, recovery and stale
+calibration reset; physical framebuffer/touch confirmation remains open.
+
 ## 2026-09-14 - live display path and package discrepancy
 
 - Read-only inspection of the development Pi found Xorg running the GPIO panel
