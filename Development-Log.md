@@ -770,6 +770,8 @@ Source checkpoint: documentation-only pending commit.
   decryption before the full pairing client is wired.
 - That self-test also exports and validates distinct public-key blobs, covering
   the material that will cross the HTTPS pairing request.
+- The export check records the platform's 72-byte Curve25519 public blob shape,
+  which will be converted to the 32-byte protocol representation by the client.
 - That gate also includes both first-boot missing-half identity failures and
   passed in 26.52 seconds on the current WSL candidate.
 - The gate was rerun after strict panel approval-field validation; all eleven
