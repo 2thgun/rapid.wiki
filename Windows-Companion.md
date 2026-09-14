@@ -27,6 +27,17 @@ self-signed certificate only for this explicitly pinned check, fails closed on
 a mismatch, and stores no credential. The request/approval UI and encrypted
 pairing handoff remain under development.
 
+The Pi endpoints used by that future client are:
+
+| Endpoint | Boundary | Purpose |
+| --- | --- | --- |
+| `GET /api/v1/setup` | HTTPS, public | Device ID and certificate fingerprint |
+| `POST /api/v1/pairing/request` | HTTPS, pairing window | Submit label and 64-hex public key |
+| `GET /api/v1/pairing/result?transaction_id=...` | HTTPS, one-use | Retrieve the approved envelope |
+| `GET /api/v1/pairing/state` | HTTPS, owner session | Distinguish closed, waiting and pending states |
+| `POST /api/v1/pairing/window` | HTTPS, owner session + CSRF | Open or cancel the window |
+| `GET /api/v1/pairing/pending` / `POST /api/v1/pairing/approve` | HTTPS, owner session + CSRF | Display and approve the comparison code |
+
 Alternatively use `-Compiler Zig -ZigPath C:/tools/zig/zig.exe`.
 `-OutputDirectory` and `-CacheDirectory` keep build artifacts outside the source
 tree. Binaries are excluded from Git.
