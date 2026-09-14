@@ -752,6 +752,8 @@ Source checkpoint: documentation-only pending commit.
   permissions to the approval handoff; Qt coverage checks the resulting mode.
 - Panel approval is one-shot in the dashboard UI: the control changes to
   `SENT` and disables until the pending transaction changes or disappears.
+- The dashboard now validates lowercase hexadecimal transaction IDs before
+  showing or approving panel metadata; malformed local state is ignored.
 - First-boot regression coverage now compares the persisted certificate bytes
   and published fingerprint across an interrupted rerun, proving device
   identity is retained with the AP credentials and activation token.
