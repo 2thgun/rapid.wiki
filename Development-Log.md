@@ -34,6 +34,10 @@ the generated device certificate. The AP provisioner validates that field, and
 the setup regression covers its format, giving the companion a local source for
 the explicit pin before the HTTPS pairing client is complete.
 
+The owner setup page polls the pairing-state endpoint once per second while the
+window is open, discovering a new request without a page refresh and stopping
+the timer when the window closes or the owner signs out.
+
 ## 2026-09-14 - live display path and package discrepancy
 
 - Read-only inspection of the development Pi found Xorg running the GPIO panel
