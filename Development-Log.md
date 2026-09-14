@@ -749,6 +749,8 @@ Source checkpoint: documentation-only pending commit.
   values.
 - The dashboard now fails closed if it cannot apply owner/group-only
   permissions to the approval handoff; Qt coverage checks the resulting mode.
+- Panel approval is one-shot in the dashboard UI: the control changes to
+  `SENT` and disables until the pending transaction changes or disappears.
 - First-boot regression coverage now compares the persisted certificate bytes
   and published fingerprint across an interrupted rerun, proving device
   identity is retained with the AP credentials and activation token.
