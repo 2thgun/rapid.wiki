@@ -854,3 +854,7 @@ Source checkpoint: documentation-only pending commit.
   checks remain green.
 - Package secret-artifact matching is now case-insensitive, closing a naming
   case loophole while preserving the current candidate's passing result.
+- HTTPS pairing integration coverage now generates a real X25519 companion key,
+  runs the request/physical-approval/result flow, decrypts the one-use envelope
+  and compares it with the Pi's private stored telemetry key. This closes the
+  server-side protocol gap; Windows transport orchestration remains pending.
