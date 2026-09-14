@@ -1,5 +1,16 @@
 # Development log
 
+## 2026-09-14 - pairing ownership extraction
+
+- Extracted the companion request/result protocol from `SetupAuth` into the
+  reusable `PairingTransport` core component. It preserves validation, one-use
+  envelope delivery, and no-telemetry-key response behavior while making the
+  transport available to `rapid-pi`.
+- Focused `rapid-setup-auth-tests` and `rapid-pairing-tests` pass in 1.99
+  seconds. The current setup service still hosts that component during the
+  transition; the next source step is a dedicated TLS listener in `rapid-pi`
+  and removal of pairing credential issuance from onboarding.
+
 ## 2026-09-14 - constrained display settings application
 
 - `rapid-apply` now optionally invokes the packaged display recovery utility
