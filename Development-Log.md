@@ -754,6 +754,8 @@ Source checkpoint: documentation-only pending commit.
   `SENT` and disables until the pending transaction changes or disappears.
 - The dashboard now validates lowercase hexadecimal transaction IDs before
   showing or approving panel metadata; malformed local state is ignored.
+- Coordinator tests also cover malformed approval handoffs being discarded
+  without changing the pending request.
 - The pinned Zig Windows build and native companion self-test were rerun after
   the pairing changes; AC1/Content Manager adapter and recorder checks pass.
 - The amd64 Debian candidate was rebuilt from the strict pairing endpoint
