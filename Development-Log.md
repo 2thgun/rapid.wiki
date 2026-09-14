@@ -734,6 +734,9 @@ Source checkpoint: documentation-only pending commit.
   polling and panel approval cannot race the pending request or peer store.
 - Setup authentication coverage now exercises the complete panel handoff over
   HTTPS, including local approval, envelope delivery and one-use consumption.
+- One-use consumption now clears the panel handoff before envelope generation
+  or peer persistence, so failed completion cannot leave a false request on
+  the display.
 - First-boot regression coverage now compares the persisted certificate bytes
   and published fingerprint across an interrupted rerun, proving device
   identity is retained with the AP credentials and activation token.
