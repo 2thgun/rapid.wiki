@@ -756,6 +756,8 @@ Source checkpoint: documentation-only pending commit.
   showing or approving panel metadata; malformed local state is ignored.
 - The pinned Zig Windows build and native companion self-test were rerun after
   the pairing changes; AC1/Content Manager adapter and recorder checks pass.
+- The amd64 Debian candidate was rebuilt from the strict pairing endpoint
+  checkpoint and passed the package contents, dependency and conffile verifier.
 - First-boot regression coverage now compares the persisted certificate bytes
   and published fingerprint across an interrupted rerun, proving device
   identity is retained with the AP credentials and activation token.
