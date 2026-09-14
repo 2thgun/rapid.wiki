@@ -93,12 +93,15 @@ calibration evidence.
    mirror; browser download must work even if SMB does not.
 2. On a clean Windows account install the MSI, or run the portable distribution
    from a writable user folder without administrator rights where policy permits.
-3. Discover the Pi or enter its displayed address, start a pairing window,
-   compare the verification code on both displays and approve on the Pi.
-4. Reboot both devices, start the companion once and confirm it reconnects.
+3. Discover the Pi or enter its displayed address. Record the device ID and
+   SHA-256 certificate fingerprint from the HTTPS setup status, run the
+   companion pin probe, and confirm the exact fingerprint is retained.
+4. Start a pairing window, compare the verification code on both displays and
+   approve on the Pi.
+5. Reboot both devices, start the companion once and confirm it reconnects.
    Attempt a second companion instance and confirm it cannot take over the live
    sender.
-5. Pair a second Windows account/PC when hardware is available, revoke it from
+6. Pair a second Windows account/PC when hardware is available, revoke it from
    the owner controls, and verify it cannot reconnect. A mismatch or expired
    code must be rejected without creating a trusted device.
 
