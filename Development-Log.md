@@ -852,3 +852,5 @@ Source checkpoint: documentation-only pending commit.
 - The candidate gate was rerun after the package rule expansion; the existing
   amd64 package still passes the verifier, and the native companion recovery
   checks remain green.
+- Package secret-artifact matching is now case-insensitive, closing a naming
+  case loophole while preserving the current candidate's passing result.
