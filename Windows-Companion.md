@@ -12,6 +12,20 @@ Set-Location companion # from the repository root
 ./rapid-telemetry-daemon.exe --self-test --output-directory "$env:TEMP/rapid-test"
 ```
 
+Before a pairing client connects to a freshly provisioned Pi, verify its
+self-signed setup certificate with the native probe and the fingerprint shown
+by the device setup surface:
+
+```powershell
+./rapid-telemetry-daemon.exe --verify-setup-url https://<pi-address>:8002/setup `
+  --certificate-fingerprint <64 lowercase hex characters>
+```
+
+The probe requires HTTPS and an exact SHA-256 fingerprint. It allows the
+self-signed certificate only for this explicitly pinned check, fails closed on
+a mismatch, and stores no credential. The request/approval UI and encrypted
+pairing handoff remain under development.
+
 Alternatively use `-Compiler Zig -ZigPath C:/tools/zig/zig.exe`.
 `-OutputDirectory` and `-CacheDirectory` keep build artifacts outside the source
 tree. Binaries are excluded from Git.
