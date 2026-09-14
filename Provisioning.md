@@ -210,8 +210,10 @@ listener. A single Debian
 package recipe now assembles the Pi applications. See [Pi package](Pi-Package)
 for build commands, security boundaries and exact remaining gaps.
 
-No browser onboarding wizard beyond device-profile preferences and the hostname
-application boundary, pairing, calibration or image artifact exists yet. The tested ARM64 application package
+The browser setup page now includes owner pairing-window controls (open/cancel,
+comparison-code display and approval) in addition to device-profile preferences
+and the hostname application boundary. Physical panel presentation, calibration
+and the image artifact remain incomplete. The tested ARM64 application package
 is installed on the live Pi with preserved keys/data and a `.old` recovery copy.
 The image profile passes metadata validation only. Next: HTTPS/AP authorization
 and the C++ service boundary before applying network or display settings.
