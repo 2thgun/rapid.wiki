@@ -817,3 +817,6 @@ Source checkpoint: documentation-only pending commit.
   still fall back to their existing key file.
 - `developer/Test-LauncherRecovery.ps1` is now part of the local candidate
   gate, checking both launchers preserve that DPAPI-first ordering.
+- The companion config example now makes the DPAPI launcher handoff explicit
+  and avoids suggesting an environment-variable path that the config parser
+  cannot expand.
