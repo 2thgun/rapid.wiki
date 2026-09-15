@@ -1,5 +1,51 @@
 # Development log
 
+## 2026-09-15 - owner-confirmed orientation changes
+
+**Changed.** `rapid-apply`:
+
+- Consumes its request before applying, so a save made during the wait is kept
+  and applied next.
+- Skips the preview when the saved orientation is unchanged.
+- For a changed orientation, previews and writes an `awaiting_confirmation`
+  result. It then waits up to 30 seconds (configurable 1 to 120) for a
+  confirmation file naming the same settings revision.
+- Confirms or rolls back, and reports `confirmed`, `rolled_back`, `unchanged`
+  or `failed`.
+
+The setup server adds a CSRF-protected `POST /api/v1/settings/confirm-display`.
+Onboarding completion now waits until a changed orientation has been kept. The
+Qt panel shows a KEEP card, and the setup page shows a keep button and reports
+each outcome. `rapid-apply.service` passes the confirmation file with
+`TimeoutStartSec=120`, and `rapid-setup.service` passes the same file; the
+package verifier checks both. `calibration` is no longer listed as a pending
+settings application, because the panel owns it.
+
+**Why.** [#11](https://github.com/2thgun/rapid/issues/11): the applicator
+previewed and confirmed in one step, so the 30-second rollback never protected a
+wrong orientation.
+
+**Verification.** WSL x86-64 Release, based on the local calibration commit
+`a9aed86` (not pushed): 11/11 CTests passed in 35.28 seconds. New coverage:
+
+- `rapid-setup-tests`: confirmed, timed out with a stale confirmation, and
+  unchanged; each checks request consumption.
+- `rapid-setup-auth-tests`: CSRF, revision mismatch, completion gating and a
+  rejected second confirmation.
+- `rapid-qt-tests`: one-shot panel confirmation and prompt clearing.
+
+The inline setup-page script parses, the dashboard graph regression passed, and
+`rapid-qt-display` ran offscreen with an awaiting-confirmation fixture and no
+QML errors. The rebuilt amd64 package passed `CheckPackage.cmake`. Not run:
+local Debug, ARM64, hosted CI.
+
+**Deployment.** Not deployed.
+
+**Outstanding.** Hardware: rollback timing on the real framebuffer and touch,
+and the path unit re-triggering after a save made during the wait. #11's other
+drills (failed Home Wi-Fi, interrupted onboarding and bad calibration on a clean
+device) remain open.
+
 ## 2026-09-15 - touchscreen calibration capture
 
 **Changed.** `rapid-display-recovery` now owns the X input

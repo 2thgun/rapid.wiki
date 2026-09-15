@@ -197,6 +197,17 @@ and produce a matching terminal-failure record, so the path unit cannot retry a
 permanent error indefinitely. The owner explicitly retries by saving the
 profile again.
 
+A changed orientation is previewed rather than applied outright. `rapid-apply`
+writes an `awaiting_confirmation` result, then waits up to 30 seconds for
+`/run/rapid-apply/display-confirm.json` naming the same settings revision. The
+owner creates that file with **KEEP** on the Pi panel, or with **Keep the new
+orientation** on the setup page (`POST /api/v1/settings/confirm-display`).
+Without it, the helper rolls back and the result reports `rolled_back`. This
+works even if touch is unusable in the new orientation. Saving an unchanged
+orientation skips the preview. The request is consumed before the wait, so a
+save made meanwhile is applied next. Onboarding completion ignores results
+that are awaiting confirmation, rolled back or failed.
+
 When the matching hostname application and Home Wi-Fi join both report success,
 the setup store records `setup_complete` without changing the settings revision.
 This acknowledgement survives service restarts and stale result files cannot

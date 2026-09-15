@@ -11,6 +11,10 @@ Page buttons are 48 pixels high. The bordered Wi-Fi button opens a menu with
 62-pixel Home, Access Point and Wi-Fi Off targets. Home is selected by the network
 worker at startup.
 
+While a saved orientation change is previewed, a **KEEP THIS ORIENTATION?** card
+appears. **KEEP** confirms it. Otherwise the root applicator restores the
+previous orientation after 30 seconds, whether or not the panel is usable.
+
 The two graphs are stacked vertically. They show a rolling 30-second window,
 deduplicate source samples and leave gaps for menus, stale data, HTTP failures
 and missing channels. Empty history shows the grid without inventing readings.

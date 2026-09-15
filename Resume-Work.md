@@ -71,11 +71,11 @@ absent `rapid-image-ready-v1` marker, so the current package returns exit 2,
 but it is not yet a flashable image; see
 [the fresh-install blocker](https://github.com/2thgun/rapid/issues/1).
 
-1. Make rotation confirmation come from the owner
-   ([#11](https://github.com/2thgun/rapid/issues/11)). `rapid-apply` currently
-   previews and confirms in one step. Touch calibration capture
-   ([#9](https://github.com/2thgun/rapid/issues/9)) is implemented and needs
-   hardware acceptance.
+1. Run hardware acceptance for touch calibration
+   ([#9](https://github.com/2thgun/rapid/issues/9)) and owner-confirmed
+   orientation changes ([#11](https://github.com/2thgun/rapid/issues/11)).
+   Both are implemented and locally tested. #11 still needs its Wi-Fi-failure
+   and interrupted-onboarding drills on a clean device.
 2. Let a customer obtain and pair the companion without a command line
    ([#10](https://github.com/2thgun/rapid/issues/10)): a download from the setup
    page and address entry. The Windows pairing client itself is implemented.
