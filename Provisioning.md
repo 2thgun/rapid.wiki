@@ -221,6 +221,12 @@ listener. A single Debian
 package recipe now assembles the Pi applications. See [Pi package](Pi-Package)
 for build commands, security boundaries and exact remaining gaps.
 
+On a fresh card, `rapid-pi` now starts after first-boot/AP provisioning even
+without the legacy runtime environment file. Its dashboard API remains on
+loopback, while the TLS pairing listener binds its separately configured
+pairing address (the package uses `0.0.0.0:8003`) so a newly paired companion
+can reach it through the setup AP.
+
 The browser setup page now includes owner pairing-window controls (open/cancel,
 comparison-code display and approval) in addition to device-profile preferences
 and the hostname application boundary. Physical panel presentation, calibration
