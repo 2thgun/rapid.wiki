@@ -1,5 +1,35 @@
 # Development log
 
+## 2026-09-15 - repository and documentation cleanup
+
+**Changed.** Source: grouped and extended `.gitignore` (no tracked file becomes
+ignored); added `PROJECT.md` and linked it from `AGENTS.md`; rewrote
+`HANDOFF.md` as a short current checkpoint; added missing `CHANGELOG.md` entries
+for pairing, first boot, settings application and recorder continuity. Wiki:
+committed the pending Provisioning note about the fresh-device pairing listener;
+restored newest-first order in this log; refreshed the Resume-Work checkpoint
+and next-work list. The log reorder moved the entries appended after the
+Earlier work footer and fixed mojibake dashes and heading levels. No entry text
+changed.
+
+**Why.** A start-of-session audit found `HANDOFF.md` had grown into a dated
+history. It had conflicting checkpoints and a corrupted heading. `HANDOFF.md` and
+Resume-Work still listed completed work (Windows pairing client, Wi-Fi join,
+orientation rollback) as next.
+
+**Verification.** Before editing, at `5bdfc6c`, the WSL x86-64 Release build
+passed 11/11 CTests in 26.31 seconds, plus the dashboard graph regression. The
+changes are documentation and ignore rules only; nothing was rebuilt afterwards.
+Not run: Debug, Windows companion self-test, package verifier, ARM64, hosted CI.
+
+**Deployment.** Not deployed.
+
+**Outstanding.** At the start of this session, source `main` was 220 commits and
+wiki `master` 98 commits ahead of their remotes. A separate local worktree on
+branch `2thgun-companion-ui-dpapi-rotation` holds uncommitted edits, copied to
+an ignored session patch. The wiki remote also has a stray `main` branch, one
+commit past an older `master`.
+
 ## 2026-09-14 - persisted onboarding completion
 
 - The setup store now records completion only when matching, successfully

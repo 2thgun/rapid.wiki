@@ -2,27 +2,20 @@
 
 ## Current checkpoint
 
-Session handoff (2026-09-13): first-boot AP onboarding, physical activation-token
-display and constrained hostname application are committed. The documentation
-audit checkpoint `b5a199e` passed hosted CI in run `34716780316`.
-Open issues retain their full acceptance gates; #7 still needs real AC1/ACC
-sample evidence despite its completed source correction.
+Checkpoint (2026-09-15): source `5bdfc6c`. The source `HANDOFF.md` carries the
+short form of this section.
 
-Active first-boot work adds opt-in, token-authorized browser owner enrollment
-to the C++ setup server. It is loopback-only by default; an explicit fixed
-numeric AP listener is token-gated and uses that exact address for browser
-Host/Origin validation. First boot now generates and retains the private token,
-and a constrained root service now creates the device-specific setup AP before
-starting the AP-bound setup server. The Qt panel renders the local setup details
-during bootstrap. Authenticated profile saves queue a constrained root hostname
-application and return a visible completion/failure result. Clean-card and
-real-device verification are still pending; next implement Wi-Fi, orientation
-and calibration recovery. See Provisioning and Development-Log for the exact
-boundary and verification.
+Implemented in source but not verified on hardware: first-boot TLS identity,
+setup AP, physical setup card and owner enrollment; constrained hostname, Home
+Wi-Fi and display-rotation application with rollback; calibration file reset;
+and the full pairing flow. That flow is the `rapid-pi` TLS listener, panel or
+browser approval, the encrypted envelope, and the Windows `--pairing-url`
+client with DPAPI storage and a pinned-identity check on reconnect.
 
-The latest source fixes false AP/Off success reports after NetworkManager errors.
-Mocked worker regressions pass and are registered with CTest. This correction
-has not been deployed; see Development-Log for scope and verification.
+On 2026-09-15 the WSL x86-64 Release build passed 11/11 CTests and the dashboard
+graph regression. Hosted CI last passed at `b5a199e` (run `34716780316`); later
+commits have not been through it. Open issues retain their full acceptance
+gates; #7 still needs real AC1/ACC sample evidence despite its source fix.
 
 The deployed package was built from `7b5e910` (2026-09-10); the Qt repair
 originated in `bd92a46` (2026-09-09). The source repository's `HANDOFF.md`
@@ -77,13 +70,14 @@ absent `rapid-image-ready-v1` marker, so the current package returns exit 2,
 but it is not yet a flashable image; see
 [the fresh-install blocker](https://github.com/2thgun/rapid/issues/1).
 
-1. Implement Wi-Fi join/recovery, orientation preview/rollback and physical
-   calibration through constrained services.
-2. Complete the Windows companion pairing request/envelope client and keyboardless
-   recovery. The Qt physical panel already renders the code and writes the
-   protected approval handoff. Retire the
-   remaining active v3 companion transport during pairing migration, preserving
-   ACC's separate broadcast API.
+1. Implement touchscreen calibration capture ([#9](https://github.com/2thgun/rapid/issues/9)).
+   Wi-Fi join/recovery and orientation preview/rollback are implemented; for
+   calibration only the reset exists.
+2. Let a customer obtain and pair the companion without a command line
+   ([#10](https://github.com/2thgun/rapid/issues/10)): a download from the setup
+   page and address entry. The Windows pairing client itself is implemented.
+   Retire the remaining active v3 companion transport, preserving ACC's separate
+   broadcast API.
 3. Build the release image and run [clean-device release acceptance](Release-Acceptance),
    including [hardware acceptance](Hardware-Acceptance) for reboot, physical touch,
    AC1, ACC and MoTeC. The existing MSI and synthetic tests do not complete these gates.
