@@ -5,6 +5,13 @@ provides Drive, Timing, Vehicle, Tyres and stacked Graphs pages.
 
 ## Automated checks
 
+On 2026-09-15 source `358f26f` passed
+[hosted Windows and Linux Debug/Release verification](https://github.com/2thgun/rapid/actions/runs/35023662989).
+It is the first hosted run covering the 2026-09-14 first-boot, settings and
+pairing work. The touch calibration change that followed passed the local WSL
+x86-64 Release suite (11/11) and the amd64 package verifier; its hosted run is
+pending. Nothing from this work is installed on the development Pi.
+
 On 2026-09-14, the current ARM64 staging tree rebuilt
 `rapid_0.1.0~preview1_arm64.deb` after the pairing coordinator changes. Its
 package verifier passed and explicitly found the `rapid-apply` and `rapid-wifi`

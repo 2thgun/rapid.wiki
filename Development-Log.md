@@ -1,5 +1,54 @@
 # Development log
 
+## 2026-09-15 - touchscreen calibration capture
+
+**Changed.** `rapid-display-recovery` now owns the X input
+`Coordinate Transformation Matrix`.
+
+- `--calibrate` fits a least-squares affine correction from 4 to 16 normalized
+  taps. It rejects collinear taps, residuals over 5%, and implausible scale.
+- The result is stored without rotation as a pending change. It is completed
+  with `--confirm-calibration` or `--rollback-calibration`.
+- Rotation preview and rollback now apply rotation × calibration × the X
+  server's own matrix. `--record-input-baseline` captures that matrix at panel
+  start.
+
+The Qt panel adds **CALIBRATE TOUCH** to the Wi-Fi menu. It shows five targets,
+then a verification tap that must land within 6%, with a 30-second rollback.
+The authenticated setup page can start calibration through a key-free
+`/run/rapid/calibration-request.json`. `rapid-apply` passes the calibration file
+to rotation previews. The package depends on `xinput`, and `rapid-panel` rolls
+back unconfirmed calibration at start; the package verifier checks this wiring.
+
+**Why.** [#9](https://github.com/2thgun/rapid/issues/9): only a calibration reset
+existed, and nothing wrote or applied the calibration file. xrandr's inverted
+rotation turned the picture but not touch input. Replacing the X matrix outright
+would also have discarded an established vendor touch configuration.
+
+**Verification.** WSL x86-64 Release on the calibration tree, based on source
+`358f26f`: 11/11 CTests passed in 32.68 seconds. New coverage:
+
+- `rapid-display-recovery-tests`: fit recovery under 180°, recomposition,
+  confirm/rollback, rejection, vendor baseline, and failing closed without a
+  touchscreen.
+- `rapid-qt-tests`: capture, verification, confirm, rollback, helper failure,
+  external change and the setup-page request.
+- `rapid-setup-auth-tests`: CSRF-protected start.
+- `rapid-setup-tests`: rotation passthrough.
+
+The dashboard graph regression passed, and `rapid-qt-display` loaded `Main.qml`
+offscreen without QML errors. The rebuilt amd64 package passed
+`CheckPackage.cmake`. Hosted CI passed at `358f26f` (run `35023662989`) before
+this change. Not run: local Debug, ARM64, Windows companion (unchanged). All
+`xinput` behavior is exercised through fake programs.
+
+**Deployment.** Not deployed.
+
+**Outstanding.** Real evdev device naming, physical tap accuracy in both
+orientations, and persistence across reboot need hardware (Release-Acceptance
+§2); #9 stays open. `rapid-apply` still previews and confirms rotation in one
+step, so its rollback does not protect a wrong orientation; that belongs to #11.
+
 ## 2026-09-15 - repository and documentation cleanup
 
 **Changed.** Source: grouped and extended `.gitignore` (no tracked file becomes

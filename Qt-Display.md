@@ -28,8 +28,29 @@ cmake --build cpp/build-qt -j2
 ctest --test-dir cpp/build-qt --output-on-failure
 ```
 
-Qt uses the established Xorg framebuffer and touch calibration. The kiosk sets
+Qt uses the established Xorg framebuffer. The kiosk sets
 `QT_QUICK_BACKEND=software` for the GPIO framebuffer.
+
+## Touch calibration
+
+**CALIBRATE TOUCH** in the Wi-Fi menu shows five inset targets, then one
+verification target. The panel passes the normalized taps to
+`rapid-display-recovery --calibrate`. The helper fits an affine correction and
+rejects collinear or inconsistent taps. It applies the result through the X input
+`Coordinate Transformation Matrix`. A verification tap within 6% of the screen
+confirms the calibration. A miss, or no tap within 30 seconds, restores the
+previous one.
+
+The calibration is saved in `/var/lib/rapid-setup/touch-calibration.conf` without
+rotation, so an orientation change reuses it, and rotation now turns touch input
+with the picture. At startup `rapid-panel` records the matrix the X server
+already applies from its own configuration, and later updates compose with it
+rather than replace it. It also rolls back a calibration that an interrupted
+session left unconfirmed. The setup page's reset removes the saved file; the
+panel notices within a second and re-applies rotation over the X server's matrix.
+
+This is covered by fake `xinput`/helper regressions only. Real evdev behavior,
+device naming and physical tap accuracy are unverified.
 
 ## Install and recover
 

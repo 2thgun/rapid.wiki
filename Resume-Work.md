@@ -7,14 +7,15 @@ short form of this section.
 
 Implemented in source but not verified on hardware: first-boot TLS identity,
 setup AP, physical setup card and owner enrollment; constrained hostname, Home
-Wi-Fi and display-rotation application with rollback; calibration file reset;
+Wi-Fi and display-rotation application with rollback; touch calibration capture
+from the panel or setup page (see [Qt display](Qt-Display#touch-calibration));
 and the full pairing flow. That flow is the `rapid-pi` TLS listener, panel or
 browser approval, the encrypted envelope, and the Windows `--pairing-url`
 client with DPAPI storage and a pinned-identity check on reconnect.
 
-On 2026-09-15 the WSL x86-64 Release build passed 11/11 CTests and the dashboard
-graph regression. Hosted CI last passed at `b5a199e` (run `34716780316`); later
-commits have not been through it. Open issues retain their full acceptance
+On 2026-09-15 hosted CI passed at `358f26f` (run `35023662989`). The later
+calibration change passed the WSL x86-64 Release suite (11/11), the graph
+regression and the amd64 package verifier locally. Open issues retain their full acceptance
 gates; #7 still needs real AC1/ACC sample evidence despite its source fix.
 
 The deployed package was built from `7b5e910` (2026-09-10); the Qt repair
@@ -70,9 +71,11 @@ absent `rapid-image-ready-v1` marker, so the current package returns exit 2,
 but it is not yet a flashable image; see
 [the fresh-install blocker](https://github.com/2thgun/rapid/issues/1).
 
-1. Implement touchscreen calibration capture ([#9](https://github.com/2thgun/rapid/issues/9)).
-   Wi-Fi join/recovery and orientation preview/rollback are implemented; for
-   calibration only the reset exists.
+1. Make rotation confirmation come from the owner
+   ([#11](https://github.com/2thgun/rapid/issues/11)). `rapid-apply` currently
+   previews and confirms in one step. Touch calibration capture
+   ([#9](https://github.com/2thgun/rapid/issues/9)) is implemented and needs
+   hardware acceptance.
 2. Let a customer obtain and pair the companion without a command line
    ([#10](https://github.com/2thgun/rapid/issues/10)): a download from the setup
    page and address entry. The Windows pairing client itself is implemented.

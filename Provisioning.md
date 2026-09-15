@@ -210,9 +210,13 @@ orientation recovery helper. `--preview --rotation 0|180` applies an Xorg
 rotation and records the previous value as a 30-second pending transaction;
 `--confirm` commits it and `--rollback` restores the prior orientation.
 `--reset-calibration --calibration-file PATH` removes a stale calibration file
-without touching other display state. The helper is packaged and covered by a
-fake-xrandr regression, but the deployed output name and evdev calibration
-path still require hardware confirmation.
+without touching other display state. The helper also owns the touch input
+matrix. It fits and previews panel calibration (`--calibrate`,
+`--confirm-calibration`, `--rollback-calibration`), and applies rotation,
+calibration and the X server's own matrix together. See
+[Qt display](Qt-Display#touch-calibration). The helper is packaged and covered
+by fake xrandr/xinput regressions, but the deployed output name, touch device
+name and evdev behavior still require hardware confirmation.
 
 Real-device AP/display acceptance is still pending.
 The packaged service now exposes setup only on the configured AP
