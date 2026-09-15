@@ -105,6 +105,180 @@ checks, launcher recovery, pinned Zig companion self-test and package verifier
 passed in 26.62 seconds. ARM64 installation and physical display/touch
 acceptance remain open.
 
+## 2026-09-14 — Windows envelope crypto primitives
+
+- The companion now has CNG HKDF-SHA-256 and AES-256-GCM helpers matching the
+  Pi envelope contract's salt, info and authenticated-data model.
+- The native self-test derives an envelope key, authenticates associated data,
+  decrypts the ciphertext and rejects authentication failures through the same
+  code path the HTTPS pairing client will use.
+- The same gate exports and re-imports a Curve25519 private CNG blob before
+  deriving the shared secret, proving the ephemeral key can safely survive the
+  request/result boundary in protected process memory.
+- Independent RFC 5869 and NIST AES-256-GCM known-answer vectors now guard the
+  HKDF and authenticated-encryption implementations against matching bugs in
+  a self-generated round trip.
+- CNG SHA-256 now derives the exact eight-digit pairing verification code from
+  the device identity, certificate fingerprint, transaction, nonce and wire
+  public key; a fixed Pi-compatible vector protects the delimiter and endian
+  details.
+- The packaged Windows launchers now prefer the per-user DPAPI pairing blob at
+  `%LOCALAPPDATA%\\raPId\\pairing.key.dpapi`, allowing settings recovery to
+  restart without requiring a plaintext `telemetry.key`; legacy demo bundles
+  still fall back to their existing key file.
+- `developer/Test-LauncherRecovery.ps1` is now part of the local candidate
+  gate, checking both launchers preserve that DPAPI-first ordering.
+- The companion config example now makes the DPAPI launcher handoff explicit
+  and avoids suggesting an environment-variable path that the config parser
+  cannot expand.
+- The full local candidate gate was rerun after the launcher recovery changes:
+  all eleven WSL CTests passed in 26.83 seconds, browser graph freshness passed,
+  the DPAPI-first launcher check passed, the pinned Zig companion self-test
+  passed, and the amd64 package verifier passed.
+- The release handoff was reconciled with the current Qt display: physical
+  pairing-code rendering and touch approval are already implemented and tested;
+  remaining pairing blockers are the Windows request/envelope/reconnect client
+  and hardware acceptance.
+- DPAPI credential writes now use a flushed temporary file followed by an
+  atomic `MoveFileEx` replacement, preventing an interrupted recovery write
+  from leaving a truncated final blob. The sandboxed native self-test covers
+  the surrounding crypto path; DPAPI itself requires a real Windows user
+  profile for runtime verification.
+- DPAPI reads now clear the protected blob on both successful unprotect and
+  error paths, including malformed trailing-data rejection.
+- The DPAPI writer now enforces the pairing contract's exact 32-byte telemetry
+  key size before invoking Windows protection.
+- That width guard is now independently exercised by the native self-test with
+  a rejected 31-byte input, so the invariant remains covered even in sandboxed
+  environments without a Windows DPAPI profile.
+- The native fixture self-test now also writes a malformed DPAPI record and
+  confirms recovery rejects it before invoking platform unprotect.
+- The complete local candidate gate was rerun from this recovery checkpoint:
+  all eleven WSL CTests passed in 27.46 seconds, graph freshness and launcher
+  checks passed, the pinned Zig companion self-test passed, and package
+  verification passed.
+- The Debian package verifier now rejects DPAPI, PEM, certificate, PKCS#12 and
+  pairing handoff artifacts in addition to keys, databases and runtime state.
+  The current amd64 candidate passes the expanded check.
+- The candidate gate was rerun after the package rule expansion; the existing
+  amd64 package still passes the verifier, and the native companion recovery
+  checks remain green.
+- Package secret-artifact matching is now case-insensitive, closing a naming
+  case loophole while preserving the current candidate's passing result.
+- HTTPS pairing integration coverage now generates a real X25519 companion key,
+  runs the request/physical-approval/result flow, decrypts the one-use envelope
+  and compares it with the Pi's private stored telemetry key. This closes the
+  server-side protocol gap; Windows transport orchestration remains pending.
+- The full candidate gate passed after this integration change: 11/11 WSL CTests
+  in 27.62 seconds, graph and launcher checks, pinned Zig companion self-test,
+  and amd64 package verification all passed.
+- The HTTPS pairing test now also mutates the transaction identifier before
+  decryption and confirms the envelope is rejected, covering transaction-bound
+  HKDF salt and authenticated data.
+- The complete local candidate gate was rerun after that test change: all eleven
+  WSL CTests passed in 28.05 seconds, graph and launcher checks passed, the
+  pinned Zig companion self-test passed, and package verification passed.
+- Pairing acceptance coverage now provisions two real X25519 PCs through the
+  HTTPS and panel flows, decrypts both independent envelopes, revokes the
+  second peer and confirms the first remains stored. Windows client and
+  hardware reconnect acceptance are still pending.
+- The full candidate gate passed after the multi-PC extension: all eleven WSL
+  CTests passed in 27.50 seconds, graph and launcher checks passed, the pinned
+  Zig companion self-test passed, and package verification passed.
+- The release-acceptance runbook now labels that two-PC test as automated
+  Pi-side protocol evidence and keeps clean Windows-account, reconnect and
+  hardware execution as a separate mandatory gate.
+- The same integration now asserts that both HTTPS pairing responses contain no
+  serialized `telemetry_key` field while provisioning two peers.
+- The complete candidate gate passed after the secrecy assertions: all eleven
+  WSL CTests passed in 27.59 seconds, graph and launcher checks passed, the
+  pinned Zig companion self-test passed, and package verification passed.
+- The multi-PC test now fetches the authenticated peer list after revocation
+  and asserts it remains free of telemetry-key fields.
+- The complete candidate gate passed after this privacy assertion: all eleven
+  WSL CTests passed in 27.82 seconds, graph and launcher checks passed, the
+  pinned Zig companion self-test passed, and package verification passed.
+- Setup-auth coverage now directly asserts a cleartext companion pairing POST
+  fails with HTTP 403 before the pairing route can dispatch; HTTPS remains the
+  only transport accepted for customer requests.
+
+## 2026-09-14 — Reusable CNG wire-key export check
+
+- The Curve25519 self-test now routes both generated keys through one reusable
+  export helper. It enforces the 72-byte `BCRYPT_ECCPUBLIC_BLOB` shape, checks
+  the 32-byte key width, returns only the 32-byte wire segment, and clears the
+  temporary CNG blob immediately.
+- The pinned local Zig build and native self-test pass with this path, including
+  the existing AC1/Content Manager adapter and fixture checks.
+
+## 2026-09-14 — Pairing panel metadata handoff
+
+- The pairing coordinator now writes a private `/run/rapid/pairing.json` handoff
+  for a physical panel. It contains only the pending transaction ID, display
+  label, verification code and expiry timestamp; companion public keys and
+  telemetry keys never enter the panel file.
+- The handoff is atomically refreshed when the owner opens, requests, approves
+  or polls pairing, and is removed when the request expires, is cancelled or is
+  consumed. Native pairing tests cover publication, secret exclusion and
+  cleanup. The Qt dashboard now renders the pending label and code; its approval
+  target writes the displayed transaction/code to a private local handoff. The
+  setup coordinator consumes it before companion result polling, so the panel
+  can approve without browser credentials.
+- Coordinator operations are serialized so owner polling, companion result
+  polling and panel approval cannot race the pending request or peer store.
+- Setup authentication coverage now exercises the complete panel handoff over
+  HTTPS, including local approval, envelope delivery and one-use consumption.
+- One-use consumption now clears the panel handoff before envelope generation
+  or peer persistence, so failed completion cannot leave a false request on
+  the display.
+- Opening or cancelling a pairing window also removes any queued panel approval,
+  preventing a stale touch action from applying to a later request.
+- Coordinator startup clears both runtime handoff files, so a setup-service
+  restart cannot resurrect a pending request or approval action.
+- Pairing result queries now validate an exact 32-character lowercase transaction
+  ID and reject extra query parameters instead of treating malformed requests as
+  pending. The accepted target is now the exact `?transaction_id=` form, which
+  also rejects parameters smuggled before the transaction ID.
+- Qt dashboard regression coverage now exercises panel metadata rendering and
+  creation of the local approval handoff, including the exact transaction/code
+  values.
+- The dashboard now fails closed if it cannot apply owner/group-only
+  permissions to the approval handoff; Qt coverage checks the resulting mode.
+- Panel approval is one-shot in the dashboard UI: the control changes to
+  `SENT` and disables until the pending transaction changes or disappears.
+- The dashboard now validates lowercase hexadecimal transaction IDs before
+  showing or approving panel metadata; malformed local state is ignored.
+- Coordinator tests also cover malformed approval handoffs being discarded
+  without changing the pending request.
+- The coordinator requires the approval handoff to contain exactly its two
+  contract fields, rejecting injected metadata before approval.
+- The pinned Zig Windows build and native companion self-test were rerun after
+  the pairing changes; AC1/Content Manager adapter and recorder checks pass.
+- The amd64 Debian candidate was rebuilt from the strict pairing endpoint
+  checkpoint and passed the package contents, dependency and conffile verifier.
+- The complete local candidate gate was rerun from the current tree: all eleven
+  CTests, dashboard graph checks, pinned Zig companion self-test and Debian
+  package verification passed.
+- The Windows companion self-test now performs an actual CNG Curve25519
+  key-agreement round trip, establishing the platform primitive for envelope
+  decryption before the full pairing client is wired.
+- That self-test also exports and validates distinct public-key blobs, covering
+  the material that will cross the HTTPS pairing request.
+- The export check records the platform's 72-byte Curve25519 public blob shape,
+  which will be converted to the 32-byte protocol representation by the client.
+- The self-test now validates the CNG header width and extracts the 32-byte wire
+  public-key segment, failing if the platform blob layout changes.
+- That gate also includes both first-boot missing-half identity failures and
+  passed in 26.52 seconds on the current WSL candidate.
+- The gate was rerun after strict panel approval-field validation; all eleven
+  CTests, graph checks, Windows self-test and package verification passed in
+  26.14 seconds.
+- First-boot regression coverage now compares the persisted certificate bytes
+  and published fingerprint across an interrupted rerun, proving device
+  identity is retained with the AP credentials and activation token.
+- Fresh-device tests verify that either a missing certificate or private-key
+  half fails closed without regenerating identity material.
+
 ## 2026-09-14 - first-boot device TLS identity
 
 - `rapid-firstboot` now creates a persistent RSA-2048 private key and
@@ -150,6 +324,57 @@ fingerprint and recovery changes.
 The owner setup page polls the pairing-state endpoint once per second while the
 window is open, discovering a new request without a page refresh and stopping
 the timer when the window closes or the owner signs out.
+
+## 2026-09-14 — Companion HTTPS request boundary
+
+- Pairing POST requests now use HTTPS and the physical pairing window as their
+  trust boundary; they no longer require a browser-only `Origin` header.
+- The setup-auth regression covers this native-client shape and the complete
+  owner approval/envelope replay path. The full local WSL CTest gate remained
+  green at eleven of eleven tests.
+
+## 2026-09-14 — Pairing API state transitions
+
+- Connected `PairingCoordinator` to `SetupAuth` with HTTPS-only companion
+  request/result routes and authenticated owner window, pending-code and
+  approval routes. The result endpoint consumes an approved envelope only once.
+- Added CLI identity arguments and rejected pairing configuration without both
+  a device ID, certificate fingerprint and TLS key pair.
+- The setup-auth regression now exercises request, code approval, encrypted
+  result retrieval and replay rejection. The full local WSL Release gate passed
+  all eleven CTests and the graph regression.
+- This is transport and state integration. Physical panel approval,
+  certificate provisioning/pinning and the Windows DPAPI client connection are
+  still required for the customer pairing acceptance.
+
+## 2026-09-14 — Current ARM64 package audit
+
+- Rebuilt the preview Debian package from the exact staging source after the
+  pairing coordinator changes. The package verifier passed its content,
+  dependency, service-policy and conffile checks.
+- The verifier explicitly requires `rapid-apply`, `rapid-wifi` and both of
+  their systemd service/path units. This establishes that those files are in
+  the newly built candidate; it does not establish that they are installed on
+  the development Pi.
+- Read-only inspection of the live Pi found the applicator and Wi-Fi worker
+  units absent from its older `0.1.0~preview1` installation. The new package
+  was not installed, and no live configuration or service was changed.
+- This closes an artifact-content uncertainty only. Fresh-device installation,
+  reboot, AP recovery, Home Wi-Fi recovery and physical acceptance remain open.
+
+## 2026-09-14 — Local build and setup HTTPS transport
+
+- Installed Ubuntu 24.04 under WSL2 and mirrored the repository CI dependency
+  set. The full Linux/Qt build now runs locally against the mounted source tree;
+  x86-64 binaries remain development checks and are not Pi artifacts.
+- Added an optional TLS listener to the setup server. Supplying both certificate
+  and private-key paths enables TLS 1.2+ with certificate/key matching and the
+  existing bounded request handling; omitting both preserves loopback HTTP for
+  first-boot compatibility. A real generated-certificate HTTPS request passed
+  in the local network regression.
+- The local CTest gate passed all eleven tests after the transport regression
+  was isolated and corrected. Pi ARM64 and fresh-device acceptance remain
+  required before release claims.
 
 ## 2026-09-14 - live display path and package discrepancy
 
@@ -331,6 +556,66 @@ the timer when the window closes or the owner signs out.
   through the paired-key set exposes exactly that raw identifier. Native C++
   execution remains pending a usable compiler on this workstation.
 
+## 2026-09-13 — Paired-key receiver foundation
+
+- The v4 receiver now accepts a bounded set of up to 16 configured telemetry
+  keys as well as the legacy single key. This is only a migration foundation:
+  persistent PC identity, per-PC replay state, approval, revocation and the
+  Windows encrypted handshake are not implemented yet.
+- Persisted v4 run watermarks are namespaced by the authenticated paired key,
+  preventing separate trusted PCs from colliding on the same random run ID.
+- Windows-produced v4 fixtures now cover selection of one correct key from a
+  paired-key set while the legacy shared key is deliberately incorrect.
+
+- Setup schema v3 adds private bounded remembered-PC records. Tests cover
+  secret-free listing, individual revocation and the 16-PC limit. The handshake
+  has not been connected to these records yet.
+- When setup state is enabled, the Pi runtime now imports its paired telemetry
+  keys directly from that private store at startup rather than exposing them in
+  browser responses or a public configuration file.
+- Authenticated owner APIs now list remembered PCs without key material and
+  revoke one record with CSRF protection; HTTP regression coverage verifies both.
+- The setup page renders that key-free list and provides individual owner
+  revocation controls without requiring a terminal.
+
+## 2026-09-13 — Protected Home Wi-Fi handoff
+
+- Added an authenticated CSRF-protected Home Wi-Fi request route and setup-page
+  form. Passwords are accepted once, cleared in the browser and never returned
+  by setup APIs or the controller state.
+- Added `rapid-wifi`, a constrained root service that validates a one-time
+  request, recreates only the fixed `rapid-home` profile through `nmcli`, bounds
+  the connection attempt and restores `rapid-setup` if it fails.
+- Added mocked native coverage for the fixed profile command sequence. Native
+  compilation and actual AP/Home recovery remain unverified on this workstation.
+- The browser now polls only the revision-matched, secret-free Wi-Fi result and
+  reports either connection or AP-restored failure to the owner.
+- The validator accepts WPA passphrases and the valid 64-character hexadecimal
+  pre-shared-key form; mocked coverage exercises the latter.
+
+## 2026-09-13 — First-boot AP and constrained hostname application
+
+- Added protected, device-specific first-boot setup details: a random AP SSID
+  and password, setup URL and one-time owner-enrollment token. The Qt panel
+  reads this local status record and shows it as a physical setup card; runtime
+  HTTP APIs do not expose the secrets.
+- Added the root-owned `rapid-provision` service, which validates the bootstrap
+  record and configures only the fixed `rapid-setup` NetworkManager profile on
+  wlan0 through fixed argument lists. The AP-bound setup server uses an exact
+  configured Host/Origin and requires the private enrollment token.
+- Owner enrollment immediately clears bootstrap details from the card. The AP
+  recovery profile and private setup-state secrets are retained.
+- Added a root `rapid-apply` path/service boundary. Authenticated profile saves
+  queue an exact validated request; the applicator currently invokes only
+  `hostnamectl set-hostname` with the validated hostname. It returns a
+  revision-matched, secret-free completion or terminal-failure record. A failed
+  request is consumed, preventing an endless systemd path retry; saving again
+  is the explicit retry.
+- Verification in this workspace: diff checks, dashboard graph regression and
+  shell syntax passed. Native C++/Qt tests and real Pi AP, display, reboot and
+  Wi-Fi behavior remain unverified because this workstation has no usable C++
+  toolchain and the development Pi is not reachable with its configured key.
+
 ## 2026-09-13 - bootstrap-card lifecycle
 
 - A successful token-authorized owner claim now removes bootstrap details from
@@ -508,6 +793,18 @@ are snapshots; [Resume-Work](Resume-Work) is the current checkpoint.
   the CI dashboard check that rejects either display reverting to km/h.
 - Static label verification passed locally. The Node-based dashboard test runs
   in hosted CI; Node is not installed on this Windows workstation.
+
+## 2026-09-12 — Hardware acceptance runbook
+
+Source checkpoint: documentation-only pending commit.
+
+- Added one physical sign-off runbook for the packaged Pi reboot, panel/touch,
+  AC1/Content Manager, ACC and MoTeC checks required by [#6](https://github.com/2thgun/rapid/issues/6).
+- The runbook distinguishes observed hardware outcomes from prior synthetic,
+  screenshot and package checks. It includes the live-state values required to
+  prove v4 acceptance and recording while driving.
+- No Pi connection, reboot, deployment, simulator session or physical test was
+  performed for this documentation update. Issue #6 remains open.
 
 ## 2026-09-10 - wiki information audit
 
@@ -693,305 +990,9 @@ Source demo checkpoint: [441f5fd](https://github.com/2thgun/rapid/commit/441f5fd
 - Real AC1/Content Manager driving and MoTeC acceptance remain outstanding.
 - Earlier morning deployment plans and staged binary hashes were superseded.
 
-## 2026-09-14 — Current ARM64 package audit
-
-- Rebuilt the preview Debian package from the exact staging source after the
-  pairing coordinator changes. The package verifier passed its content,
-  dependency, service-policy and conffile checks.
-- The verifier explicitly requires `rapid-apply`, `rapid-wifi` and both of
-  their systemd service/path units. This establishes that those files are in
-  the newly built candidate; it does not establish that they are installed on
-  the development Pi.
-- Read-only inspection of the live Pi found the applicator and Wi-Fi worker
-  units absent from its older `0.1.0~preview1` installation. The new package
-  was not installed, and no live configuration or service was changed.
-- This closes an artifact-content uncertainty only. Fresh-device installation,
-  reboot, AP recovery, Home Wi-Fi recovery and physical acceptance remain open.
-
-## 2026-09-14 — Local build and setup HTTPS transport
-
-- Installed Ubuntu 24.04 under WSL2 and mirrored the repository CI dependency
-  set. The full Linux/Qt build now runs locally against the mounted source tree;
-  x86-64 binaries remain development checks and are not Pi artifacts.
-- Added an optional TLS listener to the setup server. Supplying both certificate
-  and private-key paths enables TLS 1.2+ with certificate/key matching and the
-  existing bounded request handling; omitting both preserves loopback HTTP for
-  first-boot compatibility. A real generated-certificate HTTPS request passed
-  in the local network regression.
-- The local CTest gate passed all eleven tests after the transport regression
-  was isolated and corrected. Pi ARM64 and fresh-device acceptance remain
-  required before release claims.
-
-## 2026-09-14 — Pairing API state transitions
-
-- Connected `PairingCoordinator` to `SetupAuth` with HTTPS-only companion
-  request/result routes and authenticated owner window, pending-code and
-  approval routes. The result endpoint consumes an approved envelope only once.
-- Added CLI identity arguments and rejected pairing configuration without both
-  a device ID, certificate fingerprint and TLS key pair.
-- The setup-auth regression now exercises request, code approval, encrypted
-  result retrieval and replay rejection. The full local WSL Release gate passed
-  all eleven CTests and the graph regression.
-- This is transport and state integration. Physical panel approval,
-  certificate provisioning/pinning and the Windows DPAPI client connection are
-  still required for the customer pairing acceptance.
-
-## 2026-09-14 — Companion HTTPS request boundary
-
-- Pairing POST requests now use HTTPS and the physical pairing window as their
-  trust boundary; they no longer require a browser-only `Origin` header.
-- The setup-auth regression covers this native-client shape and the complete
-  owner approval/envelope replay path. The full local WSL CTest gate remained
-  green at eleven of eleven tests.
-
 ## Earlier work
 
 [Development-History](Development-History) preserves the sanitized September 5–7
 work log: repository restructuring, C++ migration, graph freshness fixes,
 journal notices, boot investigation and manual shared-key v4 validation.
 This historical use of paired keys does not establish the planned pairing UI.
-# 2026-09-12 — Hardware acceptance runbook
-
-Source checkpoint: documentation-only pending commit.
-
-- Added one physical sign-off runbook for the packaged Pi reboot, panel/touch,
-  AC1/Content Manager, ACC and MoTeC checks required by [#6](https://github.com/2thgun/rapid/issues/6).
-- The runbook distinguishes observed hardware outcomes from prior synthetic,
-  screenshot and package checks. It includes the live-state values required to
-  prove v4 acceptance and recording while driving.
-- No Pi connection, reboot, deployment, simulator session or physical test was
-  performed for this documentation update. Issue #6 remains open.
-
-## 2026-09-13 â€” First-boot AP and constrained hostname application
-
-- Added protected, device-specific first-boot setup details: a random AP SSID
-  and password, setup URL and one-time owner-enrollment token. The Qt panel
-  reads this local status record and shows it as a physical setup card; runtime
-  HTTP APIs do not expose the secrets.
-- Added the root-owned `rapid-provision` service, which validates the bootstrap
-  record and configures only the fixed `rapid-setup` NetworkManager profile on
-  wlan0 through fixed argument lists. The AP-bound setup server uses an exact
-  configured Host/Origin and requires the private enrollment token.
-- Owner enrollment immediately clears bootstrap details from the card. The AP
-  recovery profile and private setup-state secrets are retained.
-- Added a root `rapid-apply` path/service boundary. Authenticated profile saves
-  queue an exact validated request; the applicator currently invokes only
-  `hostnamectl set-hostname` with the validated hostname. It returns a
-  revision-matched, secret-free completion or terminal-failure record. A failed
-  request is consumed, preventing an endless systemd path retry; saving again
-  is the explicit retry.
-- Verification in this workspace: diff checks, dashboard graph regression and
-  shell syntax passed. Native C++/Qt tests and real Pi AP, display, reboot and
-  Wi-Fi behavior remain unverified because this workstation has no usable C++
-  toolchain and the development Pi is not reachable with its configured key.
-
-## 2026-09-13 â€” Protected Home Wi-Fi handoff
-
-- Added an authenticated CSRF-protected Home Wi-Fi request route and setup-page
-  form. Passwords are accepted once, cleared in the browser and never returned
-  by setup APIs or the controller state.
-- Added `rapid-wifi`, a constrained root service that validates a one-time
-  request, recreates only the fixed `rapid-home` profile through `nmcli`, bounds
-  the connection attempt and restores `rapid-setup` if it fails.
-- Added mocked native coverage for the fixed profile command sequence. Native
-  compilation and actual AP/Home recovery remain unverified on this workstation.
-- The browser now polls only the revision-matched, secret-free Wi-Fi result and
-  reports either connection or AP-restored failure to the owner.
-- The validator accepts WPA passphrases and the valid 64-character hexadecimal
-  pre-shared-key form; mocked coverage exercises the latter.
-
-## 2026-09-13 â€” Paired-key receiver foundation
-
-- The v4 receiver now accepts a bounded set of up to 16 configured telemetry
-  keys as well as the legacy single key. This is only a migration foundation:
-  persistent PC identity, per-PC replay state, approval, revocation and the
-  Windows encrypted handshake are not implemented yet.
-- Persisted v4 run watermarks are namespaced by the authenticated paired key,
-  preventing separate trusted PCs from colliding on the same random run ID.
-- Windows-produced v4 fixtures now cover selection of one correct key from a
-  paired-key set while the legacy shared key is deliberately incorrect.
-
-- Setup schema v3 adds private bounded remembered-PC records. Tests cover
-  secret-free listing, individual revocation and the 16-PC limit. The handshake
-  has not been connected to these records yet.
-- When setup state is enabled, the Pi runtime now imports its paired telemetry
-  keys directly from that private store at startup rather than exposing them in
-  browser responses or a public configuration file.
-- Authenticated owner APIs now list remembered PCs without key material and
-  revoke one record with CSRF protection; HTTP regression coverage verifies both.
-- The setup page renders that key-free list and provides individual owner
-  revocation controls without requiring a terminal.
-
-## 2026-09-14 — Pairing panel metadata handoff
-
-- The pairing coordinator now writes a private `/run/rapid/pairing.json` handoff
-  for a physical panel. It contains only the pending transaction ID, display
-  label, verification code and expiry timestamp; companion public keys and
-  telemetry keys never enter the panel file.
-- The handoff is atomically refreshed when the owner opens, requests, approves
-  or polls pairing, and is removed when the request expires, is cancelled or is
-  consumed. Native pairing tests cover publication, secret exclusion and
-  cleanup. The Qt dashboard now renders the pending label and code; its approval
-  target writes the displayed transaction/code to a private local handoff. The
-  setup coordinator consumes it before companion result polling, so the panel
-  can approve without browser credentials.
-- Coordinator operations are serialized so owner polling, companion result
-  polling and panel approval cannot race the pending request or peer store.
-- Setup authentication coverage now exercises the complete panel handoff over
-  HTTPS, including local approval, envelope delivery and one-use consumption.
-- One-use consumption now clears the panel handoff before envelope generation
-  or peer persistence, so failed completion cannot leave a false request on
-  the display.
-- Opening or cancelling a pairing window also removes any queued panel approval,
-  preventing a stale touch action from applying to a later request.
-- Coordinator startup clears both runtime handoff files, so a setup-service
-  restart cannot resurrect a pending request or approval action.
-- Pairing result queries now validate an exact 32-character lowercase transaction
-  ID and reject extra query parameters instead of treating malformed requests as
-  pending. The accepted target is now the exact `?transaction_id=` form, which
-  also rejects parameters smuggled before the transaction ID.
-- Qt dashboard regression coverage now exercises panel metadata rendering and
-  creation of the local approval handoff, including the exact transaction/code
-  values.
-- The dashboard now fails closed if it cannot apply owner/group-only
-  permissions to the approval handoff; Qt coverage checks the resulting mode.
-- Panel approval is one-shot in the dashboard UI: the control changes to
-  `SENT` and disables until the pending transaction changes or disappears.
-- The dashboard now validates lowercase hexadecimal transaction IDs before
-  showing or approving panel metadata; malformed local state is ignored.
-- Coordinator tests also cover malformed approval handoffs being discarded
-  without changing the pending request.
-- The coordinator requires the approval handoff to contain exactly its two
-  contract fields, rejecting injected metadata before approval.
-- The pinned Zig Windows build and native companion self-test were rerun after
-  the pairing changes; AC1/Content Manager adapter and recorder checks pass.
-- The amd64 Debian candidate was rebuilt from the strict pairing endpoint
-  checkpoint and passed the package contents, dependency and conffile verifier.
-- The complete local candidate gate was rerun from the current tree: all eleven
-  CTests, dashboard graph checks, pinned Zig companion self-test and Debian
-  package verification passed.
-- The Windows companion self-test now performs an actual CNG Curve25519
-  key-agreement round trip, establishing the platform primitive for envelope
-  decryption before the full pairing client is wired.
-- That self-test also exports and validates distinct public-key blobs, covering
-  the material that will cross the HTTPS pairing request.
-- The export check records the platform's 72-byte Curve25519 public blob shape,
-  which will be converted to the 32-byte protocol representation by the client.
-- The self-test now validates the CNG header width and extracts the 32-byte wire
-  public-key segment, failing if the platform blob layout changes.
-- That gate also includes both first-boot missing-half identity failures and
-  passed in 26.52 seconds on the current WSL candidate.
-- The gate was rerun after strict panel approval-field validation; all eleven
-  CTests, graph checks, Windows self-test and package verification passed in
-  26.14 seconds.
-- First-boot regression coverage now compares the persisted certificate bytes
-  and published fingerprint across an interrupted rerun, proving device
-  identity is retained with the AP credentials and activation token.
-- Fresh-device tests verify that either a missing certificate or private-key
-  half fails closed without regenerating identity material.
-
-### 2026-09-14 — Reusable CNG wire-key export check
-
-- The Curve25519 self-test now routes both generated keys through one reusable
-  export helper. It enforces the 72-byte `BCRYPT_ECCPUBLIC_BLOB` shape, checks
-  the 32-byte key width, returns only the 32-byte wire segment, and clears the
-  temporary CNG blob immediately.
-- The pinned local Zig build and native self-test pass with this path, including
-  the existing AC1/Content Manager adapter and fixture checks.
-
-### 2026-09-14 — Windows envelope crypto primitives
-
-- The companion now has CNG HKDF-SHA-256 and AES-256-GCM helpers matching the
-  Pi envelope contract's salt, info and authenticated-data model.
-- The native self-test derives an envelope key, authenticates associated data,
-  decrypts the ciphertext and rejects authentication failures through the same
-  code path the HTTPS pairing client will use.
-- The same gate exports and re-imports a Curve25519 private CNG blob before
-  deriving the shared secret, proving the ephemeral key can safely survive the
-  request/result boundary in protected process memory.
-- Independent RFC 5869 and NIST AES-256-GCM known-answer vectors now guard the
-  HKDF and authenticated-encryption implementations against matching bugs in
-  a self-generated round trip.
-- CNG SHA-256 now derives the exact eight-digit pairing verification code from
-  the device identity, certificate fingerprint, transaction, nonce and wire
-  public key; a fixed Pi-compatible vector protects the delimiter and endian
-  details.
-- The packaged Windows launchers now prefer the per-user DPAPI pairing blob at
-  `%LOCALAPPDATA%\\raPId\\pairing.key.dpapi`, allowing settings recovery to
-  restart without requiring a plaintext `telemetry.key`; legacy demo bundles
-  still fall back to their existing key file.
-- `developer/Test-LauncherRecovery.ps1` is now part of the local candidate
-  gate, checking both launchers preserve that DPAPI-first ordering.
-- The companion config example now makes the DPAPI launcher handoff explicit
-  and avoids suggesting an environment-variable path that the config parser
-  cannot expand.
-- The full local candidate gate was rerun after the launcher recovery changes:
-  all eleven WSL CTests passed in 26.83 seconds, browser graph freshness passed,
-  the DPAPI-first launcher check passed, the pinned Zig companion self-test
-  passed, and the amd64 package verifier passed.
-- The release handoff was reconciled with the current Qt display: physical
-  pairing-code rendering and touch approval are already implemented and tested;
-  remaining pairing blockers are the Windows request/envelope/reconnect client
-  and hardware acceptance.
-- DPAPI credential writes now use a flushed temporary file followed by an
-  atomic `MoveFileEx` replacement, preventing an interrupted recovery write
-  from leaving a truncated final blob. The sandboxed native self-test covers
-  the surrounding crypto path; DPAPI itself requires a real Windows user
-  profile for runtime verification.
-- DPAPI reads now clear the protected blob on both successful unprotect and
-  error paths, including malformed trailing-data rejection.
-- The DPAPI writer now enforces the pairing contract's exact 32-byte telemetry
-  key size before invoking Windows protection.
-- That width guard is now independently exercised by the native self-test with
-  a rejected 31-byte input, so the invariant remains covered even in sandboxed
-  environments without a Windows DPAPI profile.
-- The native fixture self-test now also writes a malformed DPAPI record and
-  confirms recovery rejects it before invoking platform unprotect.
-- The complete local candidate gate was rerun from this recovery checkpoint:
-  all eleven WSL CTests passed in 27.46 seconds, graph freshness and launcher
-  checks passed, the pinned Zig companion self-test passed, and package
-  verification passed.
-- The Debian package verifier now rejects DPAPI, PEM, certificate, PKCS#12 and
-  pairing handoff artifacts in addition to keys, databases and runtime state.
-  The current amd64 candidate passes the expanded check.
-- The candidate gate was rerun after the package rule expansion; the existing
-  amd64 package still passes the verifier, and the native companion recovery
-  checks remain green.
-- Package secret-artifact matching is now case-insensitive, closing a naming
-  case loophole while preserving the current candidate's passing result.
-- HTTPS pairing integration coverage now generates a real X25519 companion key,
-  runs the request/physical-approval/result flow, decrypts the one-use envelope
-  and compares it with the Pi's private stored telemetry key. This closes the
-  server-side protocol gap; Windows transport orchestration remains pending.
-- The full candidate gate passed after this integration change: 11/11 WSL CTests
-  in 27.62 seconds, graph and launcher checks, pinned Zig companion self-test,
-  and amd64 package verification all passed.
-- The HTTPS pairing test now also mutates the transaction identifier before
-  decryption and confirms the envelope is rejected, covering transaction-bound
-  HKDF salt and authenticated data.
-- The complete local candidate gate was rerun after that test change: all eleven
-  WSL CTests passed in 28.05 seconds, graph and launcher checks passed, the
-  pinned Zig companion self-test passed, and package verification passed.
-- Pairing acceptance coverage now provisions two real X25519 PCs through the
-  HTTPS and panel flows, decrypts both independent envelopes, revokes the
-  second peer and confirms the first remains stored. Windows client and
-  hardware reconnect acceptance are still pending.
-- The full candidate gate passed after the multi-PC extension: all eleven WSL
-  CTests passed in 27.50 seconds, graph and launcher checks passed, the pinned
-  Zig companion self-test passed, and package verification passed.
-- The release-acceptance runbook now labels that two-PC test as automated
-  Pi-side protocol evidence and keeps clean Windows-account, reconnect and
-  hardware execution as a separate mandatory gate.
-- The same integration now asserts that both HTTPS pairing responses contain no
-  serialized `telemetry_key` field while provisioning two peers.
-- The complete candidate gate passed after the secrecy assertions: all eleven
-  WSL CTests passed in 27.59 seconds, graph and launcher checks passed, the
-  pinned Zig companion self-test passed, and package verification passed.
-- The multi-PC test now fetches the authenticated peer list after revocation
-  and asserts it remains free of telemetry-key fields.
-- The complete candidate gate passed after this privacy assertion: all eleven
-  WSL CTests passed in 27.82 seconds, graph and launcher checks passed, the
-  pinned Zig companion self-test passed, and package verification passed.
-- Setup-auth coverage now directly asserts a cleartext companion pairing POST
-  fails with HTTP 403 before the pairing route can dispatch; HTTPS remains the
-  only transport accepted for customer requests.
