@@ -1,5 +1,51 @@
 # Development log
 
+## 2026-09-16 — working rules, coordination board, clean gate, history rewrite
+
+**Changed.**
+
+- `PROJECT.md` gains rules from the 5–15 Sep retrospective: clean builds and
+  exit-code logs as the only gate evidence, push the same day, ARM64 before any
+  deploy claim, a "Hardware contact" section, tests written from acceptance
+  criteria, Windows-generated fixtures for every Windows↔Pi protocol, one
+  documentation update per session, and no credentials in notes. `AGENTS.md`
+  and `PROJECT.md` make the local board `developer/COWORK.md` (claims, Pi lock,
+  messages, current parallel plan) mandatory.
+- `developer/Test-LocalCandidate.ps1` (local, untracked) wipes the build
+  directories, builds Debug and Release, and logs every command, exit code and
+  CTest summary.
+- The next-ten-steps plan from the 2026-09-13 demo lives on the board. Findings:
+  sessions split because the companion ends a run after 2 s paused (not the
+  silence split fixed on 2026-09-13); laps are dropped unless the lap number
+  increments; displays poll at 5 Hz with per-packet disk sync under the runtime
+  lock; AC/ACC steering is normalised but drawn as radians; recorded LD data is
+  intact, but channel names don't bind to MoTeC i2 worksheets; AC1 sends no delta.
+- History rewrite, at the owner's request: the 2026-09-15 commits had their
+  co-author trailers removed and were force-pushed. Trees are unchanged except
+  that source commits now point at the rewritten wiki commits. Old → new:
+  source `b86d061`→`561e2d4`, `5784f21`→`baefc10`, `358f26f`→`3f1c69a`,
+  `a9aed86`→`55ce378`, `e89ce63`→`9910615`; wiki `d0f194e`→`d584168`,
+  `fc12d32`→`3ac9a07`, `4eb14c4`→`c04f32e`, `6cce03e`→`1448794`. Earlier log
+  entries keep the old hashes. Bundles of both repositories from before the
+  rewrite are in `developer/backups/pre-trailer-rewrite-20260916/`.
+
+**Why.** The demo's latency, session and MoTeC problems, and the
+retrospective's finding that hardware contact stopped on 2026-09-10 while
+evidence quality slipped.
+
+**Verification.** The clean local gate at the #11 tree passed Debug 11/11
+(34.93 s) and Release 11/11 (34.83 s), the browser graph regression, launcher
+recovery, and the Windows companion build and self-test
+(`.local/sessions/2026-09-16-gate/gate-122546.log`). Rewrite check: each
+rewritten wiki commit's tree matched the original; each source commit differed
+only in the `wiki` pointer. Not run: ARM64. Hosted CI at the pushed head is
+pending.
+
+**Deployment.** Not deployed. The Pi still runs `7b5e910`.
+
+**Outstanding.** Nine drafted issues in `developer/issues/` still need filing
+(needs `gh auth login`). Plan steps 1–10 are unclaimed.
+
 ## 2026-09-15 - owner-confirmed orientation changes
 
 **Changed.** `rapid-apply`:

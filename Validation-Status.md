@@ -5,12 +5,14 @@ provides Drive, Timing, Vehicle, Tyres and stacked Graphs pages.
 
 ## Automated checks
 
-On 2026-09-15 source `358f26f` passed
+On 2026-09-15 source `3f1c69a` (formerly `358f26f`) passed
 [hosted Windows and Linux Debug/Release verification](https://github.com/2thgun/rapid/actions/runs/35023662989).
 It is the first hosted run covering the 2026-09-14 first-boot, settings and
 pairing work. The touch calibration change that followed passed the local WSL
-x86-64 Release suite (11/11) and the amd64 package verifier; its hosted run is
-pending. Nothing from this work is installed on the development Pi.
+x86-64 Release suite (11/11) and the amd64 package verifier. Owner-confirmed
+orientation changes (`9910615`, #11) followed. On 2026-09-16 a clean local gate
+passed Debug and Release (11/11 each) with the browser regression and companion
+self-test; both commits were then pushed and their hosted run is pending. Nothing from this work is installed on the development Pi.
 
 On 2026-09-14, the current ARM64 staging tree rebuilt
 `rapid_0.1.0~preview1_arm64.deb` after the pairing coordinator changes. Its
@@ -20,7 +22,7 @@ development Pi still has an older package instance whose read-only service and
 filesystem audit found those units absent, so live application and recovery
 behavior remain unverified.
 
-Latest code checkpoint [`6d3ee81`](https://github.com/2thgun/rapid/commit/6d3ee81)
+Earlier code checkpoint [`6d3ee81`](https://github.com/2thgun/rapid/commit/6d3ee81)
 passed [hosted Windows and Linux Debug/Release verification](https://github.com/2thgun/rapid/actions/runs/34716119927).
 Its isolated Pi Release build passed all nine CTests in 14.57 seconds, including
 token-file browser enrollment, login and settings over real HTTP. Browser

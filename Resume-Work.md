@@ -13,9 +13,10 @@ and the full pairing flow. That flow is the `rapid-pi` TLS listener, panel or
 browser approval, the encrypted envelope, and the Windows `--pairing-url`
 client with DPAPI storage and a pinned-identity check on reconnect.
 
-On 2026-09-15 hosted CI passed at `358f26f` (run `35023662989`). The later
-calibration change passed the WSL x86-64 Release suite (11/11), the graph
-regression and the amd64 package verifier locally. Open issues retain their full acceptance
+On 2026-09-15 hosted CI passed at `3f1c69a` (formerly `358f26f`, run
+`35023662989`). Calibration (`55ce378`) and owner-confirmed orientation
+(`9910615`) were pushed on 2026-09-16 after a clean local Debug and Release gate
+(11/11 each); their hosted run is pending. Open issues retain their full acceptance
 gates; #7 still needs real AC1/ACC sample evidence despite its source fix.
 
 The deployed package was built from `7b5e910` (2026-09-10); the Qt repair
