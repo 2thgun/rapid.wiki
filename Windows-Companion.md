@@ -58,8 +58,13 @@ tree. Binaries are excluded from Git.
 The current source defaults to `rapid:9001`, 50 Hz and authenticated binary v4.
 New installations use main-program pairing rather than manually configuring a
 key; see the [v4 guide](https://github.com/2thgun/rapid/wiki/Telemetry-v4).
-Legacy v3 and plaintext-key launch paths remain only for migrated demo kits.
-Local recording is currently unconditional despite the parsed opt-in flag.
+The unauthenticated v3 JSON transport has been removed: `--protocol v3` (or
+`protocol = v3`) fails with a pairing hint, and a plaintext `telemetry.key`
+remains only an upgrade fallback for migrated demo kits. The companion can be
+downloaded from the Pi's setup page, and a bare `--pair` asks for the Pi address
+and pinned certificate fingerprint and then runs the same pairing client as
+`--pairing-url`. Local recording is currently unconditional despite the parsed
+opt-in flag.
 
 Without a supported simulator process, the native daemon only checks the process
 table every five seconds. It does not open shared memory, send heartbeats, or

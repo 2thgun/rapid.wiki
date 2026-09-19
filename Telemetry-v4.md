@@ -47,11 +47,13 @@ For a migrated persistent companion installation, set `protocol=v4` and
 `RAPID_TELEMETRY_KEY`; the Pi environment variable has a different name.
 The existing ACC broadcaster `protocol_version` setting is unrelated to v4.
 
-Legacy source configurations with `require_v4=false` can accept v3 with an empty
-key. This is not the packaged production configuration or a demo workaround.
-There is no automatic fallback from v4 to v3. Rollback
-requires restoring the previous binary/configuration together and restarting
-while idle. Changing a key requires updating both ends.
+The legacy v3 JSON transport has been removed from both ends. A companion that
+selects `--protocol v3` or `protocol = v3` now fails with a pairing hint instead
+of falling back, and the Pi rejects and counts every non-v4 datagram. `require_v4`
+is accepted only as a deprecated no-op on the Pi (it logs and is ignored); a
+configured v4 key still disables unauthenticated traffic. Rollback requires
+restoring the previous binary/configuration together and restarting while idle.
+Changing a key requires updating both ends.
 
 ## Wire contract
 

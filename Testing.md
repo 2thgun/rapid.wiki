@@ -40,8 +40,8 @@ does not establish clean installation or hardware acceptance.
 
 Install the native dependencies listed in [operations](https://github.com/2thgun/rapid/wiki/Operations) on Linux,
 and Qt dependencies from [Qt display](Qt-Display), then enable both optional
-targets as below. All nine CTest targets must
-pass:
+targets as below. All registered CTest targets must
+pass (the count grows as suites are added):
 
 ```sh
 cmake -S cpp -B build/cpp -DCMAKE_BUILD_TYPE=Debug -DRAPID_BUILD_LOG_STATUS=ON -DRAPID_BUILD_QT_DISPLAY=ON
@@ -75,16 +75,19 @@ latest completed checks; hosted CI and physical acceptance are tracked separatel
 
 Native runtime tests check malformed input, source pinning, sequence replay,
 recorder state, live history, LD structure and scaling, lap extraction, artifact
-hashes, abrupt-process recovery and publication retry. Archive tests check Argon2id
+hashes, abrupt-process recovery and publication retry. Isolated io cases cover
+crash recovery, a finalize race, write failure, receive-path latency, and a slow
+sync that must keep the durable checkpoint within its bound. The setup suite adds
+OpenSSH key-format and package-verifier negative checks. Archive tests check Argon2id
 authentication, upload offsets, crash-tail truncation, commit recovery and limits.
 The network test launches `rapid-pi` on temporary loopback ports and tests UDP,
 HTTP, WebSocket history and disconnect finalization. Its temporary recordings
 never use the production telemetry directory. Tests retain temporary evidence.
 
-`node cpp/tests/dashboard_graph_tests.js` checks the dashboard's actual sampling
-function for duplicate polls, heartbeat-only gaps, slow valid streams, session
-resets and history aging. CI runs this alongside the Windows job. The same script
-can run in a browser when supplied `dashboardSource` containing dashboard HTML.
+`node cpp/display/tests/qt_display_tests.js` checks the Qt panel's `Main.qml`:
+wheel-speed units, steering-lock degrees and the scene-rotation binding. CI runs
+this alongside the Windows job. The Windows companion self-test also prints an
+adapter line for AC1, ACE and iRacing.
 Native tests separately verify that heartbeats do not refresh sample age and that
 an invalid new-session sequence cannot finalize the current recording.
 

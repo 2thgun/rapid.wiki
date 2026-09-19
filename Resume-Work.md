@@ -2,8 +2,10 @@
 
 ## Current checkpoint
 
-Checkpoint (2026-09-15): source `5bdfc6c`. The source `HANDOFF.md` carries the
-short form of this section.
+Checkpoint (2026-09-18): source `main` at `76c5ff0` (PR #34). The source
+`HANDOFF.md` carries the short form of this section. Hosted CI passed on the
+merge commit (cpp-native Debug/Release, Windows companion, pairing fixtures); the
+combined local gate at `e9c47a6` passed Debug and Release 26/26.
 
 Implemented in source but not verified on hardware: first-boot TLS identity,
 setup AP, physical setup card and owner enrollment; constrained hostname, Home
@@ -13,11 +15,14 @@ and the full pairing flow. That flow is the `rapid-pi` TLS listener, panel or
 browser approval, the encrypted envelope, and the Windows `--pairing-url`
 client with DPAPI storage and a pinned-identity check on reconnect.
 
-On 2026-09-15 hosted CI passed at `3f1c69a` (formerly `358f26f`, run
-`35023662989`). Calibration (`55ce378`) and owner-confirmed orientation
-(`9910615`) were pushed on 2026-09-16 after a clean local Debug and Release gate
-(11/11 each); their hosted run is pending. Open issues retain their full acceptance
-gates; #7 still needs real AC1/ACC sample evidence despite its source fix.
+Waves 1-3 and the 2026-09-18 task wave are merged to `main` (`76c5ff0`): the
+runtime accepts authenticated v4 only (the v3 JSON transport is removed), display
+rotation is rendered by the Qt scene, the setup page serves the companion and
+supports `--pair`, setup SSH keys are generated in the browser, setup request
+files are private from creation, ACE/iRacing have official-layout self-tests, and
+a recorder fix keeps the durable checkpoint within its bound under slow sync.
+Open issues retain their full acceptance gates; #7 still needs real AC1/ACC
+sample evidence despite its source fix.
 
 The deployed package was built from `7b5e910` (2026-09-10); the Qt repair
 originated in `bd92a46` (2026-09-09). The source repository's `HANDOFF.md`
@@ -77,11 +82,11 @@ but it is not yet a flashable image; see
    orientation changes ([#11](https://github.com/2thgun/rapid/issues/11)).
    Both are implemented and locally tested. #11 still needs its Wi-Fi-failure
    and interrupted-onboarding drills on a clean device.
-2. Let a customer obtain and pair the companion without a command line
-   ([#10](https://github.com/2thgun/rapid/issues/10)): a download from the setup
-   page and address entry. The Windows pairing client itself is implemented.
-   Retire the remaining active v3 companion transport, preserving ACC's separate
-   broadcast API.
+2. Companion acquisition and pairing without a command line
+   ([#10](https://github.com/2thgun/rapid/issues/10)) is implemented: the setup
+   page serves the companion and a bare `--pair` covers manual address entry. The
+   v3 JSON transport is retired (ACC's separate broadcast API stays). What
+   remains is a clean-Windows-account hardware check.
 3. Build the release image and run [clean-device release acceptance](Release-Acceptance),
    including [hardware acceptance](Hardware-Acceptance) for reboot, physical touch,
    AC1, ACC and MoTeC. The existing MSI and synthetic tests do not complete these gates.

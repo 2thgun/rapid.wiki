@@ -1,5 +1,74 @@
 # Development log
 
+## 2026-09-18 — parallel task wave: v3 retirement, Qt rotation, companion download/pairing, setup SSH keys, ACE/iRacing tests, io durability
+
+**Changed.**
+
+- Retired the unauthenticated v3 JSON companion transport on both ends. The
+  companion no longer has `--protocol v3`/`legacy_v3`; selecting it (flag or
+  config) fails non-zero with a pairing hint. The Pi accepts authenticated v4
+  only: the `version == 3` branches, `recording_legacy_` and the v3
+  session-ID/timestamp synthesis are gone, and any non-v4 datagram is rejected
+  and counted `packets_invalid`. `require_v4` is accepted-and-ignored with a
+  one-line deprecation log; `companion_key` remains the valid v4 static-key
+  path. ACC's separate UDP broadcast API is unchanged.
+- Replaced `xrandr` display rotation with Qt scene rotation:
+  `rapid-display-recovery` persists rotation state and keeps the owner
+  confirm/rollback machine, and the Qt panel rotates the whole scene (overlays
+  included) from that state. The X input matrix is now calibration x the X
+  server baseline, identical at 0/180, with 180-degree taps mapped to the
+  unrotated screen frame before calibration.
+- Added companion acquisition and command-line-free pairing:
+  `rapid-setup-server` serves the companion from `/companion/download`
+  (unauthenticated static file, SHA-256 shown, same-revision artifact via
+  `RAPID_COMPANION_ARTIFACT`), and the companion gained an interactive `--pair`
+  manual address/fingerprint entry that reaches the existing pairing client.
+  Discovery stays manual; certificate pinning and on-device approval are
+  unchanged.
+- Added browser-generated SSH key enrollment to the setup page: an Ed25519
+  keypair (ECDSA P-256 fallback) generated in the browser; only the public
+  `authorized_keys` line is posted to the existing authenticated account
+  endpoint and applied through the existing `rapid-account` helper.
+- Made privileged request/status files private from creation
+  (0644 -> 0600/0640) and fixed `CheckPackage.cmake`'s
+  `assert_writable_path()` to read every
+  `ReadWritePaths=`/`RuntimeDirectory=`/`StateDirectory=` line.
+- Added synthetic ACE and iRacing adapter self-tests built from the official
+  shared-memory layouts (iRacing `irsdk_defines.h` var-buffer/session YAML; ACE
+  SharedFileOut documentation) at the AC1 self-test's depth, including
+  iRacing's three-step steering-lock fallback. Two real ACE adapter bugs were
+  found and fixed: the session-type enum used AC1's table, and `tc`/`abs` read
+  the action booleans instead of the documented intensity fields.
+- Fixed a recorder durability defect that the io crash guard exposed on slower
+  CI: channel fsyncs now run concurrently (joined before `spool.json` is
+  written) and checkpoint jobs coalesce, so the durable prefix stays within its
+  2-second bound under slow sync. Storage stays off the receive path and the
+  run-start replay-floor commit is unchanged.
+
+**Why.** Task files `developer/tasks/retire-v3-transport.md`,
+`fix-display-rotation.md` (#13), `companion-download-and-pairing-ui.md` (#10),
+`auto-ssh-key-enrollment.md` (#28),
+`setup-file-permissions-and-verifier.md` (#31/#32) and
+`ace-iracing-adapter-coverage.md` (#4 partial); plus the
+`rapid-io-recording-crash` failure in hosted PR CI (#17).
+
+**Verification.** Combined head `e9c47a6` passed the clean local gate in Debug
+and Release, 26/26 each, with the Qt-display regression, launcher recovery and
+the Windows companion build and self-test; the self-test now prints AC1, ACE and
+iRacing adapter lines plus the manual-pairing and v3-rejection checks. The
+recorder fix was stress-run (`recording-crash` and `recording-slow-sync` 8/8
+under a loaded, CPU-pinned condition). Hosted CI passed on the PR head and again
+on the `main` merge commit `76c5ff0` (cpp-native Debug/Release, Windows
+companion, pairing fixtures). Not run: ARM64, the Pi.
+
+**Deployment.** Not deployed. The development Pi still runs the `7b5e910`
+package; its companion kit is already on v4, but the Pi package and companion
+must be installed as a matched pair. Pi lock stayed `free`.
+
+**Outstanding.** Hardware session 2/3 acceptance: rotation/touch on the real
+panel (#13), setup-page download and clean-account pairing (#10), a real
+browser-key SSH login (#28), and real ACE/iRacing driving (#4).
+
 ## 2026-09-16 — working rules, coordination board, clean gate, history rewrite
 
 **Changed.**
