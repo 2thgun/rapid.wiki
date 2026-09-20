@@ -1,9 +1,10 @@
 # Single Pi application package
 
-The application now has a CPack/Debian package recipe. It assembles the native
-runtime, Qt panel, journal monitor, local setup server, web assets, configuration
-and systemd units into **one `.deb`**. This is an engineering preview, not the
-flashable image or a completed first-boot installer.
+The application has a CPack/Debian package recipe. It assembles the native
+runtime, Qt panel, journal monitor, setup helpers, web assets, configuration and
+systemd units into **one `.deb`**. The 0.9.9 pipeline builds it for ARM64 in CI
+and assembles a flashable image from it (see [get started](Get-Started)); it is
+still an engineering preview, not a completed customer release.
 
 The first hardware target was inspected on 2026-09-10: Raspberry Pi 4 Model B
 Rev 1.4, ARM64 Debian 13 (trixie), 480x320 GPIO framebuffer display. The observed
@@ -50,9 +51,14 @@ cmake -S cpp -B build/pi-package -DCMAKE_BUILD_TYPE=Release \
 cmake --build build/pi-package -j2
 ctest --test-dir build/pi-package --output-on-failure
 cpack --config build/pi-package/CPackConfig.cmake -B build/packages
-cmake -DPACKAGE="$PWD/build/packages/rapid_0.1.0~preview1_arm64.deb" \
+cmake -DPACKAGE="$PWD"/build/packages/rapid_*_arm64.deb \
   -P packaging/CheckPackage.cmake
 ```
+
+The version comes from the git tag via `packaging/RapidVersion.cmake` (`0.9.9`, or
+`0.9.9~dev+<sha>` when untagged). A release build adds `-DRAPID_IMAGE_READY=ON`,
+which installs `/usr/share/rapid/rapid-image-ready-v1`; ordinary builds must not
+contain it, and `CheckPackage.cmake` asserts both directions.
 
 An amd64 build creates an amd64 package, not a Pi package. Hosted Release CI
 builds and checks that package as a packaging regression test; Pi builds provide
@@ -79,14 +85,14 @@ Qt QML/Xorg dependencies are declared explicitly. See the
   completed on the development Pi; fresh-device installation remains unverified.
   Test new installation procedures on a disposable root filesystem/spare card.
 
-The preview does not yet include network provisioning, display driver/overlay
-installation in the package, touchscreen calibration, Windows companion
-downloads, Samba setup, or first-boot owner enrollment. The image profile and
-builder validation now exist. Image generation requires the first-boot service
-plus a deliberately absent `rapid-image-ready-v1` marker; package that marker
-only after the complete customer flow is implemented. These remain in the
-[provisioning plan](Provisioning). Package generation/content checks do not prove
-clean installation, service activation or real simulator acceptance.
+The package now includes first-boot provisioning, the setup AP, owner enrollment,
+touch calibration, browser SSH-key enrollment and the Windows companion
+download. It does not install the display driver/overlay or set up Samba. Image
+generation requires the first-boot service plus the `rapid-image-ready-v1`
+marker, which is installed only on release builds because its meaning is "the
+complete first-time flow is in this package". Package generation and content
+checks do not prove clean installation, service activation or real simulator
+acceptance.
 
 ## Local management development
 
@@ -99,11 +105,11 @@ to the local AP/panel handoff. The certificate is self-signed, so a browser
 or companion must explicitly trust/pin the displayed device identity during
 onboarding.
 
-The server also supports opt-in browser owner enrollment via
+The server also supports browser owner enrollment via
 `--enrollment-token-file PATH`. The private service-owned file supplies a
 one-time activation token; see [Provisioning](Provisioning) for its format and
-authorization rules. This option is not enabled in the vendor service and does
-not yet create an AP or display the token on the panel.
+authorization rules. The packaged first-boot flow enables this on the setup AP
+and shows the setup address on the panel.
 
 `rapid-setup-server` binds only `127.0.0.1:8002`; there is no LAN binding option.
 It serves `/setup`, owner login, session/logout and authenticated saved desired

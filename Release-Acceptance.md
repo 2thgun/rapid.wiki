@@ -45,7 +45,7 @@ the rows they own; closing a prerequisite does not pass the final release gate.
 | Gate | Required observable result | Issues |
 | --- | --- | --- |
 | Image integrity | A published image verifies before flashing, contains no identity, owner, telemetry key, recording or runtime environment file, and boots the supported Pi/display. | [#1](https://github.com/2thgun/rapid/issues/1) |
-| First boot | The untouched card reaches a visible setup AP and shows the connection details/address on the physical display. The first setup screen is usable within 30 seconds; record AP availability time and require it within 60 seconds. | [#8](https://github.com/2thgun/rapid/issues/8) |
+| First boot | The untouched card reaches the visible open setup AP (`rapid`, or `rapid-####`) and shows the setup address on the physical display. The first setup screen is usable within 30 seconds; record AP availability time and require it within 60 seconds. | [#8](https://github.com/2thgun/rapid/issues/8) |
 | Owner and device setup | A phone or PC joins the displayed AP, creates the owner, joins Home Wi-Fi, sets the two landscape choices, and completes physical touch calibration. Settings survive a clean reboot. | [#9](https://github.com/2thgun/rapid/issues/9) |
 | PC onboarding | A clean Windows account obtains the companion through the documented browser/download flow, installs either MSI or portable form, pairs by matching code and drives without a manually handled telemetry key. | [#10](https://github.com/2thgun/rapid/issues/10) |
 | Recovery | Failed/absent Wi-Fi, interrupted onboarding, wrong rotation and failed calibration all recover through the panel or setup AP. The tester can return to a usable dashboard without a keyboard, SSH or erasing the card. | [#11](https://github.com/2thgun/rapid/issues/11) |
@@ -55,12 +55,15 @@ the rows they own; closing a prerequisite does not pass the final release gate.
 
 ### 1. Flash and first boot
 
-1. Verify the published image checksum, flash it with Raspberry Pi Imager, and
-   insert it into the supported Pi with the specified display and power supply.
+1. Verify the published image checksum, flash it with Raspberry Pi Imager
+   (`Use custom`, the `.img.xz` and its `.sha256`), and insert it into the
+   supported Pi with the specified display and power supply.
 2. Start a timer at power-on. Photograph/video the first visible screen and
    record when the setup AP becomes joinable and when the setup address works.
-3. Confirm the SSID, password/QR code and address are device-specific. Do not
-   use a known network, an Ethernet workaround or an existing credential.
+3. Confirm the setup network is the open `rapid` network (or `rapid-####` when a
+   `rapid` network is already in range) and that the displayed setup address
+   works. Do not use a known network, an Ethernet workaround or an existing
+   credential.
 4. Reboot once before owner enrollment and confirm the device remains safely
    accessible through setup AP. Confirm it did not replace its device identity.
 

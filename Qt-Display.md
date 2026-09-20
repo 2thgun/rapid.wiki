@@ -1,11 +1,11 @@
 # Qt touchscreen display
 
-The C++ Qt Quick display reads the local runtime API. It provides the same
-channels as the browser dashboard across Drive, Timing, Vehicle, Tyres and
-Graphs. The recorder remains a separate process.
+The C++ Qt Quick display reads the local runtime API and is the only live
+dashboard. It provides Drive, Timing, Vehicle, Tyres and Graphs; the remote
+browser dashboard was removed. The recorder remains a separate process.
 
-Wheel speed is per-wheel angular speed in `rad/s`. The browser dashboard, Qt
-display and recorder use that unit; it is not vehicle speed in km/h.
+Wheel speed is per-wheel angular speed in `rad/s`. The Qt display and recorder
+use that unit; it is not vehicle speed in km/h.
 
 Page buttons are 48 pixels high. The bordered Wi-Fi button opens a menu with
 62-pixel Home, Access Point and Wi-Fi Off targets. Home is selected by the network

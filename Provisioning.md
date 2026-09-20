@@ -44,8 +44,9 @@ are relative to the hardware's 90-degree base rotation; portrait is deferred.
 
 ### Network behavior
 
-- First boot stays in setup AP until onboarding finishes. Show unique SSID,
-  random AP password, Wi-Fi QR code and actual setup address on the Pi.
+- First boot stays in the setup AP until onboarding finishes. It is an open
+  network named `rapid`, or `rapid-####` when a `rapid` network is already in
+  range; the Pi shows the SSID and setup address.
 - Subsequent boots try saved Wi-Fi for 30 seconds, then start AP. UI startup
   does not wait for networking. Use a dedicated AP subnet and unique hostname.
 - Preserve Home/AP/Off controls. Off is temporary until reboot. Home failure
@@ -74,8 +75,8 @@ last-seen times, allow immediate individual revocation, and refuse new pairing
 at the limit until a device is removed. Authenticate the unchanged v4 packet
 format against the bounded key set and scope replay state to the accepted PC.
 Only one live sender owns telemetry; a second cannot interrupt it before the
-existing inactivity timeout. Remove active companion v3 support during this
-migration, preserving ACC's separate broadcast API.
+existing inactivity timeout. Active companion v3 support has been removed,
+preserving ACC's separate broadcast API.
 
 ### Release acceptance
 
@@ -143,21 +144,22 @@ JSON and a valid new password; five attempts per minute are allowed. An existing
 owner cannot be replaced, including after restart with the same token file.
 The bootstrap file is no longer needed once the owner exists.
 
-The first-boot C++ initializer now creates and retains a random 256-bit
-activation token and device-specific AP credentials in the private setup-state
-directory while onboarding is unclaimed. Its protected local status file carries
-the configured setup address, URL, SSID, password and token for the AP
-provisioner and physical display; standard output and the journal remain
-secret-free. Re-running the initializer preserves the same values, so interrupted
-onboarding does not replace credentials already shown on the panel.
+The first-boot C++ initializer creates and retains a random 256-bit activation
+token and the setup-AP state in the private setup-state directory while
+onboarding is unclaimed. Its protected local status file carries the configured
+setup address, URL, SSID and token for the AP provisioner and physical display;
+standard output and the journal remain secret-free. The setup AP is an open
+network (`rapid`, or `rapid-####`), so no AP passphrase is generated. Re-running
+the initializer preserves the same values, so interrupted onboarding does not
+replace credentials already shown on the panel.
 
-The packaged root C++ provisioner now validates that local bootstrap record and
+The packaged root C++ provisioner validates that local bootstrap record and
 creates or updates only the fixed rapid-setup NetworkManager profile on wlan0.
-It configures WPA2, the device-specific SSID/password, IPv4 shared mode and the
-fixed setup address, then activates the profile with a bounded 15-second
-operation. It has no HTTP input and invokes NetworkManager through fixed
-argument lists. After owner enrollment it leaves the retained profile alone so
-the existing Home-to-AP recovery worker can use it.
+It configures an open network, the resolved SSID (`rapid`, or `rapid-####`),
+IPv4 shared mode and the fixed setup address, then activates the profile with a
+bounded 15-second operation. It has no HTTP input and invokes NetworkManager
+through fixed argument lists. After owner enrollment it leaves the retained
+profile alone so the existing Home-to-AP recovery worker can use it.
 
 The retained network controller reserves `rapid-home` as the managed Home
 profile name. When it exists, it takes precedence over unrelated saved wireless
@@ -173,9 +175,9 @@ the setup AP on its next Home recovery attempt. Native and physical recovery
 verification remains required before this is release-ready.
 
 The Qt panel reads that protected local status file directly during unclaimed
-onboarding and replaces the dashboard with a setup card showing the SSID,
-password, setup URL and grouped activation token. No setup secret is added to
-the runtime HTTP API. The card disappears when the first-boot status no longer
+onboarding and replaces the dashboard with a setup card showing the SSID, setup
+URL and address (and the TLS certificate fingerprint). No setup secret is added
+to the runtime HTTP API. The card disappears when the first-boot status no longer
 contains bootstrap details.
 
 After a successful owner claim, the setup server immediately removes those
@@ -226,7 +228,7 @@ matrix. It fits and previews panel calibration (`--calibrate`,
 `--confirm-calibration`, `--rollback-calibration`), and applies rotation,
 calibration and the X server's own matrix together. See
 [Qt display](Qt-Display#touch-calibration). The helper is packaged and covered
-by fake xrandr/xinput regressions, but the deployed output name, touch device
+by fake X input regressions, but the deployed output name, touch device
 name and evdev behavior still require hardware confirmation.
 
 Real-device AP/display acceptance is still pending.

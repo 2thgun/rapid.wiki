@@ -1,18 +1,31 @@
 # Validation status
 
 The native C++ runtime and Windows companion are implemented. The Qt touchscreen
-provides Drive, Timing, Vehicle, Tyres and stacked Graphs pages.
+provides Drive, Timing, Vehicle, Tyres and stacked Graphs pages. The remote
+browser dashboard has been removed; `/` redirects to the engineering
+`/telemetry` view.
 
 ## Automated checks
+
+On 2026-09-20 source `main` at `0d6d5cf` passed
+[hosted verification](https://github.com/2thgun/rapid/actions/runs/35504332822):
+`cpp-native` Debug and Release, `cpp-native-arm64` Debug and Release on
+`ubuntu-24.04-arm` with `-Werror`, the Windows companion and the pairing
+fixtures. The local gate at the same tree passed Debug and Release 26/26. The
+0.9.9 release workflow ran as a dry run
+([`35504339636`](https://github.com/2thgun/rapid/actions/runs/35504339636)) and
+produced the ARM64 `.deb` and a flashable `rapid-pi4.img.xz` without creating a
+release. No image has been flashed, and nothing from waves 1–3 or later is
+installed on the development Pi.
+
+### Earlier checkpoints
 
 On 2026-09-15 source `3f1c69a` (formerly `358f26f`) passed
 [hosted Windows and Linux Debug/Release verification](https://github.com/2thgun/rapid/actions/runs/35023662989).
 It is the first hosted run covering the 2026-09-14 first-boot, settings and
 pairing work. The touch calibration change that followed passed the local WSL
 x86-64 Release suite (11/11) and the amd64 package verifier. Owner-confirmed
-orientation changes (`9910615`, #11) followed. On 2026-09-16 a clean local gate
-passed Debug and Release (11/11 each) with the browser regression and companion
-self-test; both commits were then pushed and their hosted run is pending. Nothing from this work is installed on the development Pi.
+orientation changes (`9910615`, #11) followed.
 
 On 2026-09-14, the current ARM64 staging tree rebuilt
 `rapid_0.1.0~preview1_arm64.deb` after the pairing coordinator changes. Its
@@ -44,11 +57,16 @@ Debug/Release CTests with Qt; Release also checks the amd64 package. The deploye
 ARM64 package was built from `7b5e910`, which passed eight Pi CTests and extracted
 package integration. Subsequent documentation changes do not change that binary.
 
-- Runtime, v4 authentication, recording, archive and network tests run under CTest.
+- Runtime, authenticated v4, recording, archive, io-durability and network tests
+  run under CTest (26 targets with the optional Qt and log-status builds).
 - Qt model checks cover source-sample deduplication, missing channels, menu gaps,
-  HTTP failures and session changes.
-- Browser graph tests cover freshness, history aging and duplicate polling.
-- CI builds the Qt target together with the native runtime in Debug and Release.
+  HTTP failures and session changes; `node cpp/display/tests/qt_display_tests.js`
+  checks `Main.qml` wheel units, steering-lock degrees and scene rotation.
+- The setup suite adds OpenSSH key-format, device-access and package-verifier
+  negative checks; the Windows companion self-test prints AC1/ACE/iRacing adapter
+  lines plus the pairing and v4-rejection checks.
+- CI builds the Qt target with the native runtime in Debug and Release on x86-64
+  and ARM64; the package verifier runs on both `.deb` architectures.
 
 ## Hardware acceptance
 
@@ -71,9 +89,11 @@ recovery evidence. It is the required sign-off for [#12](https://github.com/2thg
 
 ## Installation and image
 
-The older ARM64 package is installed on the development Pi. All four package
-services and its retained network worker were active at the latest recorded check.
-That installation reused existing network/display configuration; it does not
-validate a fresh device. Image metadata resolves and the build guard returns 2
-for missing first-boot provisioning. No image was assembled or flashed; see
-[#1](https://github.com/2thgun/rapid/issues/1).
+The older ARM64 package built from `7b5e910` is still installed on the
+development Pi; nothing since is installed there, so the current source is not on
+the device. The 0.9.9 pipeline can now build the ARM64 `.deb` and assemble a
+flashable `.img.xz`, and the hosted dry run proved the image step end to end, but
+no image has been flashed and no clean-device run has been performed. The
+fresh-device flow remains to be accepted in
+[#1](https://github.com/2thgun/rapid/issues/1) and
+[#12](https://github.com/2thgun/rapid/issues/12).

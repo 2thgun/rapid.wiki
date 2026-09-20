@@ -12,7 +12,9 @@ The development Pi now runs the ARM64 preview package. Its vendor units launch
 `/etc/rapid/runtime.env`, runtime data is `/var/lib/rapid`, and owner state is
 `/var/lib/rapid-setup`. See [Pi package](Pi-Package). The package defaults to
 loopback HTTP; the migrated Pi preserves its existing LAN listener. Remote
-browser access is therefore a deployment setting, not a fresh-package default.
+access to the engineering `/telemetry` view and the setup page is therefore a
+deployment setting, not a fresh-package default. The remote browser dashboard
+was removed; `/` redirects to `/telemetry`.
 
 ```sh
 systemctl status rapid rapid-display rapid-log-status rapid-setup rapid-network-mode
@@ -56,69 +58,57 @@ cmake --build cpp/build -j2
 ctest --test-dir cpp/build --output-on-failure
 ```
 
-`rapid-pi` serves the dashboard, telemetry APIs, WebSocket history and recorder.
+`rapid-pi` serves the telemetry APIs, the engineering `/telemetry` view,
+WebSocket history and the recorder.
 It reads the existing TOML configuration and `RAPID_*` environment overrides.
 The default asset directory is `cpp/assets/` relative to the service working
 directory; override with `RAPID_ASSETS_DIRECTORY` if installing elsewhere.
 The native service respects `[acc] enabled` and `[upload] enabled`.
-For companion authentication, follow [v4 migration](https://github.com/2thgun/rapid/wiki/Telemetry-v4). A configured
-`[app] companion_key` enables v4-only reception. The preview sets `require_v4=true`
-and refuses startup with an empty key. Legacy reception remains only in source
-configurations that explicitly permit keyless startup.
+For companion authentication, follow [v4 migration](https://github.com/2thgun/rapid/wiki/Telemetry-v4).
+A configured `[app] companion_key` is the valid static-key path. The runtime now
+accepts authenticated v4 only; the v3 JSON path is removed and any non-v4
+datagram is rejected and counted. `require_v4` is accepted as a deprecated no-op.
 
-`systemd/rapid.service` is the older source-tree deployment unit, hardcoded to
-`/home/rapid/raPId/cpp/build/rapid-pi`. Do not copy it into `/etc/systemd/system`
-on the packaged Pi: it would override the vendor unit and run the old tree.
-Build/package checks and deliberate migration are described in [Pi package](Pi-Package).
+The old source-tree `systemd/` unit tree was retired; the packaged units under
+`/usr/lib/systemd/system` are authoritative. Do not deploy the older
+`/home/rapid/raPId` tree over the packaged Pi. Build/package checks and
+deliberate migration are described in [Pi package](Pi-Package).
 
 Native recording publishes session bundles when driving ends or the sender
 disconnects. Successfully published channel spools remain as `.old` recovery
 copies; failed publication leaves its spool available for retry. These recovery
 copies consume disk space and currently require deliberate operator retention.
 
-The package supplies `rapid-log-status.service`; its source-tree counterpart is
-for older deployments only. It runs as `rapid`, with journal access.
-For a dedicated Pi, `systemd/journald-rapid.conf` can be installed as
-`/etc/systemd/journald.conf.d/rapid.conf` on the dedicated Pi to enable bounded
-persistent logs and disable console forwarding.
+The package supplies `rapid-log-status.service`. It runs as `rapid`, with journal
+access. For a dedicated Pi, a journald drop-in can enable bounded persistent logs
+and disable console forwarding.
 
 ## Dashboard Wi-Fi mode control
 
-`rapid-network-mode.service` lets the dashboard select Home Wi-Fi, the
-`rapid-demo` access point, or Wi-Fi Off. It uses a root-owned NetworkManager
+`rapid-network-mode.service` lets the panel select Home Wi-Fi, the setup access
+point (`rapid`), or Wi-Fi Off. It uses a root-owned NetworkManager
 worker; `rapid-pi` can only write a queued `home`, `ap` or `off` request in
 `/run/rapid-network`.
 
-The next package installs the worker as `/usr/lib/rapid/rapid-network-mode` with
-a vendor unit. The commands below apply only to the older source-tree deployment
-still present on the development Pi; do not install them over the packaged unit.
+The package installs the worker as `/usr/lib/rapid/rapid-network-mode` with its
+vendor unit. Use it rather than any older source-tree copy.
 
-Install the service and script together, then enable it:
-
-```sh
-sudo install -m 0755 systemd/rapid-network-mode /usr/local/sbin/rapid-network-mode
-sudo install -m 0644 systemd/rapid-network-mode.service /etc/systemd/system/rapid-network-mode.service
-sudo systemctl daemon-reload
-sudo systemctl enable --now rapid-network-mode
-```
-
-Qt offers a Home/AP/Off menu; the browser dashboard cycles the modes. The requesting
-browser disconnects while `wlan0` changes networks. In AP mode the Pi is
-`192.168.1.64`; in Home mode use its hostname or DHCP address. Selecting Off
-disconnects Wi-Fi until Home or AP is selected from the physical panel.
+The Qt panel offers a Home/AP/Off menu. In AP mode the Pi is `192.168.1.64`; in
+Home mode use its hostname or DHCP address. Selecting Off disconnects Wi-Fi until
+Home or AP is selected from the physical panel.
 
 Set the intended boot/home profile explicitly on a deployed Pi instead of relying
 on NetworkManager's connection-list order:
 
 ```sh
 sudo sh -c 'printf "%s\\n" "RAPID_HOME_CONNECTION=your-saved-wifi-profile" > /etc/rapid-network-mode.conf'
-sudo nmcli connection modify rapid-demo connection.autoconnect yes connection.autoconnect-priority -100
+sudo nmcli connection modify rapid connection.autoconnect yes connection.autoconnect-priority -100
 sudo nmcli connection modify your-saved-wifi-profile connection.autoconnect yes connection.autoconnect-priority 100
 sudo systemctl restart rapid-network-mode
 ```
 
 This makes the saved home connection the normal boot path. The updated worker
-tries Home for at most 30 seconds and explicitly starts the existing `rapid-demo`
+tries Home for at most 30 seconds and explicitly starts the existing setup-AP
 profile within 15 seconds after failure. It cannot create a missing AP profile;
 that remains part of first-boot provisioning. Keep
 `/etc/rapid-network-mode.conf` private because its profile name

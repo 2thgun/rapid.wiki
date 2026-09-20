@@ -1,5 +1,85 @@
 # Development log
 
+## 2026-09-20 — 0.9.9 release pipeline: versioned ARM64 package and flashable image in CI
+
+**Changed.**
+
+- The Debian package version has one source, `packaging/RapidVersion.cmake`:
+  a `vX.Y.Z` tag builds as `X.Y.Z`, any other commit as `0.9.9~dev+<shortsha>`.
+  `verify.yml` globs the resulting `.deb`; the hardcoded `0.1.0~preview1`
+  filename is gone.
+- `RAPID_IMAGE_READY` (CMake option, off by default) installs
+  `/usr/share/rapid/rapid-image-ready-v1`. `CheckPackage.cmake` rejects an
+  ordinary package that carries the marker and a release package
+  (`-DEXPECT_IMAGE_READY=ON`) that omits it; the package verifier tests both.
+- `verify.yml`: runners pinned to `ubuntu-24.04`; `checkout`,
+  `upload-artifact` and `download-artifact` moved to Node-24 SHAs; a new
+  `cpp-native-arm64` job on `ubuntu-24.04-arm` runs the full suite with
+  `-Werror` and `CheckPackage` on the ARM64 `.deb`.
+- New `.github/workflows/release.yml`, triggered by `workflow_dispatch` or a
+  `v*` tag. It builds the ARM64 release package (image-ready marker; the
+  same-revision MSI bundled for the setup-page download, #10) inside a
+  `debian:trixie` container, runs `image/prepare.sh` validation then `--build`
+  against the pinned `rpi-image-gen`, compresses the disk image to
+  `rapid-pi4.img.xz` with a `.sha256`, and — on a tag only — attaches the
+  `.deb`, image, MSI and portable companion to a **draft** GitHub release.
+  Draft, not published: the owner publishes after the #12 acceptance run.
+- `image/prepare.sh --build` now creates the `-B` work root before `exec`;
+  `rpi-image-gen`'s `site/env_init.py` requires `-B` to exist.
+
+**Why.** [#1](https://github.com/2thgun/rapid/issues/1), milestone 0.9.9;
+feeds [#12](https://github.com/2thgun/rapid/issues/12). Nothing produced a
+flashable card before: every ARM64 build had been made by hand on the Pi.
+
+**Verification.** The dry run surfaced three real defects, each only reachable
+once the marker existed, all fixed: the missing work root; an Ubuntu-built
+`.deb` whose `libqt6gui6t64`/`qt6-websockets-abi (= 6.4.2)` deps cannot resolve
+in the trixie image (Qt 6.8) — now built in a `debian:trixie` container on the
+same ARM runner; and an image step that compressed the chroot's
+`/boot/initrd.img` instead of the disk image. Hosted dry run `35503601354` and
+the `main` dry run `35504339636` are fully green; artifacts `rapid-pi4-image`
+257,140,283 B, `rapid-linux-arm64` 2,497,223 B, `rapid-windows-msi` 247,244 B,
+`rapid-windows-companion` 296,574 B. `verify.yml` on `main` (`35504332822`)
+passes 6/6, including both `cpp-native-arm64` jobs with `-Werror`. Local gate
+26/26 Debug and Release. No `-Werror` warning surfaced on ARM64 that WSL's
+GCC 13 missed.
+
+**Deployment.** Not deployed. No real `v0.9.9` tag was pushed; the owner tags
+after hardware acceptance. Pi lock stayed `free`.
+
+**Outstanding.** The #12 clean-device acceptance run. Guide text for the open
+setup AP and the retired browser dashboard was corrected in this pass.
+
+## 2026-09-19 — split the flat cpp/ tree into per-component folders
+
+**Changed.** `cpp/` moved to per-component folders — `runtime/`, `pairing/`,
+`setup/`, `archive/`, `log-status/`, `display/`, each with their own `include/`,
+`src/`, `tests/` and `CMakeLists.txt`; `cpp/include/rapid` keeps only
+`native.hpp` and `lap_boundary.hpp`; `cpp/assets/` and the two whole-package
+shell tests are unchanged. 86 files moved with `git mv` (all reported as
+renames, moves and content edits in separate commits); no `#include` string
+changed spelling, only which include root resolves it. The dependency edge runs
+`pairing -> runtime` (not the reverse the task file suggested) to avoid a cycle,
+because `pairing.hpp` includes `native.hpp` and `setup.hpp`. Qt resource aliases
+(`display/Main.qml`, `assets/steering-wheel-cartoon.png`) were preserved with
+`BASE "${CMAKE_SOURCE_DIR}"` and verified by reading the generated `.qrc`.
+
+**Why.** `developer/tasks/retire-cpp-flat-layout.md`; the flat `cpp/src` tree
+had grown to dozens of files from several components.
+
+**Verification.** Clean local gate at `36de9a8`: Debug and Release 24/24, the
+same 24 target names as `6266a18` (diffed, not counted), Qt-display regression,
+launcher recovery, companion build and self-test. The Pi package path was also
+run: the `.deb` had the same 45 entries and the same `Depends` as one built from
+`6266a18` (only `Installed-Size` 6095 vs 6091, from embedded source paths).
+Hosted CI on `main` later passed. Not run: ARM64 before merge, the Pi.
+
+**Deployment.** Not deployed.
+
+**Outstanding.** The one part no automated check covers is the panel's QML load
+from `qrc:/display/Main.qml`; a look at the real panel in hardware session 2
+closes it. `wiki/Testing.md` had a stale dashboard-test path, corrected here.
+
 ## 2026-09-18 — parallel task wave: v3 retirement, Qt rotation, companion download/pairing, setup SSH keys, ACE/iRacing tests, io durability
 
 **Changed.**

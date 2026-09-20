@@ -1,5 +1,18 @@
 # Wiki information audits
 
+## 2026-09-20: post-wave status reconciliation
+
+Reconciled the guides with `main` at `0d6d5cf` after waves 1–3 and the 0.9.9
+release pipeline. Corrected the removed remote browser dashboard (Architecture,
+Operations, Qt-Display, AC1-Demo-Guide, Resume-Work), the open setup AP
+(Release-Acceptance, Provisioning, Get-Started, AC1-Demo-Guide), the retired
+`systemd/` unit tree and `rapid-demo` profile name (Operations), the v4-only
+transport and `require_v4` no-op (Telemetry-v4, Operations), the package version
+and image-ready marker (Pi-Package), and the automated-check description
+(Validation-Status, Testing). Added Development-Log entries for the `cpp/`
+per-component split and the release pipeline, and refreshed Resume-Work and
+HANDOFF to `0d6d5cf`. Live-hardware behavior is outside this audit's scope.
+
 ## 2026-09-12: source and release status reconciliation
 
 Checked current README/handoff and wiki status, architecture, testing, onboarding

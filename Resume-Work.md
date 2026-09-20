@@ -2,10 +2,12 @@
 
 ## Current checkpoint
 
-Checkpoint (2026-09-18): source `main` at `76c5ff0` (PR #34). The source
-`HANDOFF.md` carries the short form of this section. Hosted CI passed on the
-merge commit (cpp-native Debug/Release, Windows companion, pairing fixtures); the
-combined local gate at `e9c47a6` passed Debug and Release 26/26.
+Checkpoint (2026-09-20): source `main` at `0d6d5cf` (PR #34, #35 and #36). The
+source `HANDOFF.md` carries the short form of this section. Hosted CI passed on
+`main` (`35504332822`, six checks, including both `cpp-native-arm64` jobs with
+`-Werror`), and the 0.9.9 release dry run (`35504339636`) built the ARM64 `.deb`
+and a flashable `rapid-pi4.img.xz` without creating a release. The combined local
+gate at `0d6d5cf` passed Debug and Release 26/26.
 
 Implemented in source but not verified on hardware: first-boot TLS identity,
 setup AP, physical setup card and owner enrollment; constrained hostname, Home
@@ -15,12 +17,23 @@ and the full pairing flow. That flow is the `rapid-pi` TLS listener, panel or
 browser approval, the encrypted envelope, and the Windows `--pairing-url`
 client with DPAPI storage and a pinned-identity check on reconnect.
 
-Waves 1-3 and the 2026-09-18 task wave are merged to `main` (`76c5ff0`): the
-runtime accepts authenticated v4 only (the v3 JSON transport is removed), display
-rotation is rendered by the Qt scene, the setup page serves the companion and
-supports `--pair`, setup SSH keys are generated in the browser, setup request
-files are private from creation, ACE/iRacing have official-layout self-tests, and
-a recorder fix keeps the durable checkpoint within its bound under slow sync.
+Waves 1-3 and the 2026-09-18 task wave are merged to `main`: the runtime accepts
+authenticated v4 only (the v3 JSON transport is removed), display rotation is
+rendered by the Qt scene, the setup page serves the companion and supports
+`--pair`, setup SSH keys are generated in the browser, setup request files are
+private from creation, ACE/iRacing have official-layout self-tests, and a
+recorder fix keeps the durable checkpoint within its bound under slow sync.
+
+Also on `main` now:
+
+- `cpp/` is split into per-component folders (`runtime/`, `pairing/`, `setup/`,
+  `archive/`, `log-status/`, `display/`), each with its own `CMakeLists.txt`.
+- The 0.9.9 release pipeline exists: the package version derives from a git tag,
+  ARM64 CI builds and verifies the `.deb` with `-Werror`, and a `v*` tag makes
+  GitHub assemble a flashable `.img.xz` (with checksum) and attach it, the ARM64
+  `.deb` and the Windows companion to a **draft** release. No release has been
+  tagged or published.
+
 Open issues retain their full acceptance gates; #7 still needs real AC1/ACC
 sample evidence despite its source fix.
 
@@ -36,8 +49,11 @@ identifies the current handoff; Git history records subsequent changes.
 - All five pages are implemented. Navigation is 48 px high, Wi-Fi menu targets
   are 62 px high, and graphs are stacked with a 30-second history.
 - Home Wi-Fi is the startup choice. The touchscreen provides Home, AP and Off.
-- The browser dashboard remains available for remote use. No Chromium fallback
-  launcher is shipped in the current repository or Pi application package.
+- The remote browser dashboard was removed
+  ([#24](https://github.com/2thgun/rapid/issues/24)); `/` redirects to the
+  engineering `/telemetry` view, and the Qt panel is the only live dashboard. No
+  Chromium fallback launcher is shipped in the current repository or Pi
+  application package.
 
 ## What was verified
 
@@ -55,41 +71,31 @@ rehearsal were not performed as part of that Qt check.
 
 ## Next work
 
-Active product work: [flash/setup/pairing](Provisioning). The first C++
-configuration foundation is implemented, opt-in and read-only over the runtime
-HTTP API. The packaged first-boot AP provisioner, AP-bound browser enrollment,
-physical setup card and constrained hostname application are implemented but
-not device-verified. A CPack recipe assembles the Pi applications into one
-preview Debian package. Read [Pi package](Pi-Package).
-Continue with Wi-Fi joining, orientation preview/rollback, calibration and
-pairing; preserve the demo installation meanwhile. First boot now provisions a
-persistent device TLS identity for the packaged setup service; companion
-certificate pinning and the Windows DPAPI handshake are still required.
-See Development-Log for verification status.
-Source `7b5e910` passed eight Pi CTests, extracted ARM64 package integration and
-hosted Windows/Linux Debug/Release (run `34473689994`). The ARM64 preview is
-installed on the live Pi, with data under `/var/lib/rapid` and a timestamped
-`/var/backups/rapid/package-*.old` recovery copy. All four package services and
-the retained network worker were active at the last recorded check. Post-migration reboot acceptance remains
-pending in [#6](https://github.com/2thgun/rapid/issues/6). The image profile
-validates. Its build guard requires the first-boot unit and a deliberately
-absent `rapid-image-ready-v1` marker, so the current package returns exit 2,
-but it is not yet a flashable image; see
-[the fresh-install blocker](https://github.com/2thgun/rapid/issues/1).
+Active product work: [flash/setup/pairing](Provisioning). The fresh-device flow
+is implemented — first-boot setup AP, browser owner enrollment, Wi-Fi/hostname/
+rotation application with rollback, panel touch calibration, browser SSH-key
+enrollment and companion pairing — but not device-verified. A CPack recipe
+assembles the Pi applications into one Debian package, and the 0.9.9 pipeline
+builds it for ARM64 and can assemble a flashable image. Read
+[Pi package](Pi-Package).
 
-1. Run hardware acceptance for touch calibration
-   ([#9](https://github.com/2thgun/rapid/issues/9)) and owner-confirmed
-   orientation changes ([#11](https://github.com/2thgun/rapid/issues/11)).
-   Both are implemented and locally tested. #11 still needs its Wi-Fi-failure
-   and interrupted-onboarding drills on a clean device.
-2. Companion acquisition and pairing without a command line
-   ([#10](https://github.com/2thgun/rapid/issues/10)) is implemented: the setup
-   page serves the companion and a bare `--pair` covers manual address entry. The
-   v3 JSON transport is retired (ACC's separate broadcast API stays). What
-   remains is a clean-Windows-account hardware check.
-3. Build the release image and run [clean-device release acceptance](Release-Acceptance),
-   including [hardware acceptance](Hardware-Acceptance) for reboot, physical touch,
-   AC1, ACC and MoTeC. The existing MSI and synthetic tests do not complete these gates.
+The development Pi still runs the older `7b5e910` package; nothing from waves
+1–3 or later is installed there, and no image has been flashed.
+
+1. Run hardware acceptance on the real Pi ([#6](https://github.com/2thgun/rapid/issues/6),
+   [#9](https://github.com/2thgun/rapid/issues/9), [#11](https://github.com/2thgun/rapid/issues/11)):
+   reboot, physical touch at both landscape orientations, and rotation/touch at
+   0°. `developer/runbooks/hardware-session.md` is the runbook.
+2. Run the clean-device [release acceptance](Release-Acceptance)
+   ([#12](https://github.com/2thgun/rapid/issues/12)) from a blank SD card and a
+   clean Windows account: flash the image, first-boot AP, browser setup,
+   companion download and pairing, AC1 and ACC driving, and a MoTeC-readable
+   recording. Not run.
+3. When that passes, the owner tags `v0.9.9`; `release.yml` then creates a draft
+   release to review and publish. The package version comes from that tag
+   (`0.9.9~dev+<sha>` for untagged builds).
+4. Real ACE/iRacing driving acceptance ([#4](https://github.com/2thgun/rapid/issues/4))
+   is still needed; only synthetic official-layout self-tests exist.
 
 ## Device work
 

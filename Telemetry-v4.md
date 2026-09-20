@@ -5,10 +5,12 @@ over UDP port 9001. Both ends use the same 256-bit key. v4 authenticates packet
 contents with HMAC-SHA256; it does not encrypt telemetry or authenticate the Pi
 back to the sender. Keep dashboard HTTP and SMB access on a trusted network.
 
-## Pairing and legacy migration
+## Pairing and key setup
 
 Build both components from the same revision and run the checks in
-[Testing](https://github.com/2thgun/rapid/wiki/Testing). Older installed binaries may only support v3.
+[Testing](https://github.com/2thgun/rapid/wiki/Testing). The current source
+accepts authenticated v4 only; a binary old enough to need v3 must be upgraded
+before it can talk to a current Pi.
 
 For a new Pi or Windows account, do not generate, copy, paste or configure a
 hexadecimal telemetry passphrase. The supported v1.0 flow pairs the main Pi
@@ -18,8 +20,9 @@ onboarding component can open or approve a pairing window, but does not issue
 the credential.
 
 The manual shared-key sequence below is migration-only for an already deployed
-demo kit while the direct main-program pairing transport is being rehomed. It
-must not appear in fresh-device instructions or newly generated configuration.
+demo kit. It must not appear in fresh-device instructions or newly generated
+configuration; new installs pair from the setup page (or `--pair` on the
+companion).
 
 1. Generate 32 random bytes as 64 hexadecimal characters, for example using
    `openssl rand -hex 32` on the Pi. Store the key privately; never commit it or
@@ -30,7 +33,8 @@ must not appear in fresh-device instructions or newly generated configuration.
    fail startup; a configured key disables unauthenticated v1-v3 packets.
    On the packaged Pi, the service reads `/etc/rapid/runtime.env`; an environment
    key overrides TOML. Update the active source of the key, not an ignored TOML
-   value. `require_v4=true` also rejects a missing key at startup.
+   value. `require_v4` is accepted as a deprecated no-op; the runtime is v4-only
+   regardless.
 3. Copy the same hex string into a private text file on the Windows PC, then run:
 
    ```powershell

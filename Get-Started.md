@@ -1,11 +1,13 @@
 # Get started: flash, configure and demo raPId
 
-This guide covers demos on an already configured Pi. A complete fresh-Pi
-installation is not available yet: there is no released image or browser setup
-wizard for a fresh device. The developer-only loopback enrollment/profile page
-does not supply that flow. Track the blocker in [issue #1](https://github.com/2thgun/rapid/issues/1).
-Sections 1–3 describe the planned release flow, not executable setup instructions
-for the current preview. For a prepared kit, use [Portable Setup](Portable-Setup)
+This guide covers demos on an already configured Pi. The first-time flow (setup
+AP, browser enrollment, Wi-Fi/orientation/calibration, companion download and
+pairing) and a repeatable image build now exist, but no release image has been
+published and the flow has not passed clean-device acceptance, so there is still
+no released image to flash. Track the blocker in
+[issue #1](https://github.com/2thgun/rapid/issues/1); the full gate is
+[v1.0 release acceptance](Release-Acceptance). Sections 1–3 describe the release
+flow, not executable setup instructions for the current preview. For a prepared kit, use [Portable Setup](Portable-Setup)
 and the simulator instructions below. It covers the current Pi 4 touchscreen kit and two supported
 simulator paths: original Assetto Corsa (AC1) through Content Manager and Assetto
 Corsa Competizione (ACC).
@@ -57,14 +59,15 @@ verify it before writing the card. The image is a compressed Raspberry Pi disk
 image (`.img.xz`), not an ISO.
 
 1. Open Raspberry Pi Imager and choose **Use custom**.
-2. Select `rapid-pi4-<version>.img.xz` and the spare microSD card.
+2. Select `rapid-pi4.img.xz` and the spare microSD card.
 3. Confirm the target card carefully. Imaging erases that card.
 4. Write and verify the card. Eject it cleanly, insert it into the Pi, connect
    the display and power, and wait for the dashboard or setup screen.
 
-The current repository contains a pinned Pi 4 image profile under
-`image/`, but the first-boot AP provisioning service is still being completed.
-Do not treat a package or source checkout as a finished image.
+The repository contains a pinned Pi 4 image profile and a release workflow that
+assembles a flashable image from the ARM64 package on a `v*` tag, but no image
+has been published and none has passed clean-device acceptance. Do not treat a
+package or source checkout as a finished image.
 
 > **Flashing placeholder**
 >
@@ -72,10 +75,11 @@ Do not treat a package or source checkout as a finished image.
 
 ## 2. First boot and browser setup
 
-The finished image will boot into a device-specific setup access point. The Pi
-screen will show the SSID, temporary password, QR code and setup address.
+The finished image boots into an open setup access point named `rapid` (or
+`rapid-####` when a `rapid` network is in range). The Pi screen shows the SSID
+and setup address.
 
-1. Connect a phone or PC to that SSID.
+1. Connect a phone or PC to that SSID (no password).
 2. Open the displayed setup address and sign in or create the owner password.
 3. Set a hostname and choose the saved Home Wi-Fi profile. The Pi tries Home
    Wi-Fi on later boots and falls back to its AP when Home is unavailable.
