@@ -50,8 +50,8 @@ chosen demo content requires it.
 
 1. Power the Pi from its tested supply and wait for the dashboard to appear.
    Confirm that touch works and the steering-wheel image is visible on Drive.
-   Resolve a persistent `PWR LIMIT` warning before driving; use the tested supply
-   and cable. Boot time depends on the Pi and network, so allow setup time.
+   Use the tested supply and cable. Boot time depends on the Pi and network, so
+   allow setup time.
 2. Open the Wi-Fi button and select `ACCESS POINT`. Home is the boot default. On the Windows PC,
    join the open Wi-Fi network `rapid` (no password). The Pi is always
    `192.168.1.64` in AP mode. From a browser open
@@ -215,7 +215,7 @@ open the finalized recording. Keep the setup that passed rehearsal unchanged.
 | Dashboard says `WIFI HOME` | Home is the normal boot mode. Open the Wi-Fi control and select ACCESS POINT for the demo, then join `rapid` on the PC. The panel's Wi-Fi button cycles Home, AP and Off. |
 | Wrong simulator or competing readings | Close every other supported simulator and companion instance, then relaunch this companion and AC. Do not run two rigs against the paired Pi during the demo. |
 | `Waiting for fresh telemetry`, stationary graph or gaps | Unpause and drive; verify AC is producing samples. Inspect the PC log and Pi counters. Sustained loss during real driving needs network/power investigation. A gap during a pause is expected. |
-| Wrong pedal/steering behavior | Check the controls in AC first, then compare the dashboard on the stock rehearsal car. Do not present a physically reversed, stuck or mis-scaled control as correct. |
+| Wrong pedal/steering behavior | Check the controls in AC first, then compare the dashboard on the stock rehearsal car. Do not present a physically reversed, stuck or mis-scaled control as correct. AC does not expose the car's steering lock, so if the wheel image turns further than the game wheel, set the lock-to-lock in the panel's Wi-Fi/settings menu (STEERING LOCK; `AUTO` returns to the default). |
 | Steering-wheel image missing | Pi assets or server binary do not match the prepared release. Restore/deploy the complete tested release while recording is idle, then restart the display. |
 | No new `.ld` while still driving | Normal publication timing: end the driving session and wait for `IDLE`. If still absent, check free disk space and the Pi journal; preserve recordings and recovery spools. |
 | Share is unavailable but dashboard works | SMB uses TCP 445 and separate share credentials. Try the Pi IP and configured credentials. Do not enable insecure guest access as a workaround. Use the PC fallback recording or retrieve the Pi bundle over the already tested SSH route. |
