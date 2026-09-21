@@ -62,7 +62,9 @@ contain it, and `CheckPackage.cmake` asserts both directions.
 
 An amd64 build creates an amd64 package, not a Pi package. Hosted Release CI
 builds and checks that package as a packaging regression test; Pi builds provide
-the ARM64 artifact. Library dependencies come from `dpkg-shlibdeps`; additional
+the ARM64 artifact. Routine ARM64 packages can be built off the driving Pi on an
+ARM64 Linux host in a `debian:trixie` container — see
+[ARM64 build host](ARM64-Build-Host). Library dependencies come from `dpkg-shlibdeps`; additional
 Qt QML/Xorg dependencies are declared explicitly. See the
 [CPack DEB reference](https://cmake.org/cmake/help/latest/cpack_gen/deb.html).
 

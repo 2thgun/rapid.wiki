@@ -1,5 +1,88 @@
 # Development log
 
+## 2026-09-21 — ARM64 builds moved off the driving Pi to an ARM64 host
+
+**Changed.** Added a reproducible off-Pi ARM64 package route: an ARM64 Linux host
+running rootless Podman with a `debian:trixie` container, mirroring the
+`release.yml` `arm64-package` job. The reusable script is
+`developer/tools/oracle-arm64-build.sh` (local, not committed) and the procedure
+is documented at [ARM64 build host](ARM64-Build-Host). The build passes
+`-DRAPID_PACKAGE_VERSION=0.9.9~dev+<sha>` explicitly so a source checkout without
+`.git` cannot produce `0.9.9~dev+unknown`, and it takes the same-revision
+`rapid-windows-msi`, `windows-v4-fixtures` and `windows-pairing-fixtures` from
+the revision's green `Verify` run.
+
+**Why.** Every prior ARM64 package was compiled on the driving Pi, loading its
+CPU for the length of the build. Debian trixie userland is required because an
+Ubuntu-built `.deb` names `libqt6gui6t64`/`qt6-websockets-abi (= 6.4.2)`, which
+cannot resolve on the Pi's trixie/Qt 6.8.
+
+**Verification.** First server build, `dbbf562`, 2026-09-21: CTest 26/26 (88.6 s
+on 1 OCPU), `CheckPackage.cmake` passed, `Architecture: arm64`, trixie-resolvable
+`Depends`, package `rapid_0.9.9~dev+dbbf562_arm64.deb`, SHA-256
+`720546e0178b0bbc28345235c0bd6f0337e3c5f39aa63c4741d71ad4425cda3c`. The SHA-256
+differs from the Pi-native build of the same revision because the host build
+embeds the companion MSI.
+
+**Deployment.** Not deployed; the host never installs to the Pi. Package
+validation on the Pi is a separate, scheduled step.
+
+**Outstanding.** Validate a host-built package on the Pi; record the resource
+profile on more cores; decide manual-only versus runner registration; keep
+Windows CNG/MSVC and pairing-interop evidence on Windows or hosted CI.
+
+## 2026-09-21 — setup runtime-directory fix deployed and verified; queue-lifetime defect found
+
+**Changed.** PR [#39](https://github.com/2thgun/rapid/pull/39) merged as
+`dbbf562` on owner authorisation, built natively on the Pi and installed over
+`0.9.9~dev+33aaddf`.
+
+**Verification.** `rapid-setup` has **0** `226/NAMESPACE` across a live upgrade,
+a soft reboot and a cold boot; it now reaches `ExecStart` and, on Home Wi-Fi
+without the AP address, fails only at `bind`. A namespace probe with the real
+unit directives created `/run/rapid-apply` `770 rapid:rapid`, writable by
+`rapid` inside the sandbox. During the setup-AP segment `rapid-setup` bound and
+logged `Native HTTPS listening on port 8002`, the setup page served, and the
+certificate fingerprint matched the panel.
+
+**New defect.** The four queue consumers share `RuntimeDirectory=rapid-apply`,
+and systemd removes a unit's `RuntimeDirectory` when that unit stops. Reproduced
+on the Pi: with `rapid-setup` running, starting and stopping `rapid-apply.service`
+deleted `/run/rapid-apply` while `rapid-setup` stayed active. This likely caused
+the owner's browser SSH-key enrollment not to persist. Brief:
+`developer/tasks/shared-runtime-directory-queue.md`.
+
+**Also found.** The setup AP came up secured with a legacy passphrase rather than
+the open network #22 specifies; the activation token was not shown on the panel;
+the Qt-scene rotation does not rotate the X cursor; and the owner raised
+setup-page UX and credential-policy changes. Briefs:
+`setup-ap-open-network-token.md`, `setup-page-ux-rework.md`,
+`ssh-key-management-setup-page.md`, `system-level-display-rotation.md`.
+
+**Deployment.** `dbbf562` is installed on the development Pi. Rollback is
+`/var/backups/rapid/hw3-20260921T144714Z.old` plus the tested `0.1.0~preview1`
+package. Temporary dev-Pi overrides and the temporary SSH key remain pending
+session close.
+
+## 2026-09-20 — setup runtime-directory fix ready in PR #39
+
+**Changed.** PR [#39](https://github.com/2thgun/rapid/pull/39), revision
+`810132f`, gives `rapid-setup`, `rapid-apply`, `rapid-wifi` and `rapid-account`
+`RuntimeDirectory=rapid-apply`, mode `0770` and group `rapid`. The queue is no
+longer declared by `tmpfiles.d`; systemd owns it before sandbox namespace setup.
+
+**Why.** `ReadWritePaths=/run/rapid-apply` could fail service startup with
+`226/NAMESPACE` when tmpfiles had not yet created the directory during an
+upgrade or restart.
+
+**Verification.** Real-systemd reproduction, package verifier, Debug and
+Release 26/26, and hosted CI 6/6 passed, including both ARM64 package-build
+and `CheckPackage` jobs. Evidence is in
+`developer/worktrees/ds-setup-runtime/.local/sessions/2026-09-20-setup-runtime/`.
+
+**Deployment.** Merged as `dbbf562`; deployed and verified on 2026-09-21 (see
+the entry above).
+
 ## 2026-09-20 — 0.9.9 release pipeline: versioned ARM64 package and flashable image in CI
 
 **Changed.**

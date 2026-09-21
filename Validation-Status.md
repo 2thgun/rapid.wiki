@@ -7,7 +7,7 @@ browser dashboard has been removed; `/` redirects to the engineering
 
 ## Automated checks
 
-On 2026-09-20 source `main` at `0d6d5cf` passed
+On 2026-09-20 source `main` at `78be1e2` passed
 [hosted verification](https://github.com/2thgun/rapid/actions/runs/35504332822):
 `cpp-native` Debug and Release, `cpp-native-arm64` Debug and Release on
 `ubuntu-24.04-arm` with `-Werror`, the Windows companion and the pairing
@@ -97,3 +97,10 @@ no image has been flashed and no clean-device run has been performed. The
 fresh-device flow remains to be accepted in
 [#1](https://github.com/2thgun/rapid/issues/1) and
 [#12](https://github.com/2thgun/rapid/issues/12).
+
+PR #39 (`810132f`) merged as `dbbf562` after passing hosted CI 6/6 and the
+setup-runtime local gate (Debug and Release 26/26). It is deployed on the
+development Pi and verified across a live upgrade, a soft reboot and a cold
+boot: `rapid-setup` has no `226/NAMESPACE`. A separate shared-queue-lifetime
+defect was found afterward and is not yet fixed
+(`developer/tasks/shared-runtime-directory-queue.md`).

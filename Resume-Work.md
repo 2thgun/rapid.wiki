@@ -2,12 +2,27 @@
 
 ## Current checkpoint
 
-Checkpoint (2026-09-20): source `main` at `0d6d5cf` (PR #34, #35 and #36). The
-source `HANDOFF.md` carries the short form of this section. Hosted CI passed on
-`main` (`35504332822`, six checks, including both `cpp-native-arm64` jobs with
-`-Werror`), and the 0.9.9 release dry run (`35504339636`) built the ARM64 `.deb`
-and a flashable `rapid-pi4.img.xz` without creating a release. The combined local
-gate at `0d6d5cf` passed Debug and Release 26/26.
+Checkpoint (2026-09-21): source `main` is at `dbbf562` (PR #39 merged from
+`810132f`). Hosted CI passed 6/6, including both ARM64 package jobs. The
+`/run/rapid-apply` `226/NAMESPACE` startup defect is fixed (systemd, not
+tmpfiles, owns the queue) and **deployed** on the development Pi as
+`0.9.9~dev+dbbf562`; it is verified across a live upgrade, a soft reboot and a
+cold boot.
+
+A follow-up defect was then found and reproduced: the four queue consumers
+share `RuntimeDirectory=rapid-apply`, and a consumer stopping removes the
+directory while `rapid-setup` is still running (it likely broke the owner's
+browser SSH-key enrollment). See
+`developer/tasks/shared-runtime-directory-queue.md`.
+
+ARM64 packages can now be built off the driving Pi on an ARM64 Linux host in a
+`debian:trixie` container; see [ARM64 build host](ARM64-Build-Host). First host
+build `dbbf562` passed CTest 26/26 and `CheckPackage.cmake`.
+
+The 2026-09-20 hardware session verified the `33aaddf` candidate on the Pi:
+three recordings finalized, reboot/dashboard checks passed, and new latency
+measurements were substantially below the old baseline. Evidence is in
+`repository/.local/sessions/2026-09-20-hardware-session/`.
 
 Implemented in source but not verified on hardware: first-boot TLS identity,
 setup AP, physical setup card and owner enrollment; constrained hostname, Home
@@ -37,9 +52,9 @@ Also on `main` now:
 Open issues retain their full acceptance gates; #7 still needs real AC1/ACC
 sample evidence despite its source fix.
 
-The deployed package was built from `7b5e910` (2026-09-10); the Qt repair
-originated in `bd92a46` (2026-09-09). The source repository's `HANDOFF.md`
-identifies the current handoff; Git history records subsequent changes.
+The Pi was most recently updated to `0.9.9~dev+dbbf562` during the 2026-09-21
+hardware session. The source repository's `HANDOFF.md` identifies the current
+handoff; Git history records subsequent changes.
 
 - Pi runtime, recorder, journal monitor and archive service are C++.
 - The Windows companion is C++, supporting ACC, original AC, ACE and iRacing.
@@ -79,22 +94,24 @@ assembles the Pi applications into one Debian package, and the 0.9.9 pipeline
 builds it for ARM64 and can assemble a flashable image. Read
 [Pi package](Pi-Package).
 
-The development Pi still runs the older `7b5e910` package; nothing from waves
-1–3 or later is installed there, and no image has been flashed.
+The development Pi runs `0.9.9~dev+dbbf562`; no clean image has been flashed.
 
-1. Run hardware acceptance on the real Pi ([#6](https://github.com/2thgun/rapid/issues/6),
-   [#9](https://github.com/2thgun/rapid/issues/9), [#11](https://github.com/2thgun/rapid/issues/11)):
-   reboot, physical touch at both landscape orientations, and rotation/touch at
-   0°. `developer/runbooks/hardware-session.md` is the runbook.
-2. Run the clean-device [release acceptance](Release-Acceptance)
+1. Fix the shared-queue defect (`shared-runtime-directory-queue.md`), then
+   re-verify sequential setup requests and SSH-key enrollment on the Pi. Remove
+   the temporary Pi overrides and the temporary SSH key at session close.
+2. Resolve the remaining MoTeC i2 issue: the ACC-generated `.ld` works, while
+   the raPId-generated sample does not. Manually plot `THROTTLE`, `BRAKE`,
+   `SPEED` and `RPMS` in a time graph and compare raw headers/scaling with the
+   working ACC reference.
+3. Run the clean-device [release acceptance](Release-Acceptance)
    ([#12](https://github.com/2thgun/rapid/issues/12)) from a blank SD card and a
    clean Windows account: flash the image, first-boot AP, browser setup,
    companion download and pairing, AC1 and ACC driving, and a MoTeC-readable
    recording. Not run.
-3. When that passes, the owner tags `v0.9.9`; `release.yml` then creates a draft
+4. When that passes, the owner tags `v0.9.9`; `release.yml` then creates a draft
    release to review and publish. The package version comes from that tag
    (`0.9.9~dev+<sha>` for untagged builds).
-4. Real ACE/iRacing driving acceptance ([#4](https://github.com/2thgun/rapid/issues/4))
+5. Real ACE/iRacing driving acceptance ([#4](https://github.com/2thgun/rapid/issues/4))
    is still needed; only synthetic official-layout self-tests exist.
 
 ## Device work

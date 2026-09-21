@@ -35,7 +35,8 @@ failed AP/Off requests, Home-to-AP fallback, radio and status-file failures.
 It does not change the host network.
 
 Release CI also assembles and inspects an amd64 Debian preview package. Build
-on ARM64 for the Pi artifact; see [Pi package](Pi-Package). Package inspection
+on ARM64 for the Pi artifact; see [Pi package](Pi-Package) and
+[ARM64 build host](ARM64-Build-Host). Package inspection
 does not establish clean installation or hardware acceptance.
 
 Install the native dependencies listed in [operations](https://github.com/2thgun/rapid/wiki/Operations) on Linux,

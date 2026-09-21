@@ -10,6 +10,7 @@
   - [Resume work](Resume-Work)
   - [Provisioning plan and progress](Provisioning)
   - [Pi package](Pi-Package)
+  - [ARM64 build host](ARM64-Build-Host)
   - [Architecture](Architecture)
   - [Telemetry v4](Telemetry-v4)
   - [Testing](Testing)
