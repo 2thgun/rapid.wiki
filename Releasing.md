@@ -2,63 +2,51 @@
 
 ## Versions
 
-`packaging/RapidVersion.cmake` works out the version:
+`packaging/RapidVersion.cmake` sets the version:
 
-- a `vX.Y.Z` tag on the commit gives `X.Y.Z`;
-- any other commit gives `0.9.9~dev.<commit-count>+<short-sha>`. The commit
-  count makes each newer commit an upgrade for `apt`.
+- a commit tagged `vX.Y.Z` builds as `X.Y.Z`;
+- any other commit builds as `0.9.9~dev.<commit-count>+<short-sha>`. The commit count keeps `apt` upgrades in order.
 
-A build with neither git metadata nor an explicit `-DRAPID_PACKAGE_VERSION` is
-an error. Planned releases are tracked as
-[milestones](https://github.com/2thgun/rapid/milestones).
+With neither git history nor `-DRAPID_PACKAGE_VERSION`, the build fails. Planned releases are tracked in [milestones](https://github.com/2thgun/rapid/milestones).
 
 ## Release workflow
 
-Pushing a `v*` tag runs `.github/workflows/release.yml`:
+Pushing a `v*` tag runs `release.yml`:
 
-1. **windows-companion**: builds and self-tests the companion, then builds the MSI.
-2. **arm64-package**: builds the `.deb` in Debian trixie on ARM64 with
-   `-Werror` and `RAPID_IMAGE_READY=ON`, bundling that same MSI. It runs the
-   full CTest suite and `CheckPackage.cmake`.
-3. **image**: validates the image profile, then assembles `rapid-pi4.img.xz`
-   and its `.sha256` with the pinned `rpi-image-gen`.
-4. **draft-release**: creates a **draft** GitHub release with the `.deb`, the
-   image and checksum, the MSI and the portable companion.
+1. **windows-companion:** builds and self-tests the companion, then builds the MSI.
+2. **arm64-package:** builds the `.deb` in Debian trixie on ARM64 (`-Werror`, `RAPID_IMAGE_READY=ON`) with that MSI bundled, then runs the full CTest suite and `CheckPackage.cmake`.
+3. **image:** builds `rapid-pi4.img.xz` and its `.sha256` with the pinned `rpi-image-gen`.
+4. **draft-release:** creates a **draft** release with the `.deb`, image, checksum, MSI and portable `.exe`.
 
-Running the workflow by hand (`workflow_dispatch`) builds every artifact but
-creates no release. Use that as a dry run.
-
-A draft is published only after the acceptance run below passes on exactly
-those artifacts.
+Running the workflow by hand (`workflow_dispatch`) builds everything but creates no release, so use it as a dry run. Publish a draft only after the acceptance run below passes on those exact artifacts.
 
 ## Release acceptance
 
-Run this on the release candidate's own artifacts, on a **new or erased microSD
-card** and a **clean Windows user account**. The tester may use only the
-published image, these instructions and the normal interfaces. That rules out
-SSH, a keyboard on the Pi, hand-edited files or copied keys. If any row needs
-one of those, the candidate fails.
+Test the candidate's own artifacts on a **fresh microSD card** and a **clean Windows user**. The tester may use only the published image, these docs and the normal UI. SSH, a keyboard on the Pi, hand-edited files and copied keys are all off-limits. If any row needs one of them, the candidate fails.
 
-Record the candidate's tag, the SHA-256 of the image, `.deb` and companion, the
-hardware used, the simulator versions, the tester and the date. Keep passwords,
-keys and raw logs out of anything you publish.
+Record:
+
+- the tag;
+- the SHA-256 of the image, the `.deb` and the companion;
+- the hardware and simulator versions;
+- the tester and the date.
+
+Keep passwords, keys and raw logs out of anything you publish.
 
 | # | Check | Pass when |
 | --- | --- | --- |
-| 1 | Image | The checksum verifies, and the card boots the Pi and touchscreen. |
-| 2 | First boot | The open `rapid` setup network and the setup card appear. Setup screen within 30 s, network joinable within 60 s. A reboot before setup keeps the same identity. |
-| 3 | Owner and settings | Create the owner from a phone. Join home Wi-Fi, set the hostname, try both orientations (display **and** touch) and calibrate with a finger. Everything survives a reboot. |
-| 4 | Home Wi-Fi fallback | With home Wi-Fi unavailable, the setup network is back within 60 s, and the owner, identity and recordings are intact. |
-| 5 | Companion | Download it from the setup page onto the clean Windows account. Pair it by comparing codes. No key is ever shown or copied. After rebooting both, it reconnects without pairing again. |
-| 6 | Recovery | A wrong orientation left unconfirmed rolls back. A bad calibration can be reset from the browser. An expired or mismatched pairing is harmless. Interrupted setup resumes without a new identity. |
-| 7 | Drive, AC1 | A real AC1 session (through Content Manager): live data and graphs on the Pi, receiver counters advancing, pause shows a gap. The session ends as `IDLE` with a finalized bundle that opens in MoTeC i2. A second session is separate. |
-| 8 | Drive, ACC | The same as 7 with ACC. |
-| 9 | Device access | Set a device password on the setup page. SSH and `sudo` work with it. |
-| 10 | CI | Verify and Release workflows are green for the tagged commit. |
+| 1 | Image | The checksum verifies, and the Pi and its screen boot. |
+| 2 | First boot | The open `rapid` network and the setup card appear. The setup screen shows within 30 s, and the network can be joined within 60 s. Rebooting before setup keeps the same identity. |
+| 3 | Owner and settings | From a phone: create the owner, join home Wi-Fi, set the hostname, try both orientations (screen **and** touch) and calibrate with a finger. All settings survive a reboot. |
+| 4 | Wi-Fi fallback | With home Wi-Fi gone, `rapid` returns within 60 s. The owner, identity and recordings are intact. |
+| 5 | Companion | Download it from the setup page on the clean Windows user, then pair it by comparing codes. No key is ever shown or copied. After both devices reboot, it reconnects without pairing again. |
+| 6 | Recovery | An unconfirmed wrong orientation rolls back. A bad calibration can be reset from the browser. An expired or mismatched pairing does no harm. Interrupted setup resumes with the same identity. |
+| 7 | Drive: AC1 | Drive a real AC1 session through Content Manager. Live data and graphs show, the receiver counters rise, and pausing leaves a gap. At the end the Pi shows `IDLE`, and the finished recording opens in MoTeC i2. A second session is recorded separately. |
+| 8 | Drive: ACC | Same as row 7, in ACC. |
+| 9 | Device access | Set a device password on the setup page. SSH and `sudo` both work with it. |
+| 10 | CI | Verify and Release are green for the tagged commit. |
 
-Changing any artifact (image, package, companion) invalidates the rows it could
-affect. Rerun them.
+If any artifact changes, rerun every row it could affect.
 
-When every row passes, publish the draft release, then close the release's
-tracking issue with the record. If a row fails, keep the draft unpublished and
-open an issue that names the candidate, the row and what was observed.
+- **All rows pass:** publish the draft and close the release issue with the record.
+- **A row fails:** keep the draft unpublished and open an issue that names the candidate, the row and what you saw.

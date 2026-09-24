@@ -1,30 +1,17 @@
 # Telemetry protocol (v4, schema 2)
 
-The companion sends binary v4 datagrams to the Pi on **UDP 9001**. v4 is the
-only transport. The older unauthenticated JSON protocol (v3) has been removed
-from both ends. The authoritative implementation is
-`cpp/runtime/src/native_v4.cpp` (decoder) and
-`companion/native/rapid-telemetry-daemon.cpp` (encoder).
+Binary datagrams from the companion to the Pi on **UDP 9001**. v4 is the only transport; the old unauthenticated JSON v3 is gone. Implementation: `cpp/runtime/src/native_v4.cpp` (decoder) and `companion/native/rapid-telemetry-daemon.cpp` (encoder).
 
 ## Authentication
 
-- Every datagram ends with a 32-byte **HMAC-SHA256** over the header and the
-  payload, keyed with a 256-bit key. The Pi checks the MAC before it parses
-  anything or changes any state.
-- Each paired PC has its **own key**, issued during pairing. The Pi accepts up
-  to 16.
-- Packets are **not encrypted**. Anyone on the network can read the telemetry;
-  without a key, nobody can forge it.
-- **Replay protection:** the Pi stores the highest sequence and timestamp of
-  each stream, plus the IDs of retired streams, in SQLite. It keeps them per
-  paired PC, with fully synchronous writes, so they survive restarts. Deleting
-  the database deletes that history.
+- Every datagram ends with a 32-byte **HMAC-SHA256** over header and payload. The Pi checks it before parsing anything.
+- Each paired PC has its **own 256-bit key** (up to 16).
+- Not encrypted: anyone on the network can read telemetry, but nobody can forge it without a key.
+- **Replay protection:** per-PC sequence/timestamp watermarks and retired stream IDs live in SQLite (fully synchronous), so they survive restarts. Deleting the database deletes that history.
 
 ## Datagram layout
 
-All integers and `float32` values are little-endian. A datagram is a 52-byte
-header, then the payload, then the 32-byte HMAC. The Pi drops anything larger
-than 4096 bytes.
+Little-endian throughout. 52-byte header + payload + 32-byte HMAC; anything over 4096 bytes is dropped.
 
 ### Header
 
@@ -57,8 +44,7 @@ Sequence and timestamp are limited to 2⁵³−1.
 | 3 | Telemetry only: that validity. Set means the lap was valid. |
 | 4 | Telemetry only: the delta field holds a real value. |
 
-If bit 2 is clear, lap validity is `null` (unknown). If bit 4 is clear, the
-delta is `null`, so a real delta of `0` can be told apart from "no delta".
+Bit 2 clear → lap validity `null` (unknown). Bit 4 clear → delta `null`, so a real `0` is distinguishable from "no delta".
 
 ### Telemetry payload (type 1, 208 bytes)
 
@@ -99,12 +85,7 @@ Missing optional channels become `null`. Units are listed in
 
 ### Metadata payload (type 2)
 
-Five strings in this order: track, car, driver, session, steering lock. Each
-string is a `uint16` byte length followed by at most 512 UTF-8 bytes, with no
-NUL. The steering lock is a decimal number of degrees, lock to lock. It is
-empty when the simulator doesn't report one. Metadata is sent before the first
-telemetry of a run and repeated every second, so a Pi that starts mid-session
-can join.
+Five strings: track, car, driver, session, steering lock. Each is a `uint16` length + up to 512 UTF-8 bytes (no NUL). Steering lock is lock-to-lock degrees as decimal text, empty if the sim doesn't report it. Sent before a run's first telemetry and every second after, so a Pi can join mid-session.
 
 ### Status payload (type 3)
 
@@ -116,9 +97,7 @@ can join.
 | 56 | 8 | Sent-packet count (informational) |
 | 64 | n | UTF-8 status text (informational) |
 
-Waiting and ready use their own control stream with flags `0`. Driving and
-paused use flags `1`, and ended uses flags `3`. **Paused** keeps the recording
-open with a gap. **Ended** retires the stream.
+Flags: waiting/ready `0` (separate control stream), driving/paused `1`, ended `3`. **Paused** keeps the recording open with a gap; **ended** retires the stream.
 
 ## Stream rules
 
@@ -151,6 +130,4 @@ The endpoints, message formats and state machine are specified in
 
 ## Compatibility
 
-The Pi package and the companion must be upgraded together. A change to the
-schema, such as schema 1 to schema 2, means an older companion is rejected as
-invalid. To roll back, roll back both sides together.
+The Pi package and the companion are a matched pair: upgrade and roll back both together. After a schema bump (1 → 2), an older companion is rejected as invalid.

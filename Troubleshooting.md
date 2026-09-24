@@ -1,86 +1,61 @@
 # Troubleshooting
 
-## The Pi shows no live data
+## No live data on the Pi
 
-Check these in order:
+Check in order:
 
-1. **Is the simulator actually driving?** A menu, a replay or Content
-   Manager's launcher sends nothing. Get into the car.
-2. **Is the companion running?** Look for its tray icon, and use **Show status**.
-   Make sure only one companion is running, under the same Windows user as the
-   simulator.
-3. **Are the PC and the Pi on the same network?** Guest Wi-Fi often blocks
-   devices from talking to each other. If you're not sure, switch the Pi to
-   **ACCESS POINT** and join the PC to `rapid`. The Pi is then at `192.168.1.64`.
-4. **Is UDP port 9001 allowed?** A firewall on the PC or the network can block
-   it.
-5. **Is the companion paired with *this* Pi, and are both from the same
-   release?** A companion from a different release, or one paired with a
-   different Pi, is rejected. Pair again with `--pair`.
+1. **Are you in the car?** Menus, replays and Content Manager's launcher send nothing.
+2. **Is exactly one companion running** under the same Windows user as the simulator? Check the tray icon and **Show status**.
+3. **Are the PC and the Pi on the same network?** Guest Wi-Fi often isolates devices. If unsure, switch the Pi to **ACCESS POINT** and join the PC to `rapid`; the Pi is then `192.168.1.64`.
+4. **Is UDP 9001 allowed** through the PC's and the network's firewalls?
+5. **Is the companion paired with *this* Pi, and from the same release?** If not, run `--pair` or update one side.
 
-The companion's sent-packet count only proves that the PC sent packets. To
-confirm the Pi accepted them, check the receiver counters on the Pi (see
-below).
+The companion's packet counter only proves the PC *sent* data. The Pi's counters (below) show whether it was accepted.
 
 ## The companion asks to pair every time
 
-It keeps its key per Windows user. Running it as a different user, or from a
-scheduled task under another account, needs a separate pairing. If the stored
-key is damaged, the companion offers pairing again. That is expected.
+Pairing is stored per Windows user, so a different user or a scheduled task under another account needs its own pairing. A damaged key also triggers pairing again; that's expected.
 
-## The companion exits immediately without a window
+## The companion exits without a window
 
-It was started without a console and isn't paired yet, so it had no way to ask
-for the address. Run it once from a terminal, or double-click it, to pair.
+It isn't paired and was started without a console, so it had nowhere to ask for the address. Double-click it, or run it from a terminal, to pair.
 
-## I can't reach the setup page
+## The setup page won't open
 
-- The setup page is only on the Pi's own network. Choose **ACCESS POINT** in the
-  touchscreen settings, join `rapid`, and open `https://192.168.1.64:8002/setup`.
-- Accept the certificate warning after comparing the fingerprint.
-- Tap **RESTART SETUP SERVICE** in the touchscreen settings.
+- It only works on the Pi's own network: switch the Pi to **ACCESS POINT**, join `rapid`, and open `https://192.168.1.64:8002/setup`.
+- Accept the certificate warning once the fingerprint matches.
+- Tap **RESTART SETUP SERVICE** on the Pi.
 
-## The screen is upside down or touch is off
+## Wrong orientation or touch is off
 
-- Orientation: set it on the setup page. If you don't confirm a wrong choice,
-  the Pi undoes it after 30 seconds by itself.
-- Touch: run **CALIBRATE TOUCH** from the touchscreen settings. If touch is too
-  far off to reach the settings, use **Reset touchscreen calibration** on the
-  setup page, then calibrate again.
+- **Orientation:** a change you don't confirm reverts by itself after 30 seconds.
+- **Touch:** run **CALIBRATE TOUCH**. If you can't reach it, use **Reset touchscreen calibration** on the setup page, then calibrate again.
 
-## The Pi doesn't join home Wi-Fi
+## The Pi won't join home Wi-Fi
 
-The Pi tries home Wi-Fi for 30 seconds, then starts the `rapid` network. Join
-`rapid`, open the setup page and enter the Wi-Fi details again under
-**Home Wi-Fi**.
+After 30 seconds it falls back to `rapid`. Join that network and re-enter your Wi-Fi under **Home Wi-Fi** on the setup page.
 
 ## A recording is missing
 
-A recording is written only after its session ends. Finish the session, or
-exit the companion from the tray. The Pi also closes a session on its own once
-the companion has been silent long enough. Then look under
-`/var/lib/rapid/telemetry/` again.
+Files are written only when the session ends. Finish the session, or exit the companion from the tray; the Pi also closes a session on its own after a period of silence. Then check `/var/lib/rapid/telemetry/` again.
 
-## Receiver diagnostics (SSH)
+## Receiver counters (over SSH)
 
 ```sh
 curl -s http://127.0.0.1:8000/api/live
 ```
 
-While you drive, the useful fields are:
+While driving:
 
-| Field | Healthy value |
-| --- | --- |
-| `schema_version` | `4` |
-| `telemetry_fresh` | `true` |
-| `samples_received` | increasing |
-| `recording` | `true` |
-| `packets_auth_failed` | not increasing. If it increases, the PC is not paired with this Pi. |
-| `packets_invalid` | not increasing. If it increases, the companion and the Pi are from different releases. |
-| `packets_replayed` | not increasing. |
-| `packets_lost` | Small numbers are normal on Wi-Fi. |
+| Field | Healthy | If not |
+| --- | --- | --- |
+| `schema_version` | `4` | |
+| `telemetry_fresh` | `true` | |
+| `samples_received` | rising | |
+| `recording` | `true` | |
+| `packets_auth_failed` | flat | The PC isn't paired with this Pi. |
+| `packets_invalid` | flat | The companion and the Pi are from different releases. |
+| `packets_replayed` | flat | |
+| `packets_lost` | small | Some loss is normal on Wi-Fi. |
 
-`curl http://127.0.0.1:8000/healthz` checks only that the runtime is up. It
-says nothing about telemetry.
-
-For service status and logs, see [Pi administration](Pi-Administration).
+`/healthz` only shows that the runtime is up; it says nothing about telemetry. For services and logs, see [Pi administration](Pi-Administration).

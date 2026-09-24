@@ -15,8 +15,7 @@ rapid-telemetry-daemon.exe ──UDP 9001──▶      ├─ HTTP 8000 live AP
                                              rapid-setup-server (HTTPS 8002, setup AP only)
 ```
 
-All Pi programs and the Windows companion are C++. The Pi runs Debian 13
-(trixie) on ARM64, and everything ships in one Debian package, `rapid`.
+Everything is C++. The Pi runs Debian 13 (trixie) ARM64; all Pi programs ship in one `.deb`, `rapid`.
 
 ## Pi programs and services
 
@@ -36,13 +35,9 @@ Programs are installed in `/usr/lib/rapid/`.
 | `rapid-account` (path-activated) | `rapid-account` | root | Sets the `rapid` user's password and SSH keys, then enables SSH. |
 | `rapid-display-recovery` | `rapid-display-recovery` | root | Rolls back an orientation preview that was interrupted. Also owns the touch calibration. |
 
-The privileged helpers never take HTTP input. The setup page writes a request
-file to `/run/rapid-apply/`, and a systemd path unit starts the matching
-helper. Each helper accepts only its fixed request format and writes a result
-file that the setup page reads.
+Root helpers never take HTTP input: the setup page drops a request file in `/run/rapid-apply/`, a systemd path unit starts the helper, and the helper writes a result file back.
 
-`rapid-archive` is a separate optional server that receives uploaded recordings.
-It isn't part of the Pi package.
+`rapid-archive` (optional upload server) isn't part of the Pi package.
 
 ## Ports
 
@@ -69,20 +64,11 @@ It isn't part of the Pi package.
 
 ## Security model
 
-- **Telemetry** is authenticated, not encrypted. Each paired PC has its own
-  256-bit key, and every packet carries an HMAC-SHA256 tag. Replay protection
-  survives restarts. See [Telemetry protocol](Telemetry-Protocol).
-- **Pairing** needs the owner's physical presence. Someone has to open the
-  pairing window and approve a matching code on the Pi, and the companion pins
-  the Pi's certificate fingerprint. Up to 16 PCs can be paired.
-- **The setup page** is available only on the Pi's own network. It needs the
-  owner password (Argon2id-hashed). Writes need CSRF tokens and an exact
-  `Host`/`Origin` match. Creating the first owner also needs the activation
-  token shown on the Pi's screen.
-- **SSH** is off in the image, with no host keys and no password, until the
-  owner sets device access on the setup page.
-- Each device generates its own identity on first boot. Nothing secret is baked
-  into the image or the package.
+- **Telemetry:** authenticated (HMAC-SHA256, one 256-bit key per paired PC), not encrypted. Replay protection survives restarts. See [Telemetry protocol](Telemetry-Protocol).
+- **Pairing:** needs someone at the Pi to open the window and approve a matching code. The companion pins the Pi's certificate. Up to 16 PCs.
+- **Setup page:** only on the Pi's own network. Owner password (Argon2id), CSRF tokens, exact `Host`/`Origin` checks; creating the owner also needs the on-screen activation token.
+- **SSH:** off in the image (no host keys, no password) until the owner enables device access.
+- **Identity:** generated per device on first boot. Nothing secret is baked into the image or package.
 
 ## Source layout
 
