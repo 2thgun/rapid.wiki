@@ -31,8 +31,9 @@ Programs are installed in `/usr/lib/rapid/`.
 | `rapid-network-mode` | `rapid-network-mode` | root | Switches between Home, Access Point and Off, and falls back from Home to AP. |
 | `rapid-setup` | `rapid-setup-server` | rapid | The setup page: owner account, settings, pairing controls, companion download. |
 | `rapid-apply` (path-activated) | `rapid-apply` | root | Applies the hostname and orientation, with preview and rollback. |
-| `rapid-wifi` (path-activated) | `rapid-wifi` | root | Joins the home Wi-Fi saved on the setup page. |
+| `rapid-wifi` (path-activated) | `rapid-wifi` | root | Joins the home Wi-Fi saved on the setup page; lists/edits/removes the saved networks and sets the optional setup-AP password. |
 | `rapid-account` (path-activated) | `rapid-account` | root | Sets the `rapid` user's password and SSH keys, then enables SSH. |
+| `rapid-owner-reset` (path-activated) | `rapid-owner-reset` | root | The physical panel reset: clears the owner password and reissues the enrollment token (#44). |
 | `rapid-display-recovery` | `rapid-display-recovery` | root | Rolls back an orientation preview that was interrupted. Also owns the touch calibration. |
 
 Root helpers never take HTTP input: the setup page drops a request file in `/run/rapid-apply/`, a systemd path unit starts the helper, and the helper writes a result file back.
@@ -48,6 +49,13 @@ Root helpers never take HTTP input: the setup page drops a request file in `/run
 | 8002 | HTTPS | `192.168.1.64` only | Setup page, available in access-point mode. |
 | 8000 | HTTP | loopback | Live API (`/api/live`, `/api/v1/status`, `/api/v1/live` WebSocket), `/healthz`, engineering view `/telemetry`. |
 | 8001 | HTTP | all interfaces | Journal activity notice for the touchscreen (no raw log text). |
+
+The `/api/v1/live` WebSocket pushes the coalesced display state (`?mode=state`)
+at 50 Hz. Each frame carries only the fields that changed since the previous
+tick plus a sequence number, so a slow client skips missed ticks without a
+backlog and live traffic stays bounded; the Qt panel merges these frames and
+falls back to a 200 ms `/api/live` poll when the socket is down. The
+engineering view (`?history=`) still receives raw per-sample events.
 
 ## Files on the Pi
 

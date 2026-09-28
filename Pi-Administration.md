@@ -59,7 +59,7 @@ sudo apt install ./rapid_<version>_arm64.deb
 # first install only:
 sudo systemctl enable --now rapid-firstboot rapid-provision rapid rapid-display \
   rapid-log-status rapid-setup rapid-network-mode \
-  rapid-apply.path rapid-wifi.path rapid-account.path
+  rapid-apply.path rapid-wifi.path rapid-account.path rapid-owner-reset.path
 ```
 
 **Upgrading:** check nothing is recording, [back up](#backups), then `apt install` the new `.deb`. Update the companion to the **same release**, then do a short test drive.
@@ -84,3 +84,20 @@ sudo systemctl start rapid-setup rapid
 **Rolling back:** install the previous `.deb` **and** its matching companion. Restore state only if the new version changed it; restoring an old database over newer data rewinds replay history and hides newer recordings.
 
 Never copy `/var/lib/rapid-setup/` to another Pi.
+
+## Owner reset
+
+The setup page has no "forgot password" path: the owner password is Argon2id-hashed
+and can't be recovered. If the owner is locked out, enrollment can be reopened
+from the panel's settings page — hold **RESET OWNER ACCOUNT** for three
+seconds. A root helper (`rapid-owner-reset`, path-activated from the shared
+`/run/rapid-apply` queue) clears only the owner password hash and reissues the
+enrollment token; the device identity, paired PCs, calibration and device
+access are untouched. The new token appears on the panel's setup card.
+
+Security model: the reset is gated by **physical access** — the panel is the
+trust boundary, like the first-boot activation token. There is no network or
+API trigger: the request file is written only by the panel, and the setup page
+offers no reset control. The `rapid` account owns `/var/lib/rapid-setup`, so
+device access (SSH) already implies the same trust; the helper is the single
+privileged path and adds no second authorization route.

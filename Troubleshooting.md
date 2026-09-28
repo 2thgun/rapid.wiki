@@ -26,6 +26,13 @@ It isn't paired and was started without a console, so it had nowhere to ask for 
 - Accept the certificate warning once the fingerprint matches.
 - Tap **RESTART SETUP SERVICE** on the Pi.
 
+## The owner password is forgotten
+
+The setup page can't be opened because the owner password is forgotten: hold
+**RESET OWNER ACCOUNT** on the Pi's settings page (top bar → `WIFI … ▾` →
+SETTINGS) for about three seconds, then re-enroll with the new activation token
+shown on the setup card. See [First-time setup](First-Time-Setup#forgot-the-owner-password).
+
 ## Wrong orientation or touch is off
 
 - **Orientation:** a change you don't confirm reverts by itself after 30 seconds.

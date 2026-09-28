@@ -31,7 +31,9 @@ The 480×320 dashboard runs separately from the recorder, so restarting the disp
 - **Steering lock:** the wheel graphic's lock-to-lock angle for AC1, ACC and ACE, which don't report it. Use **−** / **+** (hold to repeat). **AUTO** clears your value. iRacing's own value always wins.
 - **CALIBRATE TOUCH:** five targets, then one check tap. If the check misses, or 30 seconds pass without a tap, the old calibration comes back.
 - **Setup page:** shows its address. **RESTART SETUP SERVICE** fixes a setup page that doesn't respond.
+- **Pairing line:** the Pi's pairing address and short fingerprint, shown at all times, not only in Access Point mode.
 - **PAIR A COMPANION:** shows the address and short fingerprint, with **OPEN PAIRING WINDOW** and **APPROVE**. See [Windows companion](Windows-Companion#pair-with-the-pi).
+- **RESET OWNER ACCOUNT:** hold for about 3 seconds to clear the owner password and get a new activation token. Everything else is kept. See [First-time setup](First-Time-Setup#forgot-the-owner-password).
 
 ## Orientation prompt
 

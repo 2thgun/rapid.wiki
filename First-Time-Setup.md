@@ -29,10 +29,18 @@ Each section saves on its own and shows the result once the Pi has applied it.
 | --- | --- |
 | **Device profile** | Sets the hostname and the orientation (normal or upside-down landscape). |
 | **Home Wi-Fi** | Saves your Wi-Fi name and password, and the Pi joins it. The password is never shown again. |
+| **Saved Wi-Fi networks** | Lists the networks the Pi has saved and lets you edit (SSID/password) or remove them, like SSH keys. A stored password is never shown again. |
+| **Setup access point** | Optionally protects the setup network with a password. Open by default. |
 | **Touchscreen** | Starts calibration on the Pi's screen. **Reset touchscreen calibration** removes a bad one. |
 | **Windows companion** | Downloads the companion that matches this Pi. |
 | **Paired PCs** | Opens a pairing window and approves PCs. See [Windows companion](Windows-Companion#pair-with-the-pi). |
 | **Device access** | Sets the SSH/`sudo` password for the `rapid` user and manages SSH keys. |
+
+**Setup access point password.** The setup network is open by default so a
+fresh device bootstraps with no secret. You can add a password under **Setup
+access point** to protect it, or clear it to go back to open. The password
+survives reboots. Anyone joining the setup network then needs it, including you,
+so keep a note of it.
 
 **Orientation.** A change is only a preview at first. Confirm it with **KEEP** on the Pi or **Keep the new orientation** on the page. Otherwise it reverts after 30 seconds. Touch input rotates with the picture.
 
@@ -59,5 +67,25 @@ The setup page is only reachable on the Pi's own network:
 3. Sign in, change what you need, then switch the Pi back to **HOME**.
 
 If the page doesn't respond, use **RESTART SETUP SERVICE** in the same menu.
+
+The same settings menu shows the Pi's TLS fingerprint and pairing address at
+any time (not only while the setup AP is up), so a companion can be paired
+without switching to the setup network first.
+
+## Forgot the owner password
+
+The owner password can't be recovered, but enrollment can be reopened from the
+Pi's own screen — no SSH, SD-card access or re-flash needed:
+
+1. On the Pi, tap `WIFI … ▾` (top bar) → **SETTINGS**.
+2. Press and hold **RESET OWNER ACCOUNT** for about three seconds. The device
+   identity, paired PCs, touch calibration and device access (SSH) are kept.
+3. The setup card shows a new **activation token**. Join the `rapid` network,
+   open `https://192.168.1.64:8002/setup` and create the owner account again
+   with the new token.
+
+Anyone standing at the Pi can do this, so physical access to the device is the
+trust boundary — the same boundary the first-boot activation token already
+assumes. There is no network or API trigger for the reset.
 
 Next: [Windows companion](Windows-Companion)
