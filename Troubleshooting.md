@@ -61,7 +61,7 @@ While driving:
 | `samples_received` | rising | |
 | `recording` | `true` | |
 | `packets_auth_failed` | flat | The PC isn't paired with this Pi. |
-| `packets_invalid` | flat | The companion and the Pi are from different releases. |
+| `packets_invalid` | flat | The companion and the Pi are from different releases. The Pi journal names the reason (`v4 packet rejected as invalid: …`), at most once every 10 seconds. |
 | `packets_replayed` | flat | |
 | `packets_lost` | small | Some loss is normal on Wi-Fi. |
 
