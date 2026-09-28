@@ -1,4 +1,4 @@
-# Telemetry protocol (v4, schema 2)
+# Telemetry protocol (v4, schema 3)
 
 Binary datagrams from the companion to the Pi on **UDP 9001**. v4 is the only transport; the old unauthenticated JSON v3 is gone. Implementation: `cpp/runtime/src/native_v4.cpp` (decoder) and `companion/native/rapid-telemetry-daemon.cpp` (encoder).
 
@@ -24,8 +24,8 @@ Little-endian throughout. 52-byte header + payload + 32-byte HMAC; anything over
 | 7 | 1 | Flags (below) |
 | 8 | 2 | Header length: `52` |
 | 10 | 2 | Payload length, excluding the HMAC |
-| 12 | 2 | Channel schema: `2` |
-| 14 | 2 | Channel count: `48` |
+| 12 | 2 | Channel schema: `3` |
+| 14 | 2 | Channel count: `63` |
 | 16 | 2 | Sample rate, 1–100 Hz |
 | 18 | 2 | Reserved, `0` |
 | 20 | 16 | Random, non-zero stream ID |
@@ -46,16 +46,16 @@ Sequence and timestamp are limited to 2⁵³−1.
 
 Bit 2 clear → lap validity `null` (unknown). Bit 4 clear → delta `null`, so a real `0` is distinguishable from "no delta".
 
-### Telemetry payload (type 1, 208 bytes)
+### Telemetry payload (type 1, 268 bytes)
 
 | Offset | Size | Field |
 | --- | --- | --- |
 | 52 | 8 | Validity mask (`uint64`). Bit *n* set means channel *n* is present. |
 | 60 | 4 | Completed lap time, `int32` ms |
 | 64 | 4 | Delta, `int32` ms (meaningful only when flag bit 4 is set) |
-| 68 | 192 | 48 × `float32` channels |
+| 68 | 252 | 63 × `float32` channels |
 
-The whole datagram is 292 bytes. The channel order is:
+The whole datagram is 352 bytes. The channel order is:
 
 ```text
  0 elapsed          1 throttle        2 brake           3 fuel
@@ -70,6 +70,12 @@ The whole datagram is 292 bytes. The channel order is:
 36 pitch           37 roll           38 damage_front   39 damage_rear
 40 damage_left     41 damage_right   42 damage_center  43 pit_limiter
 44 abs_activity    45 lap_number     46 current_lap_ms 47 lap_position
+48 steering_angle_deg
+49 wheel_speed_mps_fl 50 wheel_speed_mps_fr 51 wheel_speed_mps_rl
+52 wheel_speed_mps_rr 53 tyre_air_temp_fl   54 tyre_air_temp_fr
+55 tyre_air_temp_rl   56 tyre_air_temp_rr   57 brake_temp_fl
+58 brake_temp_fr      59 brake_temp_rl      60 brake_temp_rr
+61 clutch             62 yaw_rate
 ```
 
 The Pi rejects the packet if any of these holds:
@@ -82,6 +88,9 @@ The Pi rejects the packet if any of these holds:
 
 Missing optional channels become `null`. Units are listed in
 [`channels.md`](https://github.com/2thgun/rapid/blob/main/cpp/runtime/include/rapid/channels.md).
+The schema reserves bits 53–56 for `TYRE_TAIR_*`, but current adapters do not
+have an explicitly identified tyre-air source and therefore leave those bits
+clear; core, tread, and generic tyre-temperature readings are not relabelled.
 
 ### Metadata payload (type 2)
 
@@ -130,4 +139,4 @@ The endpoints, message formats and state machine are specified in
 
 ## Compatibility
 
-The Pi package and the companion are a matched pair: upgrade and roll back both together. After a schema bump (1 → 2), an older companion is rejected as invalid.
+The Pi package and the companion are a matched pair: upgrade and roll back both together. After a schema bump (1 → 2 → 3), an older companion is rejected as invalid.
