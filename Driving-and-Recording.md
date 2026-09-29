@@ -46,5 +46,5 @@ Every simulator uses the same channel names, units and order, modelled on ACC's 
 ### Getting files off the Pi
 
 - **SCP** (needs [device access](First-Time-Setup#device-access-ssh)): `scp -r rapid@rapid:/var/lib/rapid/telemetry/session-<id> .`
-- **Network share:** Samba is installed but raPId doesn't set up a share yet. You can configure one yourself, for example `\\rapid\Telemetry`.
+- **Network share:** `\\rapid\Telemetry`, read-only. Sign in as `rapid` with the device password. It turns on when you set that password on the setup page.
 - **On the PC:** run the companion with `--local-recording` to also save a copy in `Documents\raPId Telemetry`.
