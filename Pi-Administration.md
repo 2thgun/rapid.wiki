@@ -25,7 +25,7 @@ Service roles are listed in [Architecture](Architecture#pi-programs-and-services
 
 | Key | Default | Env | Meaning |
 | --- | --- | --- | --- |
-| `[app] host` | `127.0.0.1` | `RAPID_APP_HOST` | HTTP API address |
+| `[app] host` | `127.0.0.1` | `RAPID_APP_HOST` | HTTP API address. Wi-Fi mode and upload changes are only accepted from the Pi itself. |
 | `[app] port` | `8000` | `RAPID_APP_PORT` | HTTP API port |
 | `[app] companion_port` | `9001` | `RAPID_COMPANION_PORT` | Telemetry UDP port |
 | `[app] companion_host` | empty | `RAPID_COMPANION_HOST` | Only accept telemetry from this address |
